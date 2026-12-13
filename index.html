@@ -1130,6 +1130,21 @@
     .section-card .sc-label {font-size:12px;}
   }
 
+
+  .capture-journal-link,.writing-back {display:block;min-height:44px;font:14px var(--ui);background:transparent;border:0;color:var(--muted);padding:8px 0;text-align:left;}
+  #captureJournal {margin-top:8px;}
+  .capture-keyboard #captureJournal {display:none;}
+  .writing-back {margin-bottom:14px;color:var(--accent);}
+  .journal-entry-card {border-bottom:1px solid var(--rule);padding:14px 5px 17px;}
+  .journal-entry-card.open {background:var(--card);padding-inline:12px;}
+  .journal-entry-kind {font:12px var(--ui);color:var(--muted);margin-bottom:6px;}
+  .journal-entry-card > p {font:19px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;cursor:pointer;}
+  .journal-entry-card:not(.open)>p {display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .journal-entry-controls {display:flex;gap:16px;justify-content:flex-end;}
+  .journal-entry-controls button {font:13px var(--ui);background:transparent;border:0;color:var(--muted);min-height:40px;}
+  #ponderGuided {color:var(--accent);}
+  #workbenchOverlay.wb-typing #ponderGuided {display:none;}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1152,9 +1167,9 @@
 
 
 
-  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture">Capture</button><button data-mode="write">Journal</button><button data-mode="notebook">Notebook</button></nav>
+  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture">Capture</button><button data-mode="notebook">Notebook</button></nav>
   <div class="notebook-rail"><div class="section-row" id="sectionRow"></div>
-  <div id="notebookTools" class="notebook-tools" aria-label="Notebook collections"><details class="notebook-group"><summary>Collections</summary><div class="notebook-links"><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button></div></details><details class="notebook-group"><summary>Other tools</summary><div class="notebook-links"><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="journalShortcut">Journal</button><button class="notes-tab" id="dailyShortcut">Daily 3</button></div></details></div></div>
+  <div id="notebookTools" class="notebook-tools" aria-label="Notebook collections"><details class="notebook-group"><summary>Collections</summary><div class="notebook-links"><button class="notes-tab" id="notebookVolume">Create a volume</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button></div></details><details class="notebook-group"><summary>Other tools</summary><div class="notebook-links"><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="journalShortcut">Journal</button><button class="notes-tab" id="dailyShortcut">Daily 3</button></div></details></div></div>
   <div class="search-row" id="searchRow">
     <input type="search" id="searchBox" placeholder="search entries, context, talks / lessons…" autocomplete="off" />
   </div>
@@ -1171,7 +1186,7 @@
     <div class="ref-line cap-refs" id="capGrat"></div>
   </div>
 
-  <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save</button></div></section>
+  <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save</button></div><button type="button" id="captureJournal" class="capture-journal-link">Write in journal</button></section>
   <div class="wisdom" id="wisdom" style="display:none"></div>
 
   <div id="copyToast" class="copy-toast">copied</div>
@@ -1259,10 +1274,10 @@
         <div class="volume-field">
           <label for="volumeScope">Collection</label>
           <select id="volumeScope">
-            <option value="scriptures_quotes" selected>Scriptures &amp; quotes</option>
+            <option value="scriptures_quotes">Scriptures &amp; quotes</option>
             <option value="scriptures">Scriptures only</option>
             <option value="quotes">Quotes only</option>
-            <option value="all">Everything</option>
+            <option value="all" selected>Everything</option>
           </select>
           <p class="volume-help">Scriptures have an attached reference. Quotes have an attached speaker. This filters by what you deliberately attached, not by guessing from the prose.</p>
         </div>
@@ -1270,11 +1285,11 @@
           <span class="volume-legend">Include</span>
           <div class="volume-checks">
             <label class="volume-check"><input id="volumeEntries" type="checkbox" checked /> Main notebook entries</label>
-            <label class="volume-check" id="volumeJournalLabel"><input id="volumeJournal" type="checkbox" checked /> Long-form journal pages</label>
-            <label class="volume-check"><input id="volumeWork" type="checkbox" /> Notes</label>
+            <label class="volume-check" id="volumeJournalLabel"><input id="volumeJournal" type="checkbox" checked /> Journal entries</label>
+            <label class="volume-check"><input id="volumeWork" type="checkbox" /> Reflections</label>
             <label class="volume-check"><input id="volumeGratitude" type="checkbox" /> Gratitude only</label>
           </div>
-          <p class="volume-help">Journal pages are the separate dated writing from Journal mode. They’re available only when the collection is set to Everything.</p>
+          <p class="volume-help">Journal entries are included with the complete notebook.</p>
         </div>
         <div>
           <span class="volume-legend">Indexes</span>
@@ -1283,7 +1298,7 @@
             <label class="volume-check"><input id="volumeReferenceIndex" type="checkbox" checked /> References</label>
             <label class="volume-check"><input id="volumeTopicIndex" type="checkbox" checked /> Topics</label>
           </div>
-          <p class="volume-help">Indexes use only the speakers, references, and tags you attached. Good Plates won’t guess at subjects from your writing.</p>
+          <p class="volume-help">Indexes use only the speakers, references, and topics you attached. Good Plates won’t guess at subjects from your writing.</p>
         </div>
         <button class="volume-build" id="volumeBuild" type="button">Build searchable PDF</button>
         <div class="volume-status" id="volumeStatus" role="status"></div>
@@ -1445,8 +1460,8 @@
               <div class="mock-box" style="min-height:74px">Write long enough to discover what you actually think…</div>
             </div>
           </div>
-          <h2 class="tourc-h">2 · Journal</h2>
-          <p class="tourc-p"><b>Guided</b> gives you a fresh page or starts from something you've saved. <b>Journal</b> is the long-form blank page for writing freely and keeping dated entries.</p>
+          <h2 class="tourc-h">2 · Journal writing</h2>
+          <p class="tourc-p">Open journal writing from Capture to record a longer experience. Your journal and captured entries appear together in the Notebook.</p>
         </div>
 
         <div class="tourc-card">
@@ -1457,8 +1472,8 @@
               <div class="mock-attach"><span class="mock-chip">tag</span><span class="mock-chip">scripture</span><span class="mock-chip">speaker</span></div>
             </div>
           </div>
-          <h2 class="tourc-h">3 · Workbench</h2>
-          <p class="tourc-p">Open an entry in the <b>Workbench</b> to develop it without losing the clean original. Add notes and details as the idea grows; <b>Share</b> pulls the whole entry together for copy/paste, a clean screenshot, or a 9:16 post/carousel without rewriting your words.</p>
+          <h2 class="tourc-h">3 · Ponder</h2>
+          <p class="tourc-p">Open an entry in the <b>Ponder</b> to develop it without losing the clean original. Add notes and details as the idea grows; <b>Share</b> pulls the whole entry together for copy/paste, a clean screenshot, or a 9:16 post/carousel without rewriting your words.</p>
         </div>
 
         <div class="tourc-card">
@@ -1527,7 +1542,7 @@
   <div class="notes-overlay" id="workbenchOverlay">
     <div class="notes-inner">
       <div class="notes-head">
-        <h2>Workbench</h2>
+        <h2>Ponder</h2>
         <div class="wb-browse" id="wbBrowse" style="display:none">
           <button class="wb-arrow" id="wbPrev" aria-label="previous">‹</button>
           <span class="wb-browse-pos" id="wbBrowsePos"></span>
@@ -1540,7 +1555,7 @@
       <textarea class="notes-canvas wb-bit" id="wbBit" placeholder="the entry as it stands…"></textarea>
       <label for="wbPad" class="wb-label">Reflections</label>
       <textarea class="notes-canvas wb-pad" id="wbPad" placeholder="scriptures, thoughts, where it leads…"></textarea>
-      </div>
+      <button type="button" id="ponderGuided" class="capture-journal-link">Guided reflection</button></div>
       <details class="wb-details"><summary>Entry details <span>Topics · Sources · Context</span></summary><div class="wb-attached" id="wbAttached"></div></details>
       <div class="wb-meta" id="wbMeta"></div>
     </div>
@@ -1582,7 +1597,7 @@
         <label class="post-opt"><input id="postOptVoices" type="checkbox" checked><span>Speakers</span></label>
         <label class="post-opt"><input id="postOptNotes" type="checkbox" checked><span>Notes</span></label>
         <label class="post-opt" id="postOptGratitudeWrap"><input id="postOptGratitude" type="checkbox" checked><span>Gratitude</span></label>
-        <label class="post-opt"><input id="postOptTags" type="checkbox"><span>Tags</span></label>
+        <label class="post-opt"><input id="postOptTags" type="checkbox"><span>Topics</span></label>
         <label class="post-opt"><input id="postOptBrand" type="checkbox"><span>Good Plates mark</span></label>
       </div>
       <div class="post-preview-head"><strong>Preview</strong><span class="post-notice" id="postNotice"></span></div>
@@ -1705,6 +1720,7 @@
   var stageFilter = "home";
   var workspaceMode = "capture";
   var writeMode = "journal";
+  var writingOrigin="capture";
   var tagEditing = null;
   var textEditing = null;
   var expandedBit = null;
@@ -1917,7 +1933,7 @@
   }
 
   // Group and sort by when it happened, falling back to when it was written.
-  function entryDate(x) { return x.occurred || x.created || 0; }
+  function entryDate(x) { return x.occurred || x.created || x.updated || 0; }
 
   function revisitDays(x) {
     var days = Math.floor((Date.now() - (x.touched || x.created || Date.now())) / DAY);
@@ -2304,7 +2320,7 @@
     if (!entry) return ""; var parts=[], body=(entry.text||"").trim(); if(body)parts.push(body);
     var voices=entryVoices(entry).slice(); if(voices.length)parts.push("Speaker"+(voices.length>1?"s":"")+": "+voices.join(" · "));
     var refs=syncRefs(entry).slice().sort(refSort); if(refs.length)parts.push("Scriptures: "+refs.map(refLabel).join(" · "));
-    var tags=(entry.tags||[]).filter(function(t){return String(t).trim();}); if(tags.length)parts.push("Tags: "+tags.join(" · "));
+    var tags=(entry.tags||[]).filter(function(t){return String(t).trim();}); if(tags.length)parts.push("Topics: "+tags.join(" · "));
     if(entry.grateful)parts.push("Gratitude"); var workshop=(entry.workshop||"").trim(); if(workshop)parts.push("Notes\n"+workshop); var when=shareEntryDate(entry); if(when)parts.push("Date: "+when); return parts.join("\n\n");
   }
   function sheetSection(label,value,kind){
@@ -2323,7 +2339,7 @@
     var meta=[
       sheetSection(voices.length===1?"Speaker":"Speakers",voices,"voice"),
       sheetSection("Scripture"+(refs.length===1?"":"s"),refs,"ref"),
-      sheetSection("Tags",tags,"tag"),
+      sheetSection("Topics",tags,"tag"),
       sheetSection("Gratitude",entry.grateful?["Gratitude"]:[],"mark")
     ].filter(Boolean);
     if(meta.length||workshop)sheet.appendChild(el("div","entry-sheet-rule"));
@@ -2445,7 +2461,7 @@
     function meta(label,value,style){ if(value && (!Array.isArray(value)||value.length)){ section(label,value,style,!hasMeta); hasMeta=true; } }
     if (opts.voices) meta(entryVoices(entry).length===1?"Speaker":"Speakers", entryVoices(entry).slice(), "voice");
     if (opts.refs) meta("Cross reference"+(syncRefs(entry).length===1?"":"s"), syncRefs(entry).slice().sort(refSort).map(refLabel), "ref");
-    if (opts.tags) meta("Tags", (entry.tags||[]).filter(function(t){return String(t).trim();}), "meta");
+    if (opts.tags) meta("Topics", (entry.tags||[]).filter(function(t){return String(t).trim();}), "meta");
     if (opts.grateful && entry.grateful) meta("Gratitude", ["Gratitude"], "meta");
     if (opts.notes && String(entry.workshop||"").trim()) section("Notes", (entry.workshop||"").trim(), "notes", true);
     return lines;
@@ -3046,13 +3062,7 @@
     try { if(value) localStorage.setItem("goodplates-journal-draft",value); else localStorage.removeItem("goodplates-journal-draft"); } catch(e){}
   }
   function renderWriteModeTabs(host){
-    var tabs=el("div","write-mode-tabs");
-    [["journal","Free writing"],["guided","Guided reflection"]].forEach(function(pair){
-      var b=el("button","write-mode-tab"+(writeMode===pair[0]?" on":""),pair[1]);
-      b.type="button";b.setAttribute("aria-pressed",String(writeMode===pair[0]));
-      b.onclick=function(){writeMode=pair[0];journalEditing=null;render();};tabs.appendChild(b);
-    });
-    host.appendChild(tabs);
+    var back=el("button","writing-back",writingOrigin==="notebook"?"‹ Notebook":"‹ Capture");back.onclick=function(){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;render();};host.appendChild(back);
   }
   function renderJournal(host){
     var panel=el("section","journal-panel");host.appendChild(panel);
@@ -3074,29 +3084,17 @@
       var t=area.value.trim();if(!t)return;var now=Date.now();if(!state.notes)state.notes=[];
       if(journalEditing){state.notes=state.notes.map(function(n){return n.id===journalEditing?Object.assign({},n,{text:t,created:n.created||n.updated,updated:now}):n;});}
       else {state.notes.unshift({id:"journal-"+now.toString(36),text:t,created:now,updated:now});}
-      save();journalEditing=null;storeJournalDraft("");status.textContent="Saved";render();
+      save();var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing)storeJournalDraft("");if(wasEditing&&writingOrigin==="notebook"){workspaceMode="notebook";stageFilter="pool";}else{status.textContent="Saved";}render();
     };
     actions.appendChild(saveBtn);
     if(current){var cancel=el("button","journal-cancel","Cancel edit");cancel.onclick=function(){journalEditing=null;render();};actions.appendChild(cancel);}
     actions.appendChild(status);panel.appendChild(actions);
-    var wrap=el("div","journal-list"),lab=el("div","journal-list-label","Earlier journal entries");wrap.appendChild(lab);
-    var notes=(state.notes||[]).slice().sort(function(a,b){return (b.created||b.updated)-(a.created||a.updated);});
-    if(!notes.length){wrap.appendChild(el("p","empty","No journal entries yet."));}
-    notes.forEach(function(note){
-      var card=el("div","note-card");card.appendChild(el("p",null,note.text));
-      var meta=el("div","note-date"),d=new Date(note.created||note.updated);
-      meta.appendChild(el("span",null,d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+" · "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})));
-      var share=el("button","note-share","share pdf");share.title="Export this journal entry as a PDF";share.onclick=function(e){e.stopPropagation();sharePDF(note);};meta.appendChild(share);
-      var del=el("button","note-del","delete");del.onclick=function(e){e.stopPropagation();if(del.textContent==="delete"){del.textContent="sure?";setTimeout(function(){if(del)del.textContent="delete";},2500);return;}state.notes=state.notes.filter(function(n){return n.id!==note.id;});if(journalEditing===note.id)journalEditing=null;save();render();};meta.appendChild(del);
-      card.appendChild(meta);card.onclick=function(){journalEditing=note.id;render();setTimeout(function(){var a=document.getElementById("journalWriting");if(a)a.focus();},0);};wrap.appendChild(card);
-    });
-    panel.appendChild(wrap);
   }
   function renderStudy(host){
     host.innerHTML="";
     renderWriteModeTabs(host);
     if(writeMode==="journal"){renderJournal(host);syncStudyViewport();return;}
-    var entries=(state.truths||[]).concat(state.bits||[]);
+    var entries=(state.truths||[]).concat(state.bits||[],(state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;}));
     var source=studyKey === "fresh" ? null : entries.find(function(b){return b.id===studyKey;});
     if(studyKey!=="fresh" && !source) studyKey="fresh";
     var draft=studyDrafts[studyKey] || (studyDrafts[studyKey]={text:"",prompt:0,promptSource:"all"});
@@ -3167,7 +3165,7 @@
     if (tagEditing === x.id) {
       var tp = el("div", "entry-tag-edit");
       var input = el("input", "tag-input");
-      input.placeholder = "tag";
+      input.placeholder = "topic";
       function commit() {
         var v = input.value.trim().toLowerCase();
         if (!x.tags) x.tags = [];
@@ -3208,8 +3206,8 @@
     var actions = el("div", "entry-actions");
     var share = el("button", "entry-action entry-action-share", "Share");
     share.onclick = function (e) { e.stopPropagation(); openEntryShare(x); };
-    var develop = el("button", "entry-action entry-action-develop", "Workbench");
-    develop.title = "Open in Workbench";
+    var develop = el("button", "entry-action entry-action-develop", "Ponder");
+    develop.title = "Open in Ponder";
     develop.onclick = function (e) { e.stopPropagation(); openWorkbench(x.id, kind); };
     actions.appendChild(share); actions.appendChild(develop);
     return actions;
@@ -3228,7 +3226,7 @@
     if (stageFilter !== "home") workspaceMode = "notebook";
     document.body.dataset.mode = workspaceMode;
     document.querySelectorAll("[data-mode]").forEach(function(btn) {
-      if (btn.tagName === "BUTTON") btn.setAttribute("aria-pressed", String(btn.dataset.mode === workspaceMode));
+      if (btn.tagName === "BUTTON") btn.setAttribute("aria-pressed", String(btn.dataset.mode === (workspaceMode==="write"?writingOrigin:workspaceMode)));
     });
     document.getElementById("composer").hidden = workspaceMode !== "capture";
     document.getElementById("notebookTools").hidden = workspaceMode !== "notebook";
@@ -3261,7 +3259,7 @@
       };
       srow.appendChild(btn);
     }
-    sectionCard("pool", "entries", (state.truths || []).length);
+    sectionCard("pool", "entries", (state.truths || []).length+(state.notes||[]).length);
     sectionCard("sets", "talks / lessons", (state.sets || []).length);
     document.getElementById("dailyShortcut").onclick=function(){stageFilter="daily3";render();};
 
@@ -3619,7 +3617,7 @@
   document.querySelectorAll(".main-modes button").forEach(function(btn){
     btn.onclick=function(){
       workspaceMode=btn.dataset.mode;
-      if(workspaceMode==="write") writeMode="journal";
+      if(workspaceMode==="notebook")stuffLens=null;
       stageFilter=workspaceMode === "notebook" ? "pool" : "home";
       render();
     };
@@ -3706,12 +3704,12 @@
     document.getElementById("utilMenu").style.display = "none";
     document.getElementById("tourGate").classList.add("open");
   };
-  document.getElementById("journalShortcut").onclick = function () {
-    workspaceMode = "write";
-    writeMode = "journal";
-    stageFilter = "home";
-    render();
-  };
+  function startJournal(origin,id){
+    writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;render();
+  }
+  document.getElementById("journalShortcut").onclick=function(){stuffLens="journal";workspaceMode="notebook";stageFilter="pool";render();};
+  document.getElementById("captureJournal").onclick=function(){startJournal("capture");};
+  document.getElementById("notebookVolume").onclick=openVolumeExport;
   draft.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
     var send = workspaceMode === "capture" ? !e.shiftKey : (e.metaKey || e.ctrlKey) && !e.shiftKey;
@@ -3826,7 +3824,7 @@
     }
     (state.truths || []).forEach(function (e) { append("truth", e, entryDate(e), "entry"); });
     (state.bits || []).forEach(function (e) { append("question", e, entryDate(e), "entry"); });
-    (state.notes || []).forEach(function (n) { append("journal", n, n.updated || 0, "journal"); });
+    (state.notes || []).forEach(function (n) { append("journal", n, entryDate(n), "journal"); });
     out.sort(function (a,b) { return a.date - b.date || a.key.localeCompare(b.key); });
     return out;
   }
@@ -4134,7 +4132,7 @@
   function volumeSourceDates() {
     var dates = [];
     (state.truths || []).forEach(function (e) { var d = entryDate(e); if (d) dates.push(d); });
-    (state.notes || []).forEach(function (n) { if (n.updated) dates.push(n.updated); });
+    (state.notes || []).forEach(function (n) { if (entryDate(n)) dates.push(entryDate(n)); });
     dates.sort(function (a, b) { return a - b; });
     return dates;
   }
@@ -4189,8 +4187,8 @@
       if (opts.scope === "quotes" && !hasSpeaker) return;
       out.push({ kind:"entry", date:d, entry:e, text:e.text || "" });
     });
-    if (opts.scope === "all" && opts.journal && !opts.gratitude) (state.notes || []).forEach(function (n) {
-      var d = n.updated || 0; if (!d || d < opts.from || d > opts.to) return;
+    if (opts.scope === "all" && opts.journal) (state.notes || []).forEach(function (n) {
+      var d = entryDate(n); if (!d || d < opts.from || d > opts.to || (opts.gratitude&&!n.grateful)) return;
       out.push({ kind:"journal", date:d, entry:n, text:n.text || "" });
     });
     out.sort(function (a, b) { return a.date - b.date || (a.entry.id || "").localeCompare(b.entry.id || ""); });
@@ -4289,7 +4287,7 @@
           setText("times", "normal", 9.6, 34);
         });
 
-        if (item.kind === "entry") {
+        if (item.kind === "entry" || item.kind==="journal") {
           var refs = entryRefs(e).slice().sort(refSort), voices = entryVoices(e).slice(), tags = (e.tags || []).slice();
           var refText = refs.map(refLabel).join(" · "), voiceText = voices.join(" · "), tagText = tags.join(" · ");
           var metaValues = [refText, voiceText, tagText].filter(Boolean), metaHeight = 0;
@@ -4565,7 +4563,7 @@
   // ——— bit workbench ———
   var workbenchId = null, workbenchKind = "bit";
   function benchFind() {
-    var pool = workbenchKind === "truth" ? (state.truths || []) : state.bits;
+    var pool = workbenchKind === "journal" ? (state.notes||[]) : workbenchKind === "truth" ? (state.truths || []) : state.bits;
     return pool.find(function (x) { return x.id === workbenchId; });
   }
   function sizeWorkbenchEditors() {
@@ -4709,6 +4707,10 @@
   };
   document.getElementById("wbPrev").onclick = function () { saveWorkbench(); browseGo(-1); };
   document.getElementById("wbNext").onclick = function () { saveWorkbench(); browseGo(1); };
+  document.getElementById("ponderGuided").onclick=function(){
+    saveWorkbench();studyKey=workbenchId;storeStudyDrafts();clearBrowse();browseReturn=null;weekReturn=false;workbenchId=null;document.getElementById("workbenchOverlay").classList.remove("open");
+    writingOrigin="notebook";workspaceMode="write";stageFilter="home";writeMode="guided";render();
+  };
   document.getElementById("wbClose").onclick = function () {
     saveWorkbench();
     clearBrowse();
@@ -4868,12 +4870,12 @@
     function entryCard(e,source) {
       var card=el("article","week-entry");
       card.tabIndex=0; card.setAttribute("role","button");
-      card.setAttribute("aria-label","Open entry in Workbench");
+      card.setAttribute("aria-label","Open entry in Ponder");
       if(source)card.appendChild(el("div","week-source",source));
       card.appendChild(el("p","week-entry-text",e.text||""));
       var wn=String(e.workshop||"").trim();
       if(wn){var preview=el("div","week-entry-notes",wn); if(wn.length>190||wn.split("\n").length>3)preview.classList.add("clipped"); card.appendChild(preview);}
-      card.title="Open in Workbench";
+      card.title="Open in Ponder";
       card.onclick=function(){openEntry(e);};
       card.onkeydown=function(event){if(event.key==="Enter"||event.key===" "){event.preventDefault();openEntry(e);}};
       return card;
@@ -5274,7 +5276,9 @@
   // Lenses over the stuff list — not filters you have to clear, just a way to
   // look at one kind of thing. Tap the active one again to see everything.
   var stuffLens = null;   // null | "ref" | "voice" | "grateful"
+  function isJournalEntry(x){return (state.notes||[]).indexOf(x)!==-1;}
   function lensMatch(x) {
+    if(stuffLens==="journal")return isJournalEntry(x);
     if (stuffLens === "ref") return syncRefs(x).length > 0;
     if (stuffLens === "voice") return entryVoices(x).length > 0;
     if (stuffLens === "grateful") return !!x.grateful;
@@ -5285,9 +5289,10 @@
     function count(fn) { return (pool || []).filter(fn).length; }
     var defs = [
       { key: null, label: "all", n: (pool || []).length },
-      { key: "ref", label: "✝ scripture", n: count(function (x) { return syncRefs(x).length > 0; }) },
-      { key: "voice", label: "❝ quotes", n: count(function (x) { return entryVoices(x).length > 0; }) },
-      { key: "grateful", label: "❦ gratitude", n: count(function (x) { return !!x.grateful; }) }
+      { key: "ref", label: "Scriptures", n: count(function (x) { return syncRefs(x).length > 0; }) },
+      { key: "voice", label: "Quotes", n: count(function (x) { return entryVoices(x).length > 0; }) },
+      { key: "grateful", label: "Gratitude", n: count(function (x) { return !!x.grateful; }) },
+      {key:"journal",label:"Journal",n:count(isJournalEntry)}
     ];
     defs.forEach(function (d) {
       // a lens with nothing behind it is just noise — hide it
@@ -5317,7 +5322,7 @@
   function renderTruths() {
     var list = document.getElementById("list");
     list.innerHTML = "";
-    var all = state.truths || [];
+    var all = (state.truths || []).concat((state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;}));
     if (all.length === 0) {
       list.appendChild(el("p", "empty", "Nothing captured yet."));
       return;
@@ -5328,6 +5333,7 @@
       list.appendChild(el("p", "empty",
         stuffLens === "grateful" ? "Nothing marked as gratitude yet." :
         stuffLens === "ref" ? "Nothing with a scripture yet." :
+        stuffLens==="journal"?"No journal entries yet.":
         "Nothing with a speaker yet."));
       return;
     }
@@ -5347,8 +5353,23 @@
       hdr.onclick = function () { openDays[g.key] = !isOpen; render(); };
       list.appendChild(hdr);
       if (!isOpen) return;
-      g.items.forEach(function (t) { renderTruthCard(t, list); });
+      g.items.forEach(function (t) { if(isJournalEntry(t))renderJournalCard(t,list);else renderTruthCard(t,list); });
     });
+  }
+  function renderJournalCard(note,list){
+    var open=expandedTruth===note.id,card=el("article","journal-entry-card"+(open?" open":""));
+    card.appendChild(el("div","journal-entry-kind","Journal"));
+    var text=el("p",null,note.text||"");text.onclick=function(){expandedTruth=open?null:note.id;render();};attachLongPressCopy(text,function(){return clipboardEntryText(note);});card.appendChild(text);
+    var attribution=entryVoices(note).concat(syncRefs(note).map(refLabel));if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
+    if(open){
+      card.appendChild(buildExpandedMeta(note,"journal"));
+      var controls=el("div","journal-entry-controls"),edit=el("button",null,"Edit"),pdf=el("button",null,"PDF"),remove=el("button",null,"Delete");
+      edit.onclick=function(){startJournal("notebook",note.id);};
+      pdf.onclick=function(){sharePDF(note);};
+      remove.onclick=function(){if(!confirm("Delete this journal entry?"))return;state.notes=state.notes.filter(function(n){return n.id!==note.id;});expandedTruth=null;save();render();};
+      controls.appendChild(edit);controls.appendChild(pdf);controls.appendChild(remove);card.appendChild(controls);
+    }
+    list.appendChild(card);
   }
   function renderTruthCard(t, list) {
       var isOpen = expandedTruth === t.id;
@@ -5421,6 +5442,7 @@
       });
     }
     tally(state.truths);
+    tally(state.notes);
     tally(state.bits);
     tally(state.buried);
     var names = Object.keys(counts);
@@ -5638,8 +5660,8 @@
     });
     (state.notes || []).forEach(function (nt) {
       var txt = typeof nt === "string" ? nt : (nt.text || "");
-      if (txt.toLowerCase().indexOf(q) !== -1) {
-        results.push({ text: txt.length > 140 ? txt.slice(0, 140) + "…" : txt, label: "note", open: null });
+      if (txt.toLowerCase().indexOf(q) !== -1 || (typeof nt==="object" && hits(nt))) {
+        results.push({ text: txt.length > 140 ? txt.slice(0, 140) + "…" : txt, label: "Journal", open:nt.id?function(){openWorkbench(nt.id,"journal");}:null });
       }
     });
     (state.buried || []).forEach(function (b) {
@@ -5669,7 +5691,7 @@
 
       var shell = el("div", "swipe-shell");
       var develop = el("button", "swipe-act swipe-promote", "develop");
-      develop.title = "Open this entry in Workbench";
+      develop.title = "Open this entry in Ponder";
       develop.onclick = function (e) { e.stopPropagation(); closeSwipe(); openWorkbench(r.entry.id, r.kind); };
       var bury = el("button", "swipe-act swipe-kill", "🪦");
       bury.title = "Bury it — recoverable from the vault";
