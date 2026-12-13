@@ -1145,6 +1145,72 @@
   #ponderGuided {color:var(--accent);}
   #workbenchOverlay.wb-typing #ponderGuided {display:none;}
 
+
+  /* Compact reading-first layout */
+  .wrap {max-width:650px;padding-inline:22px;}
+  .bannerband {position:relative;text-align:left;margin:0;padding:23px 48px 12px 0;border:0;}
+  .banner-title {font-size:clamp(26px,6.8vw,33px);letter-spacing:-.04em;white-space:nowrap;}
+  .header-settings {position:absolute;right:0;top:16px;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:var(--muted);border-radius:6px;}
+  .backup {position:relative;display:block;margin:0;padding:0;border:0;}
+  .backup .util-menu {position:absolute;z-index:30;right:0;top:0;width:min(100%,390px);max-height:70dvh;overflow:auto;box-shadow:0 12px 32px #0003;margin:0;padding:14px;border-radius:8px;}
+  .settings-account {display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:4px 6px 10px;border-bottom:1px solid var(--rule);}
+  .main-modes {margin:0 0 14px;border-bottom:1px solid var(--rule);}
+  .main-modes button {min-height:43px;padding:8px 0;font-size:14px;}
+  .search-row {margin:0 0 7px;}
+  .search-row input {min-height:42px;padding:10px 12px;}
+  .notebook-rail {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;}
+  .notebook-rail .section-row {margin:0;flex:1;min-width:0;}
+  .notebook-select {max-width:100%;min-height:42px;border:0;background:var(--page);color:var(--ink);font:600 15px var(--ui);padding:7px 4px 7px 0;}
+  .notebook-tools {flex:0 0 auto;margin:0;padding:0;border:0;display:block;}
+  .tools-menu {position:relative;}
+  .tools-menu summary {list-style:none;cursor:pointer;height:42px;min-width:44px;display:grid;place-items:center;padding:0;color:var(--muted);font-size:17px;letter-spacing:2px;}
+  .tools-menu summary::-webkit-details-marker {display:none;}
+  .tools-menu .notebook-links {position:absolute;top:42px;right:0;z-index:20;min-width:200px;max-height:55dvh;overflow:auto;background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:8px 12px;box-shadow:0 9px 22px #0003;}
+  .tools-menu .notebook-links button {white-space:normal;width:100%;opacity:1;padding:7px 0;}
+  #searchOut:empty {display:none;}
+  .day-fold,.day-mark,.day-fold.older {font-size:14px;min-height:37px;padding:7px 0 4px;}
+  .day-fold::after {opacity:.3;}
+  #list .swipe-shell .swipe-face,.journal-entry-card {padding:11px 2px 13px;border-bottom-color:color-mix(in srgb,var(--rule) 55%,transparent);}
+  #list .truth-card > p,#list .bit > .bit-text,.journal-entry-card > p {font-size:18px;line-height:1.48;}
+  .journal-entry-kind {margin:0 0 3px;font-size:11px;}
+  #composer .cap-dest {display:none !important;}
+  #composer #draft {min-height:185px;}
+  #composer .cap-attach,#composer .cap-attach:not(:has(.ref-input)) {display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 14px;border:0;padding:4px 0;}
+  #composer .cap-attach #capRefs,#composer .cap-attach #capVoices {flex:0 1 auto;min-width:0;max-width:100%;}
+  #composer .cap-attach .ref-add {min-height:42px;padding:0 3px;text-align:left;white-space:normal;}
+  #composer .cap-attach:not(:has(.ref-input)) .ref-add {width:auto;}
+  .capture-details {margin-left:auto;max-width:100%;}
+  .capture-details summary {min-height:42px;padding:13px 0;cursor:pointer;color:var(--muted);font:13px var(--ui);}
+  .capture-details[open] {flex-basis:100%;margin-left:0;}
+  #composer .capture-details:not([open]) #capGrat {display:none !important;}
+  #composer .cap-attach #capGrat {display:flex !important;gap:12px;flex-wrap:wrap;}
+  #composer .capture-end {gap:8px;margin-top:0;border-top:1px solid var(--rule);padding-top:8px;}
+  #captureJournal {margin:0;padding:8px 0;font-size:13px;}
+  #captureStatus {font-size:12px;}
+  body.capture-keyboard #composer .cap-attach {height:auto;min-height:0;max-height:34%;flex:0 1 auto;overflow:auto;}
+  body.capture-keyboard #composer #draft {min-height:0;}
+  .journal-mode-picker {display:flex;gap:18px;border-bottom:1px solid var(--rule);}
+  .journal-mode-picker button {min-height:42px;background:transparent;border:0;border-bottom:2px solid transparent;font:14px var(--ui);color:var(--muted);}
+  .journal-mode-picker button[aria-pressed="true"] {color:var(--ink);border-bottom-color:var(--accent);font-weight:600;}
+  .journal-prompt-box {padding:14px 0 6px;}
+  .journal-prompt-box p {font:italic 19px/1.45 var(--serif);margin:0 0 6px;}
+  .journal-prompt-box button,.journal-gratitude {background:transparent;border:0;color:var(--accent);font:13px var(--ui);min-height:40px;padding:0;text-align:left;}
+  .journal-gratitude {align-self:flex-start;}
+  .journal-panel.study-typing .journal-mode-picker,.journal-panel.study-typing .journal-prompt-box,.journal-panel.study-typing .journal-gratitude {flex:0 0 auto;}
+  @media (min-width:1000px), (min-width:700px) and (orientation:landscape) {
+    body[data-mode="notebook"] .wrap {display:block;max-width:760px;}
+    body[data-mode="notebook"] .notebook-rail {display:flex;border:0;padding:0;}
+    body[data-mode="notebook"] #sectionRow {display:flex;flex-direction:row;}
+    body[data-mode="notebook"] #notebookTools {display:block;}
+    body[data-mode="capture"] #composer:not([hidden]) {display:flex;flex-direction:column;gap:0;}
+    body[data-mode="capture"] #composer #draft {min-height:240px;}
+    body.capture-keyboard #composer #draft {min-height:0;}
+    body.capture-keyboard #composer:not([hidden]) {max-width:650px;}
+    .main-modes {gap:0;}
+    .main-modes button {flex:1;}
+  }
+  @media(max-width:360px){.wrap{padding-inline:16px;}.banner-title{font-size:25px;}}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1162,16 +1228,44 @@
 <div class="wrap">
   <div class="bannerband">
     <p class="banner-title">The Good Plates</p>
-    <p class="banner-sub">small plates</p>
+    <button id="utilBtn" class="header-settings" title="Settings" aria-label="Settings" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg></button>
   </div>
 
 
 
+  <div class="backup">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="util-menu" id="utilMenu" style="display:none"><div class="settings-account"><span class="sync-chip" id="syncStatus"></span><span class="backup-note" id="authWho"></span></div>
+      <div class="theme-block">
+        <span class="theme-label">Notebook</span>
+        <div class="theme-picker" id="themePicker" aria-label="Notebook theme"></div>
+      </div>
+      <div class="appearance-block">
+        <span class="theme-label">Appearance</span>
+        <div class="appearance-picker" id="appearancePicker" aria-label="Day or night appearance"></div>
+      </div>
+      <button id="tourReplay">Replay tutorial</button>
+      <button id="autoRefsToggle">Auto-detect scriptures: off</button>
+      <button id="quickExportMoreBtn">Quick export a day</button>
+      <button id="volumeBtn">Create a volume</button>
+      <button id="exportBtn">Export backup</button>
+      <button id="importBtn">Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" />
+      <button id="signOut" class="util-signout">Sign out</button>
+    </div>
+  </div>
   <nav class="main-modes" aria-label="Workspace"><button data-mode="capture">Capture</button><button data-mode="notebook">Notebook</button></nav>
+  <div class="search-row" id="searchRow"><input type="search" id="searchBox" placeholder="Search notebook" autocomplete="off" /></div>
   <div class="notebook-rail"><div class="section-row" id="sectionRow"></div>
-  <div id="notebookTools" class="notebook-tools" aria-label="Notebook collections"><details class="notebook-group"><summary>Collections</summary><div class="notebook-links"><button class="notes-tab" id="notebookVolume">Create a volume</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button></div></details><details class="notebook-group"><summary>Other tools</summary><div class="notebook-links"><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="journalShortcut">Journal</button><button class="notes-tab" id="dailyShortcut">Daily 3</button></div></details></div></div>
-  <div class="search-row" id="searchRow">
-    <input type="search" id="searchBox" placeholder="search entries, context, talks / lessons…" autocomplete="off" />
+    <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="notebookVolume">Create a volume</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div>
   </div>
   <div id="searchOut"></div>
 
@@ -1183,10 +1277,10 @@
   <div class="cap-attach">
     <div class="ref-line cap-refs" id="capRefs"></div>
     <div class="ref-line cap-refs voice-line" id="capVoices"></div>
-    <div class="ref-line cap-refs" id="capGrat"></div>
+    <details class="capture-details" id="captureDetails"><summary id="captureDetailsLabel">Details</summary><div class="ref-line cap-refs" id="capGrat"></div></details>
   </div>
 
-  <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save</button></div><button type="button" id="captureJournal" class="capture-journal-link">Write in journal</button></section>
+  <div class="capture-end"><button type="button" id="captureJournal" class="capture-journal-link">Write in journal</button><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save</button></div></section>
   <div class="wisdom" id="wisdom" style="display:none"></div>
 
   <div id="copyToast" class="copy-toast">copied</div>
@@ -1211,37 +1305,6 @@
   <div id="d3Host" style="display:none"></div>
   <p class="empty" id="empty" style="display:none"></p>
 
-  <div class="backup">
-    
-    
-    
-    
-    
-    
-    
-    
-    <button class="notes-tab" id="utilBtn" title="More">⚙ more</button>
-    <span class="sync-chip" id="syncStatus"></span>
-    <span class="backup-note" id="authWho"></span>
-    <div class="util-menu" id="utilMenu" style="display:none">
-      <div class="theme-block">
-        <span class="theme-label">Notebook</span>
-        <div class="theme-picker" id="themePicker" aria-label="Notebook theme"></div>
-      </div>
-      <div class="appearance-block">
-        <span class="theme-label">Appearance</span>
-        <div class="appearance-picker" id="appearancePicker" aria-label="Day or night appearance"></div>
-      </div>
-      <button id="tourReplay">Replay tutorial</button>
-      <button id="autoRefsToggle">Auto-detect scriptures: off</button>
-      <button id="quickExportMoreBtn">Quick export a day</button>
-      <button id="volumeBtn">Create a volume</button>
-      <button id="exportBtn">Export backup</button>
-      <button id="importBtn">Import</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" />
-      <button id="signOut" class="util-signout">Sign out</button>
-    </div>
-  </div>
   <div class="notes-overlay" id="browseOverlay">
     <div class="notes-inner">
       <div class="notes-head">
@@ -3064,30 +3127,39 @@
   function renderWriteModeTabs(host){
     var back=el("button","writing-back",writingOrigin==="notebook"?"‹ Notebook":"‹ Capture");back.onclick=function(){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;render();};host.appendChild(back);
   }
+  var journalGuided=false,journalPromptIndex=0,journalGratitude=false;
+  var journalPrompts=["Where did you see God’s hand today?","What happened today that you want to remember?","What did you learn today?","What are you grateful for right now?","What are you wrestling with, and what would you like to ask God?","Whose example helped you today?"];
   function renderJournal(host){
     var panel=el("section","journal-panel");host.appendChild(panel);
     var head=el("div","journal-headline");
     head.appendChild(el("h2","journal-title",journalEditing ? "Edit entry" : "Today"));
     head.appendChild(el("span","journal-date",new Date(journalEditing ? ((state.notes||[]).find(function(n){return n.id===journalEditing;})||{}).created || ((state.notes||[]).find(function(n){return n.id===journalEditing;})||{}).updated || Date.now() : Date.now()).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})));
     panel.appendChild(head);
-    var journalTools=el("div","journal-tools");
-    var gratitude=el("button","journal-cancel","Record gratitude");
-    gratitude.onclick=function(){workspaceMode="capture";stageFilter="home";pendingGrateful=true;renderCapGrat();render();document.getElementById("draft").focus();};
-    journalTools.appendChild(gratitude);panel.appendChild(journalTools);
     var current=journalEditing ? (state.notes||[]).find(function(n){return n.id===journalEditing;}) : null;
     if(journalEditing && !current) journalEditing=null;
+    var writingModes=el("div","journal-mode-picker");
+    var free=el("button",null,"Free writing"),guided=el("button",null,"Guided writing");
+    free.setAttribute("aria-pressed",String(!journalGuided));guided.setAttribute("aria-pressed",String(journalGuided));
+    writingModes.appendChild(free);writingModes.appendChild(guided);panel.appendChild(writingModes);
+    var promptBox=el("div","journal-prompt-box"),prompt=el("p",null,journalPrompts[journalPromptIndex]),next=el("button",null,"Another prompt");
+    next.onclick=function(){journalPromptIndex=(journalPromptIndex+1)%journalPrompts.length;prompt.textContent=journalPrompts[journalPromptIndex];};
+    promptBox.appendChild(prompt);promptBox.appendChild(next);promptBox.hidden=!journalGuided;panel.appendChild(promptBox);
+    free.onclick=function(){journalGuided=false;promptBox.hidden=true;free.setAttribute("aria-pressed","true");guided.setAttribute("aria-pressed","false");};
+    guided.onclick=function(){journalGuided=true;promptBox.hidden=false;free.setAttribute("aria-pressed","false");guided.setAttribute("aria-pressed","true");};
     var area=el("textarea","notes-canvas journal-writing");area.id="journalWriting";area.setAttribute("aria-label","Journal entry");area.placeholder="Write freely…";area.value=current ? current.text : journalDraft;panel.appendChild(area);
+    var mark=el("button","journal-gratitude",journalGratitude?"✓ Gratitude":"Mark as gratitude");
+    mark.setAttribute("aria-pressed",String(journalGratitude));mark.onclick=function(){journalGratitude=!journalGratitude;mark.textContent=journalGratitude?"✓ Gratitude":"Mark as gratitude";mark.setAttribute("aria-pressed",String(journalGratitude));};panel.appendChild(mark);
     var actions=el("div","journal-actions"),saveBtn=el("button","journal-save",current ? "Update entry" : "Save entry"),status=el("span","journal-status");
     saveBtn.disabled=!area.value.trim();
     area.oninput=function(){saveBtn.disabled=!area.value.trim();status.textContent="";if(!journalEditing)storeJournalDraft(area.value);};
     saveBtn.onclick=function(){
       var t=area.value.trim();if(!t)return;var now=Date.now();if(!state.notes)state.notes=[];
-      if(journalEditing){state.notes=state.notes.map(function(n){return n.id===journalEditing?Object.assign({},n,{text:t,created:n.created||n.updated,updated:now}):n;});}
-      else {state.notes.unshift({id:"journal-"+now.toString(36),text:t,created:now,updated:now});}
-      save();var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing)storeJournalDraft("");if(wasEditing&&writingOrigin==="notebook"){workspaceMode="notebook";stageFilter="pool";}else{status.textContent="Saved";}render();
+      if(journalEditing){state.notes=state.notes.map(function(n){return n.id===journalEditing?Object.assign({},n,{text:t,created:n.created||n.updated,updated:now,grateful:journalGratitude}):n;});}
+      else {state.notes.unshift({id:"journal-"+now.toString(36),text:t,created:now,updated:now,grateful:journalGratitude});}
+      save();journalGratitude=false;var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing)storeJournalDraft("");if(wasEditing&&writingOrigin==="notebook"){workspaceMode="notebook";stageFilter="pool";}else{status.textContent="Saved";}render();
     };
     actions.appendChild(saveBtn);
-    if(current){var cancel=el("button","journal-cancel","Cancel edit");cancel.onclick=function(){journalEditing=null;render();};actions.appendChild(cancel);}
+    if(current){var cancel=el("button","journal-cancel","Cancel edit");cancel.onclick=function(){journalEditing=null;journalGratitude=false;render();};actions.appendChild(cancel);}
     actions.appendChild(status);panel.appendChild(actions);
   }
   function renderStudy(host){
@@ -3248,19 +3320,10 @@
       renderStudy(writingList);
       return;
     }
-    function sectionCard(key, label, count) {
-      var btn = el("button", "section-card" + (stageFilter === key ? " active" : ""));
-      btn.appendChild(el("span", "sc-label", label));
-      btn.appendChild(el("span", "sc-count", String(count)));
-      btn.onclick = function () {
-        stageFilter = key;
-        setOpen = null;
-        render();
-      };
-      srow.appendChild(btn);
-    }
-    sectionCard("pool", "entries", (state.truths || []).length+(state.notes||[]).length);
-    sectionCard("sets", "talks / lessons", (state.sets || []).length);
+    var chooser=el("select","notebook-select");chooser.setAttribute("aria-label","Notebook collection");
+    [["all","All entries"],["ref","Scriptures"],["voice","Quotes"],["grateful","Gratitude"],["journal","Journal"],["sets","Talks / lessons"],["daily3","Daily 3"]].forEach(function(pair){var opt=el("option",null,pair[1]);opt.value=pair[0];chooser.appendChild(opt);});
+    chooser.value=stageFilter==="sets"?"sets":stageFilter==="daily3"?"daily3":stuffLens||"all";
+    chooser.onchange=function(){var v=chooser.value;stageFilter=v==="sets"||v==="daily3"?v:"pool";stuffLens=stageFilter==="pool"&&v!=="all"?v:null;setOpen=null;render();};srow.appendChild(chooser);
     document.getElementById("dailyShortcut").onclick=function(){stageFilter="daily3";render();};
 
     var capWrap = document.querySelector(".capture");
@@ -3338,7 +3401,7 @@
     bGroups.forEach(function (g, gi) {
       if (gi < RECENT_DAYS) {
         // browsable band: quiet divider, then the cards themselves
-        var div = el("div", "day-mark", truthDayLabel(g.at) + " · " + g.items.length);
+        var div = el("div", "day-mark", truthDayLabel(g.at));
         list.appendChild(div);
         g.items.forEach(function (b) { renderCard(b, list, true); });
         if (gi === RECENT_DAYS - 1 && bGroups.length > RECENT_DAYS) {
@@ -3349,7 +3412,7 @@
       // older: collapsed fold, lightened
       var fk = "b:" + g.key;
       var isOpen = (fk in openDays) ? openDays[fk] : false;
-      var hdr = el("button", "day-fold older" + (isOpen ? " open" : ""), truthDayLabel(g.at) + " · " + g.items.length);
+      var hdr = el("button", "day-fold older" + (isOpen ? " open" : ""), truthDayLabel(g.at));
       hdr.onclick = function () { openDays[fk] = !isOpen; render(); };
       list.appendChild(hdr);
       if (!isOpen) return;
@@ -3525,7 +3588,7 @@
       row.appendChild(input);
       setTimeout(function () { input.focus({preventScroll:true}); }, 0);
     } else {
-      var add = el("button", "ref-add", pendingRefs.length ? "+ scripture" : "Scripture");
+      var add = el("button", "ref-add", pendingRefs.length ? "+ scripture" : "+ Scripture");
       add.title = "Attach a scripture — it won't be added to your text";
       add.onclick = function () { capRefEditing = true; renderCapRefs(); };
       row.appendChild(add);
@@ -3543,6 +3606,7 @@
   function renderCapGrat() {
     var row = document.getElementById("capGrat");
     row.innerHTML = "";
+    var detailLabel=document.getElementById("captureDetailsLabel");if(detailLabel)detailLabel.textContent=[pendingGrateful?"Gratitude":"",pendingContext?pendingContext.charAt(0).toUpperCase()+pendingContext.slice(1):""].filter(Boolean).join(" · ")||"Details";
     var btn = el("button", "ref-add grat-btn" + (pendingGrateful ? " on" : ""), pendingGrateful ? "✓ Gratitude" : "Gratitude");
     btn.title = "Mark this as a gratitude";
     btn.onclick = function () { pendingGrateful = !pendingGrateful; renderCapGrat(); };
@@ -3593,7 +3657,7 @@
         });
       setTimeout(function () { input.focus({preventScroll:true}); }, 0);
     } else {
-      var add = el("button", "ref-add", pendingVoices.length ? "+ speaker" : "Speaker");
+      var add = el("button", "ref-add", pendingVoices.length ? "+ speaker" : "+ Speaker");
       add.title = "Attach who said it — it won't be added to your text";
       add.onclick = function () { capVoiceEditing = true; renderCapVoices(); };
       row.appendChild(add);
@@ -3696,16 +3760,23 @@
   function renderAppearancePicker(){var host=document.getElementById("appearancePicker");if(!host)return;host.innerHTML="";[["auto","Auto"],["day","Day"],["night","Night"]].forEach(function(pair){var b=el("button","appearance-choice"+(state.appearance===pair[0]?" on":""),pair[1]);b.type="button";b.setAttribute("aria-pressed",String(state.appearance===pair[0]));b.onclick=function(){state.appearance=pair[0];applyTheme();save();renderAppearancePicker();renderThemePicker();if(postEntry)renderPostMaker();};host.appendChild(b);});}
   renderThemePicker();renderAppearancePicker();
   if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)"),appearanceChanged=function(){if(state.appearance==="auto"){applyTheme();renderThemePicker();if(postEntry)renderPostMaker();}};try{mq.addEventListener("change",appearanceChanged);}catch(e){try{mq.addListener(appearanceChanged);}catch(e2){}}}
-  document.getElementById("utilBtn").onclick = function () {
+  document.getElementById("utilBtn").onclick = function (event) {
+    event.stopPropagation();
     var m = document.getElementById("utilMenu");
     m.style.display = m.style.display === "none" ? "flex" : "none";
+    this.setAttribute("aria-expanded",String(m.style.display==="flex"));
   };
+  document.addEventListener("click",function(event){
+    var menu=document.getElementById("utilMenu"),btn=document.getElementById("utilBtn");
+    if(menu.style.display!=="none"&&!menu.contains(event.target)&&!btn.contains(event.target)){menu.style.display="none";btn.setAttribute("aria-expanded","false");}
+    var tools=document.querySelector(".tools-menu");if(tools&&tools.open&&(!tools.contains(event.target)||event.target.closest(".notebook-links button")))tools.open=false;
+  });
   document.getElementById("tourReplay").onclick = function () {
     document.getElementById("utilMenu").style.display = "none";
     document.getElementById("tourGate").classList.add("open");
   };
   function startJournal(origin,id){
-    writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;render();
+    writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;journalGuided=false;journalGratitude=!!(id&&(state.notes||[]).find(function(n){return n.id===id&&n.grateful;}));render();
   }
   document.getElementById("journalShortcut").onclick=function(){stuffLens="journal";workspaceMode="notebook";stageFilter="pool";render();};
   document.getElementById("captureJournal").onclick=function(){startJournal("capture");};
@@ -5327,7 +5398,6 @@
       list.appendChild(el("p", "empty", "Nothing captured yet."));
       return;
     }
-    list.appendChild(buildLensRow(all));
     var truths = all.filter(lensMatch);
     if (truths.length === 0) {
       list.appendChild(el("p", "empty",
@@ -5349,7 +5419,7 @@
     });
     groups.forEach(function (g, i) {
       var isOpen = (g.key in openDays) ? openDays[g.key] : i < 3;
-      var hdr = el("button", "day-fold" + (isOpen ? " open" : ""), truthDayLabel(g.at) + " · " + g.items.length);
+      var hdr = el("button", "day-fold" + (isOpen ? " open" : ""), truthDayLabel(g.at));
       hdr.onclick = function () { openDays[g.key] = !isOpen; render(); };
       list.appendChild(hdr);
       if (!isOpen) return;
