@@ -1712,11 +1712,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .wisdom-q {font:italic 15.5px/1.58 var(--serif);}
   .wisdom-by {font-size:12px;}
   .wisdom-next {font-size:15px;margin-top:7px;}
-  .backup.footer-tools {display:flex;justify-content:center;align-items:center;position:relative;margin:22px 0 0;padding:8px 0 0;border-top:1px solid var(--rule);}
+  .backup.footer-tools {display:flex;justify-content:flex-end;align-items:center;position:relative;margin:16px 0 0;padding:4px 0 0;border-top:1px solid var(--rule);}
   .backup.footer-tools #utilBtn {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:transparent;border-radius:0;color:var(--muted);font:400 13px var(--ui);padding:7px 14px;}
   .backup.footer-tools #utilBtn[aria-expanded="true"] {color:var(--accent2);}
   .backup.footer-tools #utilBtn svg {width:18px;height:18px;}
-  .backup.footer-tools .util-menu {top:auto;bottom:calc(100% + 5px);left:50%;right:auto;transform:translateX(-50%);max-height:65dvh;width:min(100%,390px);}
+  .backup.footer-tools .util-menu {top:auto;bottom:calc(100% + 5px);left:auto;right:0;transform:none;max-height:65dvh;width:min(100%,390px);}
   body.capture-keyboard .footer-tools {display:none!important;}
 
 
@@ -1762,6 +1762,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .record-detail-btn {background:transparent;border:0;color:var(--accent2);font:400 13px var(--ui);min-height:40px;padding:4px 0 4px 8px;flex-shrink:0;}
   body[data-mode="notebook"] .search-row {margin:0 0 8px;}
 
+  /* A reading-first record: quiet controls, flat chronological passages. */
+  .backup.footer-tools #utilBtn {padding:6px 8px;min-width:44px;opacity:.8;}
+  .backup.footer-tools #utilBtn:hover,.backup.footer-tools #utilBtn[aria-expanded="true"] {opacity:1;}
+  .wisdom {padding-bottom:4px;cursor:pointer;}
+  .record-heading {min-height:44px;margin:0 0 5px;}
+  .record-volume-button {background:transparent;border:0;color:var(--ink);font:600 19px/1.2 var(--ui);min-height:44px;text-align:left;padding:3px 0;cursor:pointer;}
+  .record-browse-line {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1px 0 7px;}
+  .record-browse-select {font:500 14px var(--ui);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:3px;min-height:42px;max-width:68%;padding:5px 10px;}
+  .record-entry-count,.record-entry-date {font:400 12px/1.4 var(--ui);color:var(--muted);}
+  body[data-mode="notebook"] .notebook-rail {margin:0 0 7px;}
+  .record-month {font:600 12px/1.3 var(--ui);letter-spacing:.075em;text-transform:uppercase;color:var(--accent2);margin:19px 0 2px;padding:0 0 8px;border-bottom:1px solid var(--rule);}
+  .record-month:first-child {margin-top:12px;}
+  #list .truth-card > p,.journal-entry-card > p {font-size:16px;line-height:1.55;}
+  #list .truth-card:not(.open) > p {max-height:6.2em;}
+  #list .swipe-shell .truth-card {padding:11px 2px 6px;}
+  .record-card-footer {margin-top:1px;min-height:37px;gap:8px;}
+  .record-detail-btn {min-height:40px;color:var(--muted);font-size:12px;}
+  .journal-reveal-title::before {display:none;}
+  .journal-reveal-title {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .journal-date-small {font:400 12px var(--ui);color:var(--muted);}
+  .journal-reveal {min-height:44px;padding:6px 0;}
+  #goodThingsComposer {gap:7px;padding-top:2px;}
+  #goodThingDraft {min-height:104px;height:104px;font-size:16px;padding:12px;}
+  #goodThingDraft::placeholder {font-size:16px;}
+  .good-things-actions {display:flex;align-items:center;gap:12px;}
+  .good-things-actions #saveGoodThing {flex:1;min-width:0;width:auto;font-size:14px;min-height:44px;}
+  .good-things-actions #goodThingsJournal {align-self:center;padding:3px 2px;white-space:nowrap;}
+  .good-things-count {margin:7px 0 0;border:0;padding:4px 0 0;font-size:12px;}
+  body[data-mode="goodthings"] #list .truth-card > p {font-size:15.5px;}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1789,7 +1819,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
   <nav class="main-modes" aria-label="Workspace"><button data-mode="capture" aria-label="Recognize" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M1.8 16C5.9 9.7 10.5 6.6 16 6.6s10.1 3.1 14.2 9.4C26.1 22.3 21.5 25.4 16 25.4S5.9 22.3 1.8 16Zm14.2-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/><circle cx="16" cy="16" r="3.7"/></svg><span>Recognize</span></button><button data-mode="goodthings" aria-label="Good things" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="7.6"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.5 6.5l2.8 2.8m13.4 13.4 2.8 2.8M6.5 25.5l2.8-2.8M22.7 9.3l2.8-2.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Good things</span></button><button data-mode="notebook" aria-label="Remember" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
-  <div class="notebook-rail"><div class="record-heading"><h1>Your Record.</h1>
+  <div class="notebook-rail"><div class="record-heading"><button id="recordVolumeButton" class="record-volume-button" type="button" aria-label="Bookshelf" aria-expanded="false">Volume 01 <span aria-hidden="true">⌄</span></button>
     <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="recordTalks">Talks / lessons</button><button class="notes-tab" id="notebookVolume">Export PDF</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div></div>
     <div class="section-row" id="sectionRow"></div>
   </div>
@@ -1830,15 +1860,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <section id="goodThingsComposer" aria-label="Record a good thing" hidden>
     <textarea id="goodThingDraft" rows="4" aria-label="Good thing" placeholder="Something good that happened today…"></textarea>
-    <button id="saveGoodThing" type="button">Save good thing</button>
-    <button id="goodThingsJournal" type="button">Write in journal <span aria-hidden="true">›</span></button>
+    <div class="good-things-actions"><button id="saveGoodThing" type="button">Save good thing</button>
+    <button id="goodThingsJournal" type="button">Journal <span aria-hidden="true">›</span></button></div>
     <p id="goodThingsCount" class="good-things-count"></p>
   </section>
   <div id="list"></div>
   <div id="d3Host" style="display:none"></div>
   <p class="empty" id="empty" style="display:none"></p>
   <div class="backup footer-tools">
-    <button id="utilBtn" class="footer-settings" title="Settings" aria-label="Settings" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v6m6 0v6m-5 0v6" stroke-width="2.5"/></svg><span>Settings</span></button>
+    <button id="utilBtn" class="footer-settings" title="Settings" aria-label="Settings" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v6m6 0v6m-5 0v6" stroke-width="2.5"/></svg></button>
     
     
     
@@ -4073,14 +4103,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       attachLongPressCopy(p, function () { return clipboardEntryText(b); });
       card.appendChild(p);
       var attribution=entryVoices(b).concat(syncRefs(b).map(refLabel));
-      if(workspaceMode==="notebook"){
-        var foot=el("div","record-card-footer");
-        var descriptor=attribution.length?attribution.join(" · "):(t.grateful?"Good thing":entryContext(t)==="insight"?"Insight":entryContext(t)==="question"?"Question":"Entry");
-        foot.appendChild(el("span","entry-attribution",descriptor));
-        var detailsBtn=el("button","record-detail-btn",isOpen?"Close":"Details");
-        detailsBtn.type="button";detailsBtn.setAttribute("aria-expanded",String(isOpen));
-        detailsBtn.onclick=function(e){e.stopPropagation();expandedTruth=isOpen?null:t.id;render();};foot.appendChild(detailsBtn);card.appendChild(foot);
-      }else if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
+      if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
       if (!isOpen) {
         markIfClipped(p);
         var flags = [];
@@ -4376,7 +4399,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function startJournal(origin,id){
     writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;journalGuided=origin==="goodthings"&&!id;journalGratitude=!!(id&&(state.notes||[]).find(function(n){return n.id===id&&n.grateful;}));render();
   }
-  document.getElementById("journalShortcut").onclick=function(){stuffLens="journal";workspaceMode="notebook";stageFilter="pool";render();};
+  document.getElementById("journalShortcut").onclick=function(){recordView="entries";recordFacet=null;stuffLens="journal";workspaceMode="notebook";stageFilter="pool";render();};
   document.getElementById("goodThingsJournal").onclick=function(){startJournal("goodthings");};
   document.getElementById("notebookVolume").onclick=openVolumeExport;
   draft.addEventListener("keydown", function (e) {
@@ -6026,38 +6049,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(key==="voice")return !isJournalEntry(x)&&entryVoices(x).length>0;
     if(key==="ref")return !isJournalEntry(x)&&syncRefs(x).length>0;
     if(key==="journal")return isJournalEntry(x);
+    if(key==="grateful")return !!x.grateful;
     return true;
   }
   function renderRecordHeader(host){
     var vols=state.recordVolumes||[];
     if(recordVolume!=="active"&&recordVolume!=="all"&&!vols.some(function(v){return v.id===recordVolume;}))recordVolume="active";
     var pool=recordVolumePool(recordVolume),active=recordVolumePool("active"),selected=vols.find(function(v){return v.id===recordVolume;});
-    var line=el("div","record-volume-line");
     var label=recordVolume==="all"?"All volumes":recordVolumeLabel(selected?selected.number:vols.length+1);
-    var start=selected?selected.started:state.recordStarted||recordFirstDate(active,0);
-    line.appendChild(el("span","record-volume-label",label+(recordVolume==="all"?"":selected?" · Closed "+volumeDateLabel(selected.closed):start?" · Started "+volumeDateLabel(start):"")));
-    var shelf=el("button","record-shelf-toggle","Bookshelf"+(recordShelfOpen?" ▾":" ›"));shelf.type="button";shelf.setAttribute("aria-expanded",String(recordShelfOpen));shelf.onclick=function(){recordShelfOpen=!recordShelfOpen;render();};line.appendChild(shelf);host.appendChild(line);
+    var volButton=document.getElementById("recordVolumeButton");
+    volButton.textContent=label+(recordShelfOpen?"  ▴":"  ⌄");
+    volButton.setAttribute("aria-label","Bookshelf · "+label);
+    volButton.setAttribute("aria-expanded",String(recordShelfOpen));
+    volButton.onclick=function(){recordShelfOpen=!recordShelfOpen;render();};
     if(recordShelfOpen){
       var shelfPanel=el("div","record-shelf-panel");
       function shelfItem(key,title,detail){
         var btn=el("button","record-shelf-item"+(recordVolume===key?" on":""));btn.type="button";btn.appendChild(el("span",null,title));btn.appendChild(el("span","record-shelf-detail",detail));btn.onclick=function(){recordChangeVolume(key);};shelfPanel.appendChild(btn);
       }
-      shelfItem("active",recordVolumeLabel(vols.length+1),"Current · "+active.length+" entries");
+      shelfItem("active",recordVolumeLabel(vols.length+1),"Current · "+active.length+" entries"+((state.recordStarted||recordFirstDate(active,0))?" · "+volumeDateLabel(state.recordStarted||recordFirstDate(active,0)):""));
       vols.slice().reverse().forEach(function(v){shelfItem(v.id,recordVolumeLabel(v.number),recordVolumePool(v.id).length+" entries · "+(v.closed?volumeDateLabel(v.closed):"Closed"));});
       if(vols.length)shelfItem("all","All volumes",recordAllEntries().length+" entries");
       var close=el("button","record-close-volume","Close current volume & start new");close.type="button";close.disabled=!active.length;close.onclick=recordCloseVolume;shelfPanel.appendChild(close);host.appendChild(shelfPanel);
     }
-    var tabs=el("div","record-view-tabs");
-    [["entries","Entries"],["topics","Topics"],["sources","Sources"]].forEach(function(pair){
-      var chosen=stageFilter==="pool"&&recordView===pair[0],b=el("button",chosen?"on":"",pair[1]);b.type="button";b.setAttribute("aria-pressed",String(chosen));
-      b.onclick=function(){stageFilter="pool";recordView=pair[0];recordFacet=null;stuffLens=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};tabs.appendChild(b);
-    });host.appendChild(tabs);
-    if(stageFilter==="pool"&&recordView==="entries"){
-      var filters=el("div","record-filter-row");
-      [["all","All"],["voice","Quotes"],["ref","Scriptures"],["journal","Journal"]].forEach(function(pair){
-        var count=pool.filter(function(x){return recordFilterMatches(x,pair[0]);}).length,activeFilter=(stuffLens||"all")===pair[0],b=el("button",activeFilter?"on":"",pair[1]+" · "+count);b.type="button";b.setAttribute("aria-pressed",String(activeFilter));b.onclick=function(){stuffLens=pair[0]==="all"?null:pair[0];expandedTruth=null;render();};filters.appendChild(b);
-      });host.appendChild(filters);
-    }
+    var chooser=el("div","record-browse-line"),select=el("select","record-browse-select");
+    select.setAttribute("aria-label","Browse by");
+    [["all","All entries"],["voice","Quotes"],["ref","Scriptures"],["topics","Topics"],["sources","Sources"],["journal","Journal"],["grateful","Good things"]].forEach(function(pair){
+      var opt=el("option",null,pair[1]);opt.value=pair[0];select.appendChild(opt);
+    });
+    select.value=recordView==="entries"?(stuffLens||"all"):recordView;
+    if(!select.value)select.value="all";
+    select.onchange=function(){
+      var mode=select.value;stageFilter="pool";recordView=mode==="topics"||mode==="sources"?mode:"entries";
+      stuffLens=recordView==="entries"&&mode!=="all"?mode:null;
+      recordFacet=null;expandedTruth=null;document.getElementById("searchBox").value="";render();
+    };
+    chooser.appendChild(select);
+    chooser.appendChild(el("span","record-entry-count",pool.length+" "+(pool.length===1?"entry":"entries")));
+    host.appendChild(chooser);
     if(recordFacet&&stageFilter==="pool"){
       var back=el("button","record-facet-back","‹ "+(recordView==="topics"?"Topics":"Sources")+" · "+recordFacet.label);back.type="button";back.onclick=function(){recordFacet=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};host.appendChild(back);
     }
@@ -6127,36 +6156,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return;
     }
     truths = truths.slice().sort(function (a, b) { return entryDate(b) - entryDate(a); });
-    var todayKey = truthDayKey(Date.now());
-    var groups = [];
-    truths.forEach(function (t) {
-      var k = truthDayKey(entryDate(t));
-      if (!groups.length || groups[groups.length - 1].key !== k) {
-        groups.push({ key: k, at: entryDate(t), items: [] });
+    var monthKey="";
+    truths.forEach(function(t){
+      var date=new Date(entryDate(t)),key=date.getFullYear()+"-"+date.getMonth();
+      if(key!==monthKey){
+        monthKey=key;
+        list.appendChild(el("h3","record-month",date.toLocaleDateString("en-US",{month:"long",year:"numeric"})));
       }
-      groups[groups.length - 1].items.push(t);
+      if(isJournalEntry(t))renderJournalCard(t,list);else renderTruthCard(t,list);
     });
-    function paintDay(g,defaultOpen,host){
-      var foldKey=revealMatches?"result-"+g.key:g.key;
-      var isOpen=(foldKey in openDays)?openDays[foldKey]:defaultOpen;
-      var hdr=el("button","day-fold"+(isOpen?" open":""),truthDayLabel(g.at));
-      hdr.type="button";hdr.setAttribute("aria-expanded",String(isOpen));
-      hdr.appendChild(el("span","day-count",String(g.items.length)));
-      hdr.onclick=function(){openDays[foldKey]=!isOpen;render();};
-      host.appendChild(hdr);
-      if(isOpen)g.items.forEach(function(t){if(isJournalEntry(t))renderJournalCard(t,host);else renderTruthCard(t,host);});
-    }
-    var cutoff=new Date();cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-6);
-    var recent=[],older=[];
-    groups.forEach(function(g,i){(revealMatches||i<3||g.at>=cutoff.getTime()?recent:older).push(g);});
-    recent.forEach(function(g){paintDay(g,true,list);});
-    var months=[];
-    older.forEach(function(g){var d=new Date(g.at),key="month-"+d.getFullYear()+"-"+d.getMonth(),m=months[months.length-1];if(!m||m.key!==key){m={key:key,at:g.at,days:[],total:0};months.push(m);}m.days.push(g);m.total+=g.items.length;});
-    months.forEach(function(m){var open=!!openDays[m.key],label=new Date(m.at).toLocaleDateString("en-US",{month:"long",year:"numeric"}),hdr=el("button","day-fold archive-month"+(open?" open":""),label);hdr.type="button";hdr.setAttribute("aria-expanded",String(open));hdr.appendChild(el("span","day-count",String(m.total)));hdr.onclick=function(){openDays[m.key]=!open;render();};list.appendChild(hdr);if(open){var monthHost=el("div","archive-days");list.appendChild(monthHost);m.days.forEach(function(g){paintDay(g,true,monthHost);});}});
+  }
+  function recordShortDate(x){
+    return new Date(entryDate(x)).toLocaleDateString("en-US",{month:"short",day:"numeric"});
   }
   function renderJournalCard(note,list){
     var open=expandedTruth===note.id,card=el("article","journal-entry-card"+(open?" open":""));
     var reveal=el("button","journal-reveal"),title=el("span","journal-reveal-title","Journal entry"),arrow=el("span","journal-reveal-arrow",open?"▾":"›");
+    title.appendChild(el("span","journal-date-small",recordShortDate(note)));
     reveal.type="button";reveal.setAttribute("aria-expanded",String(open));reveal.appendChild(title);reveal.appendChild(arrow);
     reveal.onclick=function(){expandedTruth=open?null:note.id;render();};card.appendChild(reveal);
     if(open){
@@ -6212,6 +6228,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       card.appendChild(p);
       var attribution=entryVoices(t).concat(syncRefs(t).map(refLabel));
       if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
+      var foot=el("div","record-card-footer");
+      foot.appendChild(el("span","record-entry-date",recordShortDate(t)));
+      var detailsBtn=el("button","record-detail-btn",isOpen?"Close":"Details");
+      detailsBtn.type="button";detailsBtn.setAttribute("aria-expanded",String(isOpen));
+      detailsBtn.onclick=function(e){e.stopPropagation();expandedTruth=isOpen?null:t.id;render();};
+      foot.appendChild(detailsBtn);card.appendChild(foot);
       if (!isOpen) {
         markIfClipped(p);
         var flags = [];
@@ -6411,7 +6433,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     w.appendChild(el("p","wisdom-q",pick.text));
     var source=entryVoices(pick).concat(syncRefs(pick).map(refLabel)).join(" · ");
     if(source)w.appendChild(el("p","wisdom-by","— "+source));
-    if(pool.length>1){var next=el("span","wisdom-next","↻");next.setAttribute("aria-hidden","true");w.appendChild(next);}
     w.style.display=workspaceMode==="capture"?"":"none";
   }
   document.getElementById("wisdom").onclick=function(){dealWisdom(true);};
