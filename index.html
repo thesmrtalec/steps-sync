@@ -1211,6 +1211,55 @@
   }
   @media(max-width:360px){.wrap{padding-inline:16px;}.banner-title{font-size:25px;}}
 
+
+  /* Folio — a small book, with a signature typography and confident controls. */
+  :root {--book-display:"Source Serif 4","Iowan Old Style",Georgia,serif;}
+  .wrap {max-width:650px;padding-inline:20px;}
+  .bannerband {padding:23px 44px 18px;text-align:center;cursor:pointer;}
+  .banner-title {display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--book-display);line-height:1.02;letter-spacing:-.05em;white-space:nowrap;color:var(--ink);}
+  .wordmark-the {font:600 10px/1.1 var(--ui);letter-spacing:.34em;margin-left:.33em;color:var(--muted);}
+  .wordmark-main {font-size:clamp(33px,9vw,48px);font-weight:600;line-height:1.06;letter-spacing:-.055em;}
+  .header-settings {top:15px;right:-3px;color:var(--muted);}
+  .main-modes {display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .main-modes button {display:flex;align-items:center;justify-content:center;gap:9px;min-height:57px;padding:10px 8px;border:0;border-radius:0;color:var(--muted);font:600 13px/1.2 var(--ui);letter-spacing:.035em;}
+  .main-modes button svg {width:29px;height:29px;flex:0 0 29px;}
+  .main-modes button[aria-pressed="true"] {background:var(--accent);color:var(--onaccent);border:0;}
+  #composer #draft {min-height:clamp(215px,31vh,300px);padding:18px 17px;background:var(--card);border:1px solid var(--rule);border-radius:4px;font:500 23px/1.42 "Caveat","Bradley Hand",var(--serif);color:var(--ink);}
+  #composer #draft::placeholder {color:var(--muted);opacity:.9;font-style:normal;}
+  #composer .cap-attach,#composer .cap-attach:not(:has(.ref-input)) {gap:7px 8px;padding:11px 0 10px;align-items:flex-start;}
+  #composer .cap-attach #capRefs,#composer .cap-attach #capVoices {flex:1 1 0;min-width:0;}
+  #composer .cap-attach #capRefs:has(.ref-input),#composer .cap-attach #capVoices:has(.ref-input),#composer .cap-attach #capRefs:has(.ref-chip),#composer .cap-attach #capVoices:has(.ref-chip) {flex-basis:100%;}
+  #composer .cap-attach #capRefs > .ref-add,#composer .cap-attach #capVoices > .ref-add {display:block;width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;text-align:center;color:var(--ink);font:600 13px var(--ui);}
+  #composer .cap-attach #capRefs:has(.ref-chip) > .ref-add,#composer .cap-attach #capVoices:has(.ref-chip) > .ref-add {width:auto;}
+  .capture-details {flex:0 0 auto;margin-left:0;}
+  .capture-details summary {min-height:42px;padding:12px 5px;color:var(--muted);}
+  .capture-details[open] {flex:1 0 100%;}
+  #composer .cap-attach #capGrat .ref-add {border:1px solid var(--rule);border-radius:4px;padding:6px 10px;min-height:38px;}
+  #composer .cap-attach #capGrat .ref-add.on {background:var(--tagbg);border-color:var(--accent);color:var(--ink);}
+  #composer .capture-end {display:grid;grid-template-columns:1fr auto;gap:8px 12px;border:0;margin:0;padding:0;align-items:center;}
+  #composer #addBtn {grid-column:1/-1;grid-row:1;width:100%;min-height:50px;margin:0;border-radius:4px;font:600 15px var(--ui);letter-spacing:.02em;background:var(--accent);color:var(--onaccent);}
+  #composer #captureJournal {grid-column:1;grid-row:2;color:var(--ink);font:500 15px var(--ui);min-height:44px;padding:8px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;}
+  #captureStatus {grid-column:2;grid-row:2;color:var(--muted);}
+  body.capture-keyboard #composer .capture-end {display:flex;gap:8px;padding-top:2px;}
+  body.capture-keyboard #composer #addBtn {width:auto;min-width:92px;flex:1;margin-left:auto;}
+  body.capture-keyboard #composer #draft {min-height:0;}
+  body.capture-keyboard #composer .cap-attach {padding-block:4px;}
+  .search-row input {background:var(--card);border-radius:4px;}
+  .notebook-select {font-family:var(--book-display);font-size:19px;font-weight:600;}
+  .tools-menu summary {border:1px solid var(--rule);border-radius:4px;}
+  .day-fold,.day-mark,.day-fold.older {font:600 12px/1.4 var(--ui);letter-spacing:.03em;font-style:normal;color:var(--muted);}
+  #list .truth-card > p,#list .bit > .bit-text,.journal-entry-card > p {font:400 19px/1.52 var(--book-display);color:var(--ink);}
+  #list .swipe-shell .swipe-face,.journal-entry-card {padding:13px 2px 15px;}
+  .entry-attribution {font:italic 14px/1.45 var(--book-display);}
+  .journal-entry-kind {font:600 11px var(--ui);letter-spacing:.03em;}
+  .journal-title,#workbenchOverlay .notes-head h2 {font-family:var(--book-display);font-weight:600;}
+  .journal-writing {background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:15px;font:500 23px/1.45 "Caveat","Bradley Hand",var(--serif);}
+  .journal-mode-picker button[aria-pressed="true"] {border-bottom-color:var(--accent);}
+  .journal-save,.study-keep {min-height:48px;border-radius:4px;background:var(--accent);color:var(--onaccent);}
+  .entry-action-develop {background:var(--accent);color:var(--onaccent);border-color:var(--accent);}
+  @media(max-width:360px){.wrap{padding-inline:14px;}.wordmark-main{font-size:31px;}.main-modes button{gap:6px;}.main-modes button svg{width:25px;height:25px;flex-basis:25px;}}
+  @media(min-width:1000px),(min-width:700px) and (orientation:landscape){.bannerband{padding-top:26px;}.main-modes{display:grid;}.main-modes button{min-height:58px;}.wrap{padding-inline:28px;}.banner-title .wordmark-main{font-size:48px;}body[data-mode="capture"] #composer #draft{min-height:270px;}body.capture-keyboard #composer #draft{min-height:0;}}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1227,7 +1276,7 @@
 <body>
 <div class="wrap">
   <div class="bannerband">
-    <p class="banner-title">The Good Plates</p>
+    <p class="banner-title" aria-label="The Good Plates"><span class="wordmark-the">THE</span><span class="wordmark-main">Good Plates</span></p>
     <button id="utilBtn" class="header-settings" title="Settings" aria-label="Settings" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg></button>
   </div>
 
@@ -1262,7 +1311,7 @@
       <button id="signOut" class="util-signout">Sign out</button>
     </div>
   </div>
-  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture">Capture</button><button data-mode="notebook">Notebook</button></nav>
+  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23l2.5-7L24 3.5l4.5 4.5L16 20.5 9 23Z"/><path d="M11.5 16l4.5 4.5M20 7.5l4.5 4.5M9 23l-3 3M5 28h22"/></svg><span>Capture</span></button><button data-mode="notebook"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7c-4-3.4-8.4-4-13-2v20c4.6-2 9-1.4 13 2 4-3.4 8.4-4 13-2V5c-4.6-2-9-1.4-13 2Z"/><path d="M16 7v20M7 10.5c2.2-.5 4.1-.1 5.5.7M7 15c2.2-.5 4.1-.1 5.5.7M20 11.2c1.4-.8 3.3-1.2 5.5-.7M20 15.7c1.4-.8 3.3-1.2 5.5-.7"/></svg><span>Notebook</span></button></nav>
   <div class="search-row" id="searchRow"><input type="search" id="searchBox" placeholder="Search notebook" autocomplete="off" /></div>
   <div class="notebook-rail"><div class="section-row" id="sectionRow"></div>
     <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="notebookVolume">Create a volume</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div>
@@ -1280,7 +1329,7 @@
     <details class="capture-details" id="captureDetails"><summary id="captureDetailsLabel">Details</summary><div class="ref-line cap-refs" id="capGrat"></div></details>
   </div>
 
-  <div class="capture-end"><button type="button" id="captureJournal" class="capture-journal-link">Write in journal</button><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save</button></div></section>
+  <div class="capture-end"><button type="button" id="captureJournal" class="capture-journal-link">Write in journal</button><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save entry</button></div></section>
   <div class="wisdom" id="wisdom" style="display:none"></div>
 
   <div id="copyToast" class="copy-toast">copied</div>
@@ -1714,29 +1763,20 @@
   var DAY = 86400000;
 
   var PLACEHOLDERS = [
-    "One small mercy from today…",
-    "What did you read this morning?",
-    "Something you noticed. Write it down.",
-    "A prayer that got answered.",
-    "Where did you see His hand today?",
-    "Don't polish it. Just keep it.",
-    "The little thing you'll forget by tonight.",
-    "A verse that landed.",
-    "Something a kid said.",
-    "What are you grateful for right now?",
-    "You noticed it for a reason. Write it.",
-    "Gather it before it spoils.",
-    "A thought from church you want to keep.",
-    "It doesn't have to be profound.",
-    "What's on your mind to pray about?"
+    "Something worth keeping…",
+    "A thought to remember…",
+    "Gather it before it slips away…"
   ];
 
-  var APP_VERSION = "v1.15.0";
-  var state = { bits: [], notes: [], buried: [], truths: [], sets: [], weekNotes: {}, autoRefs: false, theme: "midnight", appearance: "auto", habits: { pray: [], good: [], bad: [] }, habitLabels: { good: "good habit", bad: "bad habit" } };
+  var APP_VERSION = "v1.16.0";
+  var state = { bits: [], notes: [], buried: [], truths: [], sets: [], weekNotes: {}, autoRefs: false, theme: "folio", brandEdition: 1, appearance: "auto", habits: { pray: [], good: [], bad: [] }, habitLabels: { good: "good habit", bad: "bad habit" } };
 
   // Notebook scheme and viewing appearance are separate choices. Each notebook
   // has a deliberately designed day and night palette; Auto follows the device.
   var THEMES = {
+    folio:{label:"Folio",
+      day:{page:"#f0ede3",card:"#fffdf7",ink:"#213c32",muted:"#516359",faint:"#778377",rule:"#c8c8b8",accent:"#294b3a",accent2:"#a47e3f",onaccent:"#fff9e8",tagbg:"#e2e5d9",tagink:"#3c564a",edge:"#d1caba",wash:"transparent",shadow:"none",stConcept:"#778377",stBit:"#294b3a",stReady:"#a47e3f",stProven:"#213c32"},
+      night:{page:"#182b23",card:"#213a2e",ink:"#f2ead7",muted:"#b7c0ad",faint:"#9aa893",rule:"#4a5e49",accent:"#d2b67d",accent2:"#e7c98b",onaccent:"#172b22",tagbg:"#344c3c",tagink:"#e0dec5",edge:"#0e1e17",wash:"transparent",shadow:"none",stConcept:"#9aa893",stBit:"#d2b67d",stReady:"#e7c98b",stProven:"#f2ead7"}},
     midnight: { label:"Midnight",
       day:{page:"#f4efe5",card:"#faf6ee",ink:"#282620",muted:"#746d61",faint:"#867d70",rule:"#ddd4c4",accent:"#92702e",accent2:"#70551a",onaccent:"#fff8e9",tagbg:"#ddd8cc",tagink:"#5f6469",edge:"#c1bcaf",wash:"rgba(154,116,32,.07)",shadow:"inset 0 0 90px rgba(50,55,65,.035)",stConcept:"#7e8285",stBit:"#92702e",stReady:"#70551a",stProven:"#282620"},
       night:{page:"#1c1d20",card:"#25262a",ink:"#eee8dc",muted:"#b0a99a",faint:"#918a7d",rule:"#3b3b3d",accent:"#c7a36b",accent2:"#e1bf83",onaccent:"#1b1407",tagbg:"#353538",tagink:"#c8c0b2",edge:"#0a0d14",wash:"rgba(233,188,107,.13)",shadow:"none",stConcept:"#8a93ab",stBit:"#c7a36b",stReady:"#e1bf83",stProven:"#eee8dc"} },
@@ -1763,7 +1803,7 @@
       night:{page:"#111214",card:"#202226",ink:"#efefeb",muted:"#9a9a95",faint:"#71716d",rule:"#34363a",accent:"#c4bda9",accent2:"#e3dcc8",onaccent:"#111214",tagbg:"#2b2d31",tagink:"#babbb7",edge:"#08090a",wash:"rgba(255,255,255,.045)",shadow:"none",stConcept:"#8f9092",stBit:"#c4bda9",stReady:"#e3dcc8",stProven:"#efefeb"} }
   };
   var THEME_ALIASES = {ember:"midnight",brass:"midnight",clay:"parchment",rust:"parchment",sage:"moss",slate:"bluepencil",plum:"wine",marquee:"wine",indigo:"bluepencil",ash:"carbon"};
-  function normalizedTheme(key) { if (THEMES[key]) return key; return THEME_ALIASES[key] || "midnight"; }
+  function normalizedTheme(key) { if (THEMES[key]) return key; return THEME_ALIASES[key] || "folio"; }
   function normalizedAppearance(v){ return v === "day" || v === "night" ? v : "auto"; }
   function nightAppearance(){ if(state.appearance === "night") return true; if(state.appearance === "day") return false; return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
   function themePalette(key, night){ var t=THEMES[normalizedTheme(key)] || THEMES.midnight; return night ? t.night : t.day; }
@@ -1805,7 +1845,7 @@
     state.habits=data.habits||{pray:[],good:[],bad:[]}; if(!state.habits.pray)state.habits.pray=[];if(!state.habits.good)state.habits.good=[];if(!state.habits.bad)state.habits.bad=[];
     state.habitLabels=data.habitLabels||{good:"good habit",bad:"bad habit"};
     state.buried=data.buried||[]; state.buried.forEach(function(x){x.tags=(x.tags||[]).filter(function(t){if(String(t).toLowerCase()==="insight"){if(!x.context)x.context="insight";return false;}return String(t).toLowerCase()!=="question";});if(!x.context&&x.from&&x.from!=="stuff")x.context="question";});
-    state.poolMigrated=true; state.sets=data.sets||[]; state.autoRefs=data.autoRefs===true; state.theme=normalizedTheme(data.theme||"midnight"); state.appearance=normalizedAppearance(data.appearance||"auto"); applyTheme();
+    state.poolMigrated=true; state.sets=data.sets||[]; state.autoRefs=data.autoRefs===true; state.brandEdition=1; state.theme=data.brandEdition>=1?normalizedTheme(data.theme||"folio"):"folio"; state.appearance=normalizedAppearance(data.appearance||"auto"); applyTheme();
     state.anchors=data.anchors||[]; state.creed=data.creed||null;
     state.d3Legacy=data.d3Legacy||((data.daily3 && data.daily3.v!==2)?JSON.parse(JSON.stringify(data.daily3)):null); state.daily3=d3Normalize(data.daily3||null); state.d3Days=data.d3Days?JSON.parse(JSON.stringify(data.d3Days)):{}; state.d3History=data.d3History||{}; state.d3Seeds=data.d3Seeds?JSON.parse(JSON.stringify(data.d3Seeds)):{}; state.updatedAt=data.updatedAt||0;
   }
@@ -3303,7 +3343,7 @@
     document.getElementById("composer").hidden = workspaceMode !== "capture";
     document.getElementById("notebookTools").hidden = workspaceMode !== "notebook";
     document.getElementById("sectionRow").hidden = workspaceMode !== "notebook";
-    document.getElementById("addBtn").textContent = "Save";
+    document.getElementById("addBtn").textContent = "Save entry";
 
     document.body.classList.toggle("home-view", stageFilter === "home");
 
