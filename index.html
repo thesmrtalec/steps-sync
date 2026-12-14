@@ -1294,6 +1294,18 @@
   .entry-feature {border:0;background:transparent;color:var(--muted);font:13px var(--ui);min-height:40px;padding:5px 8px;}
   .entry-feature[aria-pressed="true"] {color:var(--accent2);}
 
+
+  #composer .capture-topics {flex:0 0 auto;margin:2px 0 8px;}
+  #captureTopicsToggle {background:transparent;border:0;color:var(--muted);font:500 14px var(--ui);padding:6px 0;text-align:left;min-height:38px;}
+  #captureTopicsToggle[aria-expanded="true"] {color:var(--ink);}
+  #composer #capGrat.capture-topic-panel {display:block!important;width:100%;padding:4px 0 9px;}
+  #composer #capGrat.capture-topic-panel[hidden] {display:none!important;}
+  .capture-topic-form {display:flex;gap:7px;margin:5px 0;}
+  .capture-topic-input {flex:1;min-width:0;background:var(--card);border:1px solid var(--rule);color:var(--ink);padding:9px;border-radius:4px;font:16px var(--ui);}
+  .capture-topic-form button,.capture-topic-chip,.capture-topic-suggestions button {background:transparent;border:1px solid var(--rule);color:var(--ink);font:13px var(--ui);padding:7px 10px;border-radius:4px;min-height:34px;}
+  .capture-topic-chips,.capture-topic-suggestions {display:flex;gap:6px;flex-wrap:wrap;}
+  .capture-topic-chip {background:var(--tagbg);}
+  body.capture-keyboard #composer .capture-topics {max-height:30%;overflow:auto;}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1360,9 +1372,10 @@
   <div class="cap-attach">
     <div class="ref-line cap-refs" id="capRefs"></div>
     <div class="ref-line cap-refs voice-line" id="capVoices"></div>
-    <details class="capture-details" id="captureDetails"><summary id="captureDetailsLabel">Details</summary><div class="ref-line cap-refs" id="capGrat"></div></details>
+    
   </div>
 
+  <div class="capture-topics"><button type="button" id="captureTopicsToggle" aria-expanded="false">+ Topics</button><div id="capGrat" class="capture-topic-panel" hidden></div></div>
   <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save entry</button></div></section>
   <div class="wisdom" id="wisdom" style="display:none" role="button" tabindex="0" aria-label="Featured quote, tap for next"></div>
 
@@ -3684,16 +3697,30 @@
   function isInsight(entry){return entryContext(entry)==="insight";}
   function isQuestion(entry){return entryContext(entry)==="question";}
   var pendingGrateful = false;
-  function renderCapGrat() {
-    var row = document.getElementById("capGrat");
-    row.innerHTML = "";
-    var detailLabel=document.getElementById("captureDetailsLabel");if(detailLabel)detailLabel.textContent=[pendingGrateful?"Gratitude":"",pendingContext?pendingContext.charAt(0).toUpperCase()+pendingContext.slice(1):""].filter(Boolean).join(" · ")||"Details";
-    var btn = el("button", "ref-add grat-btn" + (pendingGrateful ? " on" : ""), pendingGrateful ? "✓ Gratitude" : "Gratitude");
-    btn.title = "Mark this as a gratitude";
-    btn.onclick = function () { pendingGrateful = !pendingGrateful; renderCapGrat(); };
-    row.appendChild(btn);
-    [["insight","Insight"],["question","Question"]].forEach(function(pair){var on=pendingContext===pair[0],c=el("button","ref-add grat-btn"+(on?" on":""),(on?"✓ ":"")+pair[1]);c.setAttribute("aria-pressed",String(on));c.onclick=function(){pendingContext=on?"":pair[0];renderCapGrat();};row.appendChild(c);});
+  var pendingTopics=[],captureTopicsOpen=false;
+  function addCaptureTopic(raw){
+    var value=String(raw||"").trim().toLowerCase();if(!value)return;
+    if(value==="gratitude"){pendingGrateful=true;return;}
+    if(value==="insight"||value==="question"){pendingContext=value;return;}
+    if(!pendingTopics.includes(value))pendingTopics.push(value);
   }
+  function renderCapGrat(){
+    var row=document.getElementById("capGrat"),toggle=document.getElementById("captureTopicsToggle");
+    var selections=pendingTopics.concat(pendingGrateful?["gratitude"]:[],pendingContext?[pendingContext]:[]);
+    toggle.textContent=selections.length?"+ Topics · "+selections.length:"+ Topics";
+    toggle.setAttribute("aria-expanded",String(captureTopicsOpen));row.hidden=!captureTopicsOpen;row.innerHTML="";
+    if(!captureTopicsOpen)return;
+    var chips=el("div","capture-topic-chips");
+    selections.forEach(function(t){var chip=el("button","capture-topic-chip",t+" ×");chip.type="button";chip.onclick=function(){if(t==="gratitude")pendingGrateful=false;else if(t===pendingContext)pendingContext="";else pendingTopics=pendingTopics.filter(function(x){return x!==t;});renderCapGrat();};chips.appendChild(chip);});row.appendChild(chips);
+    var form=el("form","capture-topic-form"),input=el("input","capture-topic-input"),add=el("button",null,"Add");
+    input.id="captureTopicInput";input.placeholder="Add a topic";input.setAttribute("aria-label","Add a topic");add.type="submit";form.appendChild(input);form.appendChild(add);
+    form.onsubmit=function(event){event.preventDefault();addCaptureTopic(input.value);renderCapGrat();document.getElementById("captureTopicInput").focus();};row.appendChild(form);
+    var suggestions=el("div","capture-topic-suggestions");row.appendChild(suggestions);
+    function paint(){suggestions.innerHTML="";var q=input.value.trim().toLowerCase(),names=["Gratitude","Insight","Question"].concat(allTagCounts().map(function(x){return x.tag;}));var seen={};
+      names.filter(function(t){var v=t.toLowerCase();if(seen[v])return false;seen[v]=1;return !selections.includes(v)&&(!q||v.includes(q));}).slice(0,8).forEach(function(t){var btn=el("button",null,t);btn.type="button";btn.onclick=function(){addCaptureTopic(t);renderCapGrat();};suggestions.appendChild(btn);});}
+    input.oninput=paint;paint();
+  }
+  document.getElementById("captureTopicsToggle").onclick=function(){if(captureTopicsOpen){var input=document.getElementById("captureTopicInput");if(input)addCaptureTopic(input.value);}captureTopicsOpen=!captureTopicsOpen;renderCapGrat();};
   function renderCapVoices() {
     var row = document.getElementById("capVoices");
     row.innerHTML = "";
@@ -3746,7 +3773,7 @@
   }
 
   function addBit() {
-    var text=draft.value.trim(); if(!text)return; var entry={id:Date.now().toString(36),text:text,created:Date.now(),refs:pendingRefs.slice(),voices:pendingVoices.slice(),tags:[]}; if(pendingGrateful)entry.grateful=true;if(pendingContext)entry.context=pendingContext;if(!state.truths)state.truths=[];state.truths.unshift(entry);draft.value="";pendingRefs=[];capRefEditing=false;renderCapRefs();pendingVoices=[];capVoiceEditing=false;renderCapVoices();pendingGrateful=false;pendingContext="";renderCapGrat();draft.placeholder=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];save();render();
+    var text=draft.value.trim(); if(!text)return;var topicInput=document.getElementById("captureTopicInput");if(topicInput)addCaptureTopic(topicInput.value); var entry={id:Date.now().toString(36),text:text,created:Date.now(),refs:pendingRefs.slice(),voices:pendingVoices.slice(),tags:pendingTopics.slice()}; if(pendingGrateful)entry.grateful=true;if(pendingContext)entry.context=pendingContext;if(!state.truths)state.truths=[];state.truths.unshift(entry);draft.value="";pendingRefs=[];capRefEditing=false;renderCapRefs();pendingVoices=[];capVoiceEditing=false;renderCapVoices();pendingGrateful=false;pendingContext="";pendingTopics=[];captureTopicsOpen=false;renderCapGrat();draft.placeholder=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];save();render();
   }
   document.getElementById("addBtn").onmousedown = function(e){e.preventDefault();};
   document.getElementById("addBtn").onclick = function(){
@@ -3776,7 +3803,7 @@
     if(active && typeof active.blur === "function") active.blur();
     queueCaptureViewport();
   };
-  document.getElementById("capGrat").addEventListener("mousedown",function(e){e.preventDefault();});
+  
   draft.addEventListener("input",function(){document.getElementById("captureStatus").textContent="";});
   var captureLocked=false, captureScrollY=0, captureFrame=0, captureReleaseTimer=0;
   function releaseCaptureViewport(){
