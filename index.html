@@ -1689,6 +1689,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .notebook-select {font:700 17px var(--ui);}
   @media(max-width:360px){.bannerband{padding-inline:32px;}.main-modes button{font-size:15px;}#composer .cap-attach #capRefs>.ref-add,#composer .cap-attach #capVoices>.ref-add,#composer #captureTopicsToggle{font-size:13px;}}
 
+
+  /* Reading and capture polish */
+  .bannerband {padding-block:16px 12px;}
+  .brand-logo {width:min(100%,240px);}
+  .main-modes {margin-bottom:8px;}
+  .main-modes button {min-height:49px;}
+  .recognize-modes {justify-content:space-between;align-items:center;margin:0 0 5px;gap:10px;}
+  .recognize-modes button {min-height:42px;border-bottom:0!important;padding:4px 0;}
+  .recognize-modes button[aria-pressed="true"] {color:var(--ink);font-weight:700;}
+  #captureJournal[aria-pressed="false"] {color:var(--accent2);font-weight:400;}
+  #captureJournal[aria-pressed="false"]::after {content:" ›";font-size:17px;}
+  #quickEntryMode[aria-pressed="false"]::before {content:"‹ ";}
+  #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices {border:0;position:relative;}
+  #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::before,#composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::after {content:"";position:absolute;top:25%;bottom:25%;width:1px;background:var(--rule);pointer-events:none;}
+  #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::before {left:0;}
+  #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::after {right:0;}
+  .notebook-rail .section-row {position:relative;}
+  .notebook-rail .section-row::after {content:"";width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);position:absolute;right:12px;top:16px;pointer-events:none;}
+  .notebook-select {-webkit-appearance:none;appearance:none;width:100%;padding:7px 29px 7px 0;font:700 17px var(--ui);}
+  .notebook-tools {margin:0;}
+  .tools-menu summary {border:0;background:transparent;letter-spacing:2px;min-height:44px;min-width:44px;}
+  .day-fold,.day-fold.older {font:500 13px/1.3 var(--ui);letter-spacing:0;min-height:38px;color:var(--muted);padding:7px 0;gap:8px;opacity:1;}
+  .day-fold::after {opacity:.75;}
+  .day-count {font:400 12px var(--ui);color:var(--faint);font-variant-numeric:tabular-nums;}
+  .archive-month {min-height:44px;margin-top:4px;color:var(--ink);font-weight:700;}
+  .archive-days {padding-left:9px;border-left:1px solid var(--rule);}
+  .entry-attribution {font:italic 13px/1.4 var(--serif);margin-top:6px;}
+  .wisdom {margin:20px 0 0;padding:18px 6px 8px;}
+  .wisdom-q {font:italic 17px/1.6 var(--serif);overflow-wrap:anywhere;}
+  .wisdom-next {display:inline-block;color:var(--accent2);font-size:17px;margin-top:9px;}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1744,7 +1775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button id="signOut" class="util-signout">Sign out</button>
     </div>
   </div>
-  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16 1.6c1.9 8.3 4.9 11.3 13.2 13.2C21 16.7 17.9 19.7 16 28c-1.9-8.3-4.9-11.3-13.2-13.2C11.1 12.9 14.1 9.9 16 1.6Z"/><circle cx="26.6" cy="26" r="1.5"/></svg><span>Recognize</span></button><button data-mode="notebook"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
+  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M1.8 16C5.9 9.7 10.5 6.6 16 6.6s10.1 3.1 14.2 9.4C26.1 22.3 21.5 25.4 16 25.4S5.9 22.3 1.8 16Zm14.2-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/><circle cx="16" cy="16" r="3.7"/></svg><span>Recognize</span></button><button data-mode="notebook"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
   <div class="recognize-modes" id="recognizeModes"><button id="quickEntryMode" type="button" aria-pressed="true">Quick entry</button><button id="captureJournal" type="button" aria-pressed="false">Journal</button></div><div class="search-row" id="searchRow"><input type="search" id="searchBox" placeholder="Search notebook" autocomplete="off" /></div>
   <div class="notebook-rail"><div class="section-row" id="sectionRow"></div>
     <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="notebookVolume">Create a volume</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div>
@@ -1763,7 +1794,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
   <div class="capture-topics"><div id="capGrat" class="capture-topic-panel" hidden></div></div>
   <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save entry</button></div></section>
-  <div class="wisdom" id="wisdom" style="display:none" role="button" tabindex="0" aria-label="Featured quote, tap for next"></div>
+  <div class="wisdom" id="wisdom" style="display:none" role="button" tabindex="0" aria-label="Quote from your collection, tap for another"></div>
 
   <div id="copyToast" class="copy-toast">copied</div>
   <div class="run-overlay" id="runOverlay">
@@ -2201,7 +2232,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "Gather it before it slips away…"
   ];
 
-  var APP_VERSION = "v1.16.1";
+  var APP_VERSION = "v1.16.2";
   var state = { bits: [], notes: [], buried: [], truths: [], sets: [], weekNotes: {}, autoRefs: false, theme: "folio", brandEdition: 2, appearance: "auto", habits: { pray: [], good: [], bad: [] }, habitLabels: { good: "good habit", bad: "bad habit" } };
 
   // Notebook scheme and viewing appearance are separate choices. Each notebook
@@ -3756,7 +3787,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     develop.title = "Open in Ponder";
     develop.onclick = function (e) { e.stopPropagation(); openWorkbench(x.id, kind); };
     actions.appendChild(share); actions.appendChild(develop);
-    if(kind!=="journal"){var feature=el("button","entry-feature",x.featured?"★ Featured":"☆ Feature quote");feature.setAttribute("aria-pressed",String(!!x.featured));feature.onclick=function(e){e.stopPropagation();x.featured=!x.featured;save();render();};actions.appendChild(feature);}
+    if(kind!=="journal"){var inRotation=quoteRotationEligible(x),feature=el("button","entry-feature",inRotation?"Hide from rotation":"Add to rotation");feature.title=inRotation?"Keep this entry off the Recognize screen":"Allow this entry to appear on Recognize";feature.setAttribute("aria-pressed",String(inRotation));feature.onclick=function(e){e.stopPropagation();x.featured=!inRotation;save();render();};actions.appendChild(feature);}
     return actions;
   }
 
@@ -3800,7 +3831,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return;
     }
     var chooser=el("select","notebook-select");chooser.setAttribute("aria-label","Notebook collection");
-    [["all","All entries"],["ref","Scriptures"],["voice","Quotes"],["grateful","Gratitude"],["journal","Journal"],["sets","Talks / lessons"],["daily3","Daily 3"]].forEach(function(pair){var opt=el("option",null,pair[1]);opt.value=pair[0];chooser.appendChild(opt);});
+    var collectionPool=(state.truths||[]).concat((state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;}));
+    var collectionCounts={all:collectionPool.length,ref:collectionPool.filter(function(x){return syncRefs(x).length>0;}).length,voice:collectionPool.filter(function(x){return entryVoices(x).length>0;}).length,grateful:collectionPool.filter(function(x){return !!x.grateful;}).length,journal:collectionPool.filter(isJournalEntry).length,sets:(state.sets||[]).length};
+    [["all","All entries"],["ref","Scriptures"],["voice","Quotes"],["grateful","Gratitude"],["journal","Journal"],["sets","Talks / lessons"],["daily3","Daily 3"]].forEach(function(pair){var n=collectionCounts[pair[0]],opt=el("option",null,pair[1]+(typeof n==="number"?" · "+n:""));opt.value=pair[0];chooser.appendChild(opt);});
     chooser.value=stageFilter==="sets"?"sets":stageFilter==="daily3"?"daily3":stuffLens||"all";
     chooser.onchange=function(){expandedTruth=null;var v=chooser.value;stageFilter=v==="sets"||v==="daily3"?v:"pool";stuffLens=stageFilter==="pool"&&v!=="all"?v:null;setOpen=null;render();};srow.appendChild(chooser);
     document.getElementById("dailyShortcut").onclick=function(){stageFilter="daily3";render();};
@@ -5913,14 +5946,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       groups[groups.length - 1].items.push(t);
     });
-    groups.forEach(function (g, i) {
-      var isOpen = (g.key in openDays) ? openDays[g.key] : i < 3;
-      var hdr = el("button", "day-fold" + (isOpen ? " open" : ""), truthDayLabel(g.at));
-      hdr.onclick = function () { openDays[g.key] = !isOpen; render(); };
-      list.appendChild(hdr);
-      if (!isOpen) return;
-      g.items.forEach(function (t) { if(isJournalEntry(t))renderJournalCard(t,list);else renderTruthCard(t,list); });
-    });
+    function paintDay(g,defaultOpen,host){
+      var isOpen=(g.key in openDays)?openDays[g.key]:defaultOpen;
+      var hdr=el("button","day-fold"+(isOpen?" open":""),truthDayLabel(g.at));
+      hdr.type="button";hdr.setAttribute("aria-expanded",String(isOpen));
+      hdr.appendChild(el("span","day-count",String(g.items.length)));
+      hdr.onclick=function(){openDays[g.key]=!isOpen;render();};
+      host.appendChild(hdr);
+      if(isOpen)g.items.forEach(function(t){if(isJournalEntry(t))renderJournalCard(t,host);else renderTruthCard(t,host);});
+    }
+    var cutoff=new Date();cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-6);
+    var recent=[],older=[];
+    groups.forEach(function(g,i){(i<3||g.at>=cutoff.getTime()?recent:older).push(g);});
+    recent.forEach(function(g){paintDay(g,true,list);});
+    var months=[];
+    older.forEach(function(g){var d=new Date(g.at),key="month-"+d.getFullYear()+"-"+d.getMonth(),m=months[months.length-1];if(!m||m.key!==key){m={key:key,at:g.at,days:[],total:0};months.push(m);}m.days.push(g);m.total+=g.items.length;});
+    months.forEach(function(m){var open=!!openDays[m.key],label=new Date(m.at).toLocaleDateString("en-US",{month:"long",year:"numeric"}),hdr=el("button","day-fold archive-month"+(open?" open":""),label);hdr.type="button";hdr.setAttribute("aria-expanded",String(open));hdr.appendChild(el("span","day-count",String(m.total)));hdr.onclick=function(){openDays[m.key]=!open;render();};list.appendChild(hdr);if(open){var monthHost=el("div","archive-days");list.appendChild(monthHost);m.days.forEach(function(g){paintDay(g,true,monthHost);});}});
   }
   function renderJournalCard(note,list){
     var open=expandedTruth===note.id,card=el("article","journal-entry-card"+(open?" open":""));
@@ -6165,17 +6206,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     { q: "The Lord expects us to become, not just to do.", by: "D. Todd Christofferson" },
     { q: "Self-discipline in the service of a higher purpose is true freedom.", by: "D. Todd Christofferson" }
   ];
+  function quoteRotationEligible(x){
+    return !!(x&&!isJournalEntry(x)&&String(x.text||"").trim()&&x.featured!==false&&(x.featured===true||entryVoices(x).length>0));
+  }
   var featuredCursor=-1,featuredId=null;
   function dealWisdom(advance) {
-    var w=document.getElementById("wisdom"),pool=(state.truths||[]).filter(function(x){return x.featured===true&&String(x.text||"").trim();});
+    var w=document.getElementById("wisdom"),pool=(state.truths||[]).filter(quoteRotationEligible);
     w.innerHTML="";
     if(!pool.length){w.style.display="none";featuredId=null;return;}
     var index=pool.findIndex(function(x){return x.id===featuredId;});
-    if(index<0)index=0;else if(advance===true)index=(index+1)%pool.length;
+    if(index<0)index=Math.floor(Math.random()*pool.length);else if(advance===true)index=(index+1)%pool.length;
     var pick=pool[index];featuredId=pick.id;featuredCursor=index;
     w.appendChild(el("p","wisdom-q",pick.text));
     var source=entryVoices(pick).concat(syncRefs(pick).map(refLabel)).join(" · ");
     if(source)w.appendChild(el("p","wisdom-by","— "+source));
+    if(pool.length>1){var next=el("span","wisdom-next","↻");next.setAttribute("aria-hidden","true");w.appendChild(next);}
     w.style.display=workspaceMode==="capture"?"":"none";
   }
   document.getElementById("wisdom").onclick=function(){dealWisdom(true);};
