@@ -1132,8 +1132,6 @@
 
 
   .capture-journal-link,.writing-back {display:block;min-height:44px;font:14px var(--ui);background:transparent;border:0;color:var(--muted);padding:8px 0;text-align:left;}
-  #captureJournal {margin-top:8px;}
-  .capture-keyboard #captureJournal {display:none;}
   .writing-back {margin-bottom:14px;color:var(--accent);}
   .journal-entry-card {border-bottom:1px solid var(--rule);padding:14px 5px 17px;}
   .journal-entry-card.open {background:var(--card);padding-inline:12px;}
@@ -1185,7 +1183,6 @@
   #composer .capture-details:not([open]) #capGrat {display:none !important;}
   #composer .cap-attach #capGrat {display:flex !important;gap:12px;flex-wrap:wrap;}
   #composer .capture-end {gap:8px;margin-top:0;border-top:1px solid var(--rule);padding-top:8px;}
-  #captureJournal {margin:0;padding:8px 0;font-size:13px;}
   #captureStatus {font-size:12px;}
   body.capture-keyboard #composer .cap-attach {height:auto;min-height:0;max-height:34%;flex:0 1 auto;overflow:auto;}
   body.capture-keyboard #composer #draft {min-height:0;}
@@ -1238,7 +1235,6 @@
   #composer .cap-attach #capGrat .ref-add.on {background:var(--tagbg);border-color:var(--accent);color:var(--ink);}
   #composer .capture-end {display:grid;grid-template-columns:1fr auto;gap:8px 12px;border:0;margin:0;padding:0;align-items:center;}
   #composer #addBtn {grid-column:1/-1;grid-row:1;width:100%;min-height:50px;margin:0;border-radius:4px;font:600 15px var(--ui);letter-spacing:.02em;background:var(--accent);color:var(--onaccent);}
-  #composer #captureJournal {grid-column:1;grid-row:2;color:var(--ink);font:500 15px var(--ui);min-height:44px;padding:8px 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;}
   #captureStatus {grid-column:2;grid-row:2;color:var(--muted);}
   body.capture-keyboard #composer .capture-end {display:flex;gap:8px;padding-top:2px;}
   body.capture-keyboard #composer #addBtn {width:auto;min-width:92px;flex:1;margin-left:auto;}
@@ -1268,9 +1264,6 @@
   .main-modes button {--nav-cut:var(--page);}
   .main-modes button[aria-pressed="true"] {--nav-cut:var(--accent);}
   .main-modes button svg {width:31px;height:31px;flex-basis:31px;}
-  .recognize-modes {display:flex;gap:20px;margin:0 0 11px;border-bottom:1px solid var(--rule);}
-  .recognize-modes button {min-height:40px;background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;font:500 14px var(--ui);padding:6px 0;}
-  .recognize-modes button[aria-pressed="true"] {color:var(--ink);border-bottom-color:var(--accent);font-weight:600;}
   #composer #draft,.journal-writing,.study-writing,#workbenchOverlay .wb-pad {font:400 18px/1.6 var(--ui);}
   #composer #draft::placeholder {font:400 18px/1.6 var(--ui);}
   #composer .cap-attach {padding-bottom:6px;}
@@ -1613,9 +1606,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .main-modes {margin-bottom:12px;}
   .main-modes button {min-height:54px;gap:8px;font:700 15px/1.1 var(--ui);letter-spacing:.005em;}
   .main-modes button svg {width:34px;height:34px;flex:0 0 34px;}
-  .recognize-modes {margin-bottom:9px;gap:22px;}
-  .recognize-modes button {min-height:39px;font:400 15px var(--ui);}
-  .recognize-modes button[aria-pressed="true"] {font-weight:700;}
   body:not(.capture-keyboard) #composer #draft {min-height:clamp(175px,26vh,245px);}
   #composer #draft,.journal-writing,.study-writing,#workbenchOverlay .wb-pad {font:400 17px/1.65 var(--serif);}
   #composer #draft::placeholder {font:italic 17px/1.65 var(--serif);opacity:.87;}
@@ -1661,9 +1651,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .main-modes button svg {width:25px;height:25px;flex-basis:25px;color:var(--accent2);}
   .main-modes button[aria-pressed="true"] {background:transparent;color:var(--ink);border:0;font-weight:700;}
   .main-modes button[aria-pressed="true"]::after {content:"";position:absolute;bottom:-1px;left:13%;right:13%;height:3px;background:var(--accent);}
-  .recognize-modes {gap:24px;margin:0 0 3px;border:0;}
-  .recognize-modes button {min-height:43px;font:400 15px var(--ui);padding:6px 0;}
-  .recognize-modes button[aria-pressed="true"] {font-weight:700;border-bottom:2px solid var(--accent);}
   #composer #draft {background:var(--card);border:0;border-bottom:1px solid var(--rule);border-radius:3px 3px 0 0;box-shadow:none;padding:17px 12px;letter-spacing:0;font:400 18px/1.65 var(--serif);}
   #composer #draft::placeholder {font:italic 18px/1.65 var(--serif);color:var(--muted);}
   body:not(.capture-keyboard) #composer #draft {min-height:clamp(184px,27vh,258px);}
@@ -1695,12 +1682,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .brand-logo {width:min(100%,240px);}
   .main-modes {margin-bottom:8px;}
   .main-modes button {min-height:49px;}
-  .recognize-modes {justify-content:space-between;align-items:center;margin:0 0 5px;gap:10px;}
-  .recognize-modes button {min-height:42px;border-bottom:0!important;padding:4px 0;}
-  .recognize-modes button[aria-pressed="true"] {color:var(--ink);font-weight:700;}
-  #captureJournal[aria-pressed="false"] {color:var(--accent2);font-weight:400;}
-  #captureJournal[aria-pressed="false"]::after {content:" ›";font-size:17px;}
-  #quickEntryMode[aria-pressed="false"]::before {content:"‹ ";}
   #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices {border:0;position:relative;}
   #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::before,#composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::after {content:"";position:absolute;top:25%;bottom:25%;width:1px;background:var(--rule);pointer-events:none;}
   #composer .cap-attach:not(:has(.ref-chip)):not(:has(.ref-input)) #capVoices::before {left:0;}
@@ -1724,14 +1705,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   /* Tab labels appear only for the active destination. */
   .main-modes button {flex-direction:column;gap:3px;min-height:63px;padding:8px 4px;justify-content:center;}
   .main-modes button svg {width:29px;height:29px;flex:0 0 29px;}
-  .main-modes button span {display:none;}
-  .main-modes button[aria-pressed="true"] span {display:block;font:700 13px/1.25 var(--ui);}
+  .main-modes button span {display:block;visibility:hidden;font:700 12.5px/1.25 var(--ui);}
+  .main-modes button[aria-pressed="true"] span {visibility:visible;}
   .main-modes button[aria-pressed="true"]::after {left:13%;right:13%;height:2px;}
   .bannerband {padding-inline:15px;}
-  .recognize-modes {justify-content:flex-end;min-height:0;margin-bottom:3px;}
-  #quickEntryMode[aria-pressed="true"] {display:none;}
-  #quickEntryMode[aria-pressed="false"] {margin-right:auto;color:var(--accent2);}
-  .recognize-modes button {font-size:14px;min-height:39px;}
   .wisdom-q {font:italic 15.5px/1.58 var(--serif);}
   .wisdom-by {font-size:12px;}
   .wisdom-next {font-size:15px;margin-top:7px;}
@@ -1750,7 +1727,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #goodThingDraft {width:100%;min-height:clamp(120px,19vh,195px);resize:vertical;border:0;border-bottom:1px solid var(--rule);border-radius:3px 3px 0 0;box-shadow:none;background:var(--card);color:var(--ink);padding:16px 12px;font:400 18px/1.6 var(--serif);}
   #goodThingDraft::placeholder {color:var(--muted);font:italic 17px/1.6 var(--serif);}
   #saveGoodThing {width:100%;min-height:47px;border:0;border-radius:3px;background:var(--accent);color:var(--onaccent);font:700 16px var(--ui);letter-spacing:.025em;}
-  .good-things-count {margin:12px 0 0;padding:7px 0;color:var(--muted);font:400 13px var(--ui);border-bottom:1px solid var(--rule);}
+  #goodThingsJournal {align-self:flex-end;min-height:44px;padding:4px 0 4px 12px;border:0;background:transparent;color:var(--accent2);font:400 14px var(--ui);}
+  #goodThingsJournal span {margin-left:3px;}
+  .good-things-count {margin:4px 0 0;padding:7px 0;color:var(--muted);font:400 13px var(--ui);border-bottom:1px solid var(--rule);}
   body[data-mode="goodthings"] #list .bit-flags {display:none;}
 
 
@@ -1809,8 +1788,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
-  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture" aria-label="Recognize" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M1.8 16C5.9 9.7 10.5 6.6 16 6.6s10.1 3.1 14.2 9.4C26.1 22.3 21.5 25.4 16 25.4S5.9 22.3 1.8 16Zm14.2-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/><circle cx="16" cy="16" r="3.7"/></svg><span>Recognize</span></button><button data-mode="goodthings" aria-label="Good things" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16 28S2.6 20 2.6 11.9C2.6 4.3 11.8 2 16 8.6 20.2 2 29.4 4.3 29.4 11.9 29.4 20 16 28 16 28Z"/></svg><span>Good things</span></button><button data-mode="notebook" aria-label="Remember" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
-  <div class="recognize-modes" id="recognizeModes"><button id="quickEntryMode" type="button" aria-pressed="true">Quick entry</button><button id="captureJournal" type="button" aria-pressed="false">Journal</button></div>
+  <nav class="main-modes" aria-label="Workspace"><button data-mode="capture" aria-label="Recognize" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M1.8 16C5.9 9.7 10.5 6.6 16 6.6s10.1 3.1 14.2 9.4C26.1 22.3 21.5 25.4 16 25.4S5.9 22.3 1.8 16Zm14.2-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/><circle cx="16" cy="16" r="3.7"/></svg><span>Recognize</span></button><button data-mode="goodthings" aria-label="Good things" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="7.6"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.5 6.5l2.8 2.8m13.4 13.4 2.8 2.8M6.5 25.5l2.8-2.8M22.7 9.3l2.8-2.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Good things</span></button><button data-mode="notebook" aria-label="Remember" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
   <div class="notebook-rail"><div class="record-heading"><h1>Your Record.</h1>
     <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="recordTalks">Talks / lessons</button><button class="notes-tab" id="notebookVolume">Export PDF</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div></div>
     <div class="section-row" id="sectionRow"></div>
@@ -1853,6 +1831,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section id="goodThingsComposer" aria-label="Record a good thing" hidden>
     <textarea id="goodThingDraft" rows="4" aria-label="Good thing" placeholder="Something good that happened today…"></textarea>
     <button id="saveGoodThing" type="button">Save good thing</button>
+    <button id="goodThingsJournal" type="button">Write in journal <span aria-hidden="true">›</span></button>
     <p id="goodThingsCount" class="good-things-count"></p>
   </section>
   <div id="list"></div>
@@ -3703,7 +3682,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     try { if(value) localStorage.setItem("goodplates-journal-draft",value); else localStorage.removeItem("goodplates-journal-draft"); } catch(e){}
   }
   function renderWriteModeTabs(host){
-    if(writingOrigin==="capture"&&writeMode==="journal")return;
     var back=el("button","writing-back",writingOrigin==="notebook"?"‹ Remember":writingOrigin==="goodthings"?"‹ Good things":"‹ Recognize");back.onclick=function(){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;render();};host.appendChild(back);
   }
   var journalGuided=false,journalPromptIndex=0,journalGratitude=false;
@@ -3735,7 +3713,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var t=area.value.trim();if(!t)return;var now=Date.now();if(!state.notes)state.notes=[];
       if(journalEditing){state.notes=state.notes.map(function(n){return n.id===journalEditing?Object.assign({},n,{text:t,created:n.created||n.updated,updated:now,grateful:journalGratitude}):n;});}
       else {state.notes.unshift({id:"journal-"+now.toString(36),text:t,created:now,updated:now,grateful:journalGratitude});}
-      save();journalGratitude=false;var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing)storeJournalDraft("");if(wasEditing&&(writingOrigin==="notebook"||writingOrigin==="goodthings")){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";}else{status.textContent="Saved";}render();
+      save();journalGratitude=false;var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing)storeJournalDraft("");if(writingOrigin==="goodthings"||(wasEditing&&writingOrigin==="notebook")){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";}else{status.textContent="Saved";}render();
     };
     actions.appendChild(saveBtn);
     if(current){var cancel=el("button","journal-cancel","Cancel edit");cancel.onclick=function(){journalEditing=null;journalGratitude=false;render();};actions.appendChild(cancel);}
@@ -3882,10 +3860,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     document.getElementById("composer").hidden = workspaceMode !== "capture";
     document.getElementById("goodThingsComposer").hidden = workspaceMode !== "goodthings";
-    var isRecognize=workspaceMode==="capture"||(workspaceMode==="write"&&writingOrigin==="capture"&&writeMode==="journal");
-    document.getElementById("recognizeModes").hidden=!isRecognize;
-    document.getElementById("quickEntryMode").setAttribute("aria-pressed",String(workspaceMode==="capture"));
-    document.getElementById("captureJournal").setAttribute("aria-pressed",String(workspaceMode==="write"&&writeMode==="journal"));
     document.getElementById("notebookTools").hidden = workspaceMode !== "notebook";
     document.getElementById("sectionRow").hidden = workspaceMode !== "notebook";
     document.getElementById("addBtn").textContent = "Save entry";
@@ -4400,11 +4374,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.getElementById("tourGate").classList.add("open");
   };
   function startJournal(origin,id){
-    writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;journalGuided=false;journalGratitude=!!(id&&(state.notes||[]).find(function(n){return n.id===id&&n.grateful;}));render();
+    writingOrigin=origin;workspaceMode="write";writeMode="journal";stageFilter="home";journalEditing=id||null;journalGuided=origin==="goodthings"&&!id;journalGratitude=!!(id&&(state.notes||[]).find(function(n){return n.id===id&&n.grateful;}));render();
   }
   document.getElementById("journalShortcut").onclick=function(){stuffLens="journal";workspaceMode="notebook";stageFilter="pool";render();};
-  document.getElementById("captureJournal").onclick=function(){if(workspaceMode!=="write")startJournal("capture");};
-  document.getElementById("quickEntryMode").onclick=function(){workspaceMode="capture";stageFilter="home";journalEditing=null;render();};
+  document.getElementById("goodThingsJournal").onclick=function(){startJournal("goodthings");};
   document.getElementById("notebookVolume").onclick=openVolumeExport;
   draft.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
@@ -6140,11 +6113,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     var list = document.getElementById("list");
     list.innerHTML = "";
     var all = (state.truths || []).concat((state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;}));
-    var truths = explicitPool!==undefined ? explicitPool : all.filter(goodThingsOnly?function(x){return !!x.grateful;}:lensMatch);
-    if(goodThingsOnly)document.getElementById("goodThingsCount").textContent=truths.length+" "+(truths.length===1?"good thing":"good things")+" remembered";
+    var truths = explicitPool!==undefined ? explicitPool : all.filter(goodThingsOnly?function(x){return !!x.grateful||isJournalEntry(x);}:lensMatch);
+    if(goodThingsOnly){var journalCount=truths.filter(isJournalEntry).length,goodCount=truths.length-journalCount;document.getElementById("goodThingsCount").textContent=goodCount+" "+(goodCount===1?"good thing":"good things")+(journalCount?" · "+journalCount+" "+(journalCount===1?"journal entry":"journal entries"):"");}
     if (all.length === 0 || truths.length === 0) {
       list.appendChild(el("p", "empty",
-        goodThingsOnly ? "No good things recorded yet." :
+        goodThingsOnly ? "No good things or journal entries yet." :
         explicitPool!==undefined ? "No entries here yet." :
         all.length===0 ? "Nothing captured yet." :
         stuffLens === "grateful" ? "Nothing marked as gratitude yet." :
