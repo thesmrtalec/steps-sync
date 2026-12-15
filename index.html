@@ -1861,6 +1861,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .record-source-name {min-width:0;overflow-wrap:anywhere;}
   .record-source-date {display:block;margin-top:3px;color:var(--muted);font:400 11px/1.4 var(--ui);}
 
+  /* Quiet, consistent interface polish. */
+  .brand-logo {width:min(100%,204px);}
+  body:not(.capture-keyboard) #composer #draft {min-height:112px;height:var(--capture-draft-height,112px);max-height:60vh;overflow-y:auto;}
+  .good-things-actions #saveGoodThing,.journal-actions .journal-save {min-height:47px;border-radius:3px;font:700 16px var(--ui);letter-spacing:.025em;}
+  .journal-actions .journal-save {width:100%;}
+  .journal-actions {flex-wrap:wrap;}
+  .good-things-history {display:flex;flex-direction:column;align-items:stretch;gap:0;margin:13px 0 8px;}
+  .good-things-history .good-things-count {padding:0;font:400 12px/1.4 var(--ui);}
+  .good-things-links {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;}
+  .personal-history-link {border:0;background:transparent;color:var(--accent2);font:400 13px var(--ui);min-height:38px;padding:3px 0;text-align:left;}
+  .journal-history-heading {margin-top:22px;}
+  .record-view-tabs,.good-things-switch,.record-source-tabs,.journal-mode-picker {border:0;border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent);border-radius:0;gap:4px;overflow:visible;}
+  .record-source-tabs,.journal-mode-picker {display:grid;grid-template-columns:1fr 1fr;}
+  .record-source-tabs button,.journal-mode-picker button,.good-things-switch button,.good-things-switch #goodThingsJournal,.record-view-tabs button {min-height:43px;border:0;border-bottom:2px solid transparent;background:transparent;box-shadow:none;font:500 14px var(--ui);color:var(--muted);text-align:center;}
+  .record-source-tabs button+button {border-left:0;}
+  .record-source-tabs button.on,.journal-mode-picker button[aria-pressed="true"],.good-things-switch button[aria-pressed="true"],.record-view-tabs button.on {color:var(--ink);font-weight:700;border-bottom-color:var(--accent);background:transparent;box-shadow:none;}
+  .record-browse-select {appearance:none;-webkit-appearance:none;padding-right:25px;background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat;}
+  .record-archive-month {margin-top:5px;min-height:43px;font-weight:700;border-bottom-color:var(--rule);}
+  .record-archive-week {min-height:40px;border-bottom:0;}
+  .record-archive-week-group {padding-block:1px;}
+  .record-archive-weeks {padding-left:13px;}
+  .record-archive-entries {margin:0 0 5px 9px;padding-left:6px;border-left:1px solid var(--rule);}
+  #list .record-archive-entries .swipe-shell .truth-card {border-bottom-color:color-mix(in srgb,var(--rule) 50%,transparent);}
+  .record-entry-chevron {color:var(--muted);font:500 18px/1 var(--ui);padding-left:5px;}
+  .record-card-footer {cursor:pointer;}
+  #list .truth-card>p[role="button"]:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+  .backup.footer-tools {border-top:0;}
+  body[data-mode="capture"] .backup.footer-tools {border-top:1px solid color-mix(in srgb,var(--rule) 55%,transparent);}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -3825,10 +3854,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var modes=el("div","good-things-switch");modes.setAttribute("role","group");modes.setAttribute("aria-label","Good things writing mode");
       var quick=el("button",null,"Quick note"),journal=el("button",null,"Journal");
       quick.type=journal.type="button";quick.setAttribute("aria-pressed","false");journal.setAttribute("aria-pressed","true");
-      quick.onclick=function(){workspaceMode="goodthings";stageFilter="home";journalEditing=null;render();};
+      quick.onclick=function(){workspaceMode="goodthings";stageFilter="home";journalEditing=null;expandedTruth=null;render();};
       modes.appendChild(quick);modes.appendChild(journal);host.appendChild(modes);return;
     }
-    var back=el("button","writing-back",writingOrigin==="notebook"?"‹ Remember":writingOrigin==="goodthings"?"‹ Good things":"‹ Treasure");back.onclick=function(){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;render();};host.appendChild(back);
+    var returningToJournal=writingOrigin==="goodthings"&&writeMode==="journal"&&!!journalEditing;
+    var back=el("button","writing-back",returningToJournal?"‹ Journal":writingOrigin==="notebook"?"‹ Remember":writingOrigin==="goodthings"?"‹ Good things":"‹ Treasure");back.onclick=function(){if(returningToJournal){journalEditing=null;journalTopics=journalDraftTopics.slice();journalTopicsOpen=journalTopics.length>0;journalGratitude=false;workspaceMode="write";stageFilter="home";}else{workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;}render();};host.appendChild(back);
   }
   var journalGuided=false,journalPromptIndex=0,journalGratitude=false;
   var journalPrompts=["Where did you see God’s hand today?","What happened today that you want to remember?","What did you learn today?","What are you grateful for right now?","What are you wrestling with, and what would you like to ask God?","Whose example helped you today?"];
@@ -3861,11 +3891,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var t=area.value.trim();if(!t)return;commitTopics();var now=Date.now();if(!state.notes)state.notes=[];
       if(journalEditing){state.notes=state.notes.map(function(n){return n.id===journalEditing?Object.assign({},n,{text:t,created:n.created||n.updated,updated:now,grateful:journalGratitude,tags:journalTopics.slice()}):n;});}
       else {state.notes.unshift({id:"journal-"+now.toString(36),text:t,created:now,updated:now,grateful:journalGratitude,tags:journalTopics.slice()});}
-      save();journalGratitude=false;var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing){storeJournalDraft("");storeJournalTopics([]);}journalTopics=[];journalTopicsOpen=false;if(writingOrigin==="goodthings"||(wasEditing&&writingOrigin==="notebook")){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";}else{status.textContent="Saved";}render();
+      save();journalGratitude=false;var wasEditing=!!journalEditing;journalEditing=null;if(!wasEditing){storeJournalDraft("");storeJournalTopics([]);}journalTopics=journalDraftTopics.slice();journalTopicsOpen=journalTopics.length>0;expandedTruth=null;
+      if(writingOrigin==="goodthings"){workspaceMode="write";stageFilter="home";}else if(wasEditing&&writingOrigin==="notebook"){workspaceMode="notebook";stageFilter="pool";}else{status.textContent="Saved";}render();
     };
     actions.appendChild(saveBtn);
     if(current){var cancel=el("button","journal-cancel","Cancel edit");cancel.onclick=function(){journalEditing=null;journalGratitude=false;journalTopics=journalDraftTopics.slice();journalTopicsOpen=false;render();};actions.appendChild(cancel);}
     actions.appendChild(status);panel.appendChild(actions);
+    if(writingOrigin==="goodthings"&&!current)renderPersonalJournalHistory(host);
+  }
+  function renderPersonalJournalHistory(host){
+    var notes=personalRecordPool().filter(isJournalEntry),heading=el("div","good-things-history journal-history-heading"),links=el("div","good-things-links");
+    heading.appendChild(el("p","good-things-count",notes.length+" "+(notes.length===1?"journal entry":"journal entries")));
+    var recap=el("button","personal-history-link","Week recap ›"),topics=el("button","personal-history-link","Browse topics ›");
+    recap.type=topics.type="button";recap.onclick=function(){weekView="journal";openWeekRecap();};topics.onclick=browseGoodThingsTopics;links.appendChild(recap);links.appendChild(topics);heading.appendChild(links);host.appendChild(heading);
+    var history=el("div","personal-journal-history");host.appendChild(history);renderTruths(true,notes,false,history);
   }
   function renderStudy(host){
     host.innerHTML="";
@@ -4071,7 +4110,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       capWrap.style.display = ""; capRefsRow.style.display = "flex"; capVoicesRow.style.display = "flex"; capGratRow.style.display = "flex";
       capDest.style.display = "";
       capDest.textContent = "Treasure";
-      if(workspaceMode==="capture")dealWisdom(false);
+      if(workspaceMode==="capture"){dealWisdom(false);fitCaptureDraft();}
       renderSearch();
       return;
     }
@@ -4257,6 +4296,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // wiring
   var draft = document.getElementById("draft");
+  function fitCaptureDraft(){
+    if(workspaceMode!=="capture"||document.body.classList.contains("capture-keyboard")||draft.offsetWidth===0)return;
+    draft.style.setProperty("--capture-draft-height","0px");
+    draft.style.setProperty("--capture-draft-height",Math.min(draft.scrollHeight+2,Math.max(180,window.innerHeight*.6))+"px");
+  }
+  draft.addEventListener("input",fitCaptureDraft);
+  window.addEventListener("resize",fitCaptureDraft);
   draft.placeholder = PLACEHOLDERS[Math.floor(Math.random() * PLACEHOLDERS.length)];
 
   // Scriptures you attach while writing, before the entry exists. Kept
@@ -4421,7 +4467,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(!createGoodThing(goodThingDraft.value,goodThingTopics))return;
     goodThingTopics=[];goodThingTopicsOpen=false;goodThingDraft.value="";goodThingDraft.blur();save();render();
   };
-  document.getElementById("goodThingsBrowseTopics").onclick=function(){workspaceMode="notebook";stageFilter="pool";recordVolume="all";recordView="topics";stuffLens=null;recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;recordShelfOpen=false;document.getElementById("searchBox").value="";render();};
+  function browseGoodThingsTopics(){workspaceMode="notebook";stageFilter="pool";recordVolume="all";recordView="topics";stuffLens=null;recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;recordShelfOpen=false;document.getElementById("searchBox").value="";render();}
+  document.getElementById("goodThingsBrowseTopics").onclick=browseGoodThingsTopics;
   document.querySelectorAll(".main-modes button").forEach(function(btn){
     btn.onclick=function(){
       workspaceMode=btn.dataset.mode;
@@ -4446,7 +4493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(!captureLocked)return;
     captureLocked=false;
     document.body.classList.remove("capture-keyboard");
-    document.body.style.removeProperty("--capture-scroll");
+    document.body.style.removeProperty("--capture-scroll");fitCaptureDraft();
     window.scrollTo(0,captureScrollY);
   }
   function syncCaptureViewport(){
@@ -6375,7 +6422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return Array.from(months.values());
   }
   function recordArchiveScope(goodThingsOnly,host,revealMatches){
-    if(goodThingsOnly)return "goodthings";
+    if(goodThingsOnly)return host?"personal-journal":"goodthings";
     var search=revealMatches?document.getElementById("searchBox").value.trim().toLowerCase():"";
     return JSON.stringify([recordVolume,recordView,stuffLens,recordFacet&&recordFacet.kind,recordFacet&&recordFacet.key,host?"personal":"record",search]);
   }
@@ -6392,11 +6439,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     var list = host || document.getElementById("list");
     list.innerHTML = "";
     var all = (state.truths || []).concat((state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;}));
-    var truths = explicitPool!==undefined ? explicitPool : all.filter(goodThingsOnly?isPersonalRecord:function(x){return !isPersonalRecord(x)&&lensMatch(x);});
-    if(goodThingsOnly){var journalCount=truths.filter(isJournalEntry).length,goodCount=truths.length-journalCount;document.getElementById("goodThingsCount").textContent=goodCount+" "+(goodCount===1?"good thing":"good things")+(journalCount?" · "+journalCount+" "+(journalCount===1?"journal entry":"journal entries"):"");}
+    var truths = explicitPool!==undefined ? explicitPool : all.filter(goodThingsOnly?function(x){return isPersonalRecord(x)&&!isJournalEntry(x);}:function(x){return !isPersonalRecord(x)&&lensMatch(x);});
+    if(goodThingsOnly&&!host){var goodCount=truths.length;document.getElementById("goodThingsCount").textContent=goodCount+" "+(goodCount===1?"good thing":"good things");}
     if (all.length === 0 || truths.length === 0) {
       list.appendChild(el("p", "empty",
-        goodThingsOnly ? "No good things or journal entries yet." :
+        goodThingsOnly ? (host?"No journal entries yet.":"No good things yet.") :
         explicitPool!==undefined ? "No entries here yet." :
         all.length===0 ? "Nothing captured yet." :
         stuffLens === "grateful" ? "Nothing marked as gratitude yet." :
@@ -6437,7 +6484,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var attribution=entryVoices(note).concat(syncRefs(note).map(refLabel));if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
       card.appendChild(buildExpandedMeta(note,"journal"));
       var controls=el("div","journal-entry-controls"),edit=el("button",null,"Edit"),pdf=el("button",null,"PDF"),remove=el("button",null,"Delete");
-      edit.onclick=function(){startJournal(workspaceMode==="goodthings"?"goodthings":"notebook",note.id);};
+      edit.onclick=function(){startJournal(workspaceMode==="goodthings"||(workspaceMode==="write"&&writingOrigin==="goodthings")?"goodthings":"notebook",note.id);};
       pdf.onclick=function(){sharePDF(note);};
       remove.onclick=function(){if(!confirm("Delete this journal entry?"))return;state.notes=state.notes.filter(function(n){return n.id!==note.id;});expandedTruth=null;save();render();};
       controls.appendChild(edit);controls.appendChild(pdf);controls.appendChild(remove);card.appendChild(controls);
@@ -6475,12 +6522,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       var card = el("div", "bone-card truth-card swipe-face" + (isOpen ? " open" : ""));
       var p = el("p", null, t.text);
-      p.style.cursor = "pointer";
+      p.style.cursor = "pointer";p.tabIndex=0;p.setAttribute("role","button");p.setAttribute("aria-expanded",String(isOpen));
       p.title = isOpen ? "Tap to collapse · long-press to copy" : "Tap to open · long-press to copy";
       p.onclick = function () {
         if (swipeOpenCard === card) { closeSwipe(); return; }
         expandedTruth = isOpen ? null : t.id; render();
       };
+      p.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();p.click();}};
       attachLongPressCopy(p, function () { return clipboardEntryText(t); });
       card.appendChild(p);
       var attribution=entryVoices(t).concat(syncRefs(t).map(refLabel));
@@ -6492,10 +6540,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var ponder=el("button","record-ponder-indicator","✎ Ponder");ponder.type="button";ponder.title="Open saved Ponder notes";
         ponder.onclick=function(e){e.stopPropagation();openWorkbench(t.id,"truth");};foot.appendChild(ponder);
       }
-      var detailsBtn=el("button","record-detail-btn",isOpen?"Close":"Details");
-      detailsBtn.type="button";detailsBtn.setAttribute("aria-expanded",String(isOpen));
-      detailsBtn.onclick=function(e){e.stopPropagation();expandedTruth=isOpen?null:t.id;render();};
-      foot.appendChild(detailsBtn);card.appendChild(foot);
+      var expandCue=el("span","record-entry-chevron",isOpen?"⌄":"›");expandCue.setAttribute("aria-hidden","true");
+      foot.onclick=function(){p.click();};foot.appendChild(expandCue);card.appendChild(foot);
       if (!isOpen) {
         markIfClipped(p);
         var flags = [];
