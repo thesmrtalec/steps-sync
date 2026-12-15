@@ -1834,6 +1834,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .settings-legacy-links {display:grid;padding-left:12px;}
   .settings-legacy-links button {opacity:1;width:100%;min-height:40px;font:400 13px var(--ui);}
   .week-private-entry {display:block;width:100%;text-align:left;min-height:44px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--muted);font:500 14px var(--ui);padding:7px 0;}
+  /* Archive only renders passages in expanded weeks. */
+  .record-archive-group,.record-archive-week-group {min-width:0;}
+  .record-archive-fold {display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:8px 0;text-align:left;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);}
+  .record-archive-month {font:600 13px/1.35 var(--ui);letter-spacing:.055em;text-transform:uppercase;color:var(--accent2);}
+  .record-archive-week {font:500 13px/1.35 var(--ui);letter-spacing:0;color:var(--muted);}
+  .record-archive-week.on {color:var(--ink);}
+  .record-archive-label {flex:1;min-width:0;}
+  .record-archive-count {font:400 12px/1.35 var(--ui);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--muted);}
+  .record-archive-chevron {flex:0 0 12px;text-align:center;font:500 19px/1 var(--ui);color:var(--muted);}
+  .record-archive-weeks {padding-left:11px;}
+  .record-archive-entries {margin-left:0;margin-bottom:4px;}
+  .record-archive-fold:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+  .record-source-tabs {display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2px 0 8px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+  .record-source-tabs button {min-height:42px;padding:6px 10px;border:0;background:transparent;color:var(--muted);font:500 13px var(--ui);}
+  .record-source-tabs button+button {border-left:1px solid var(--rule);}
+  .record-source-tabs button.on {background:var(--card);color:var(--accent2);font-weight:700;box-shadow:inset 0 -2px var(--accent);}
+  .record-source-tabs button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
 
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2420,7 +2437,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function setEntryContext(entry,value){ if(!entry)return; entry.tags=(entry.tags||[]).filter(function(t){var q=String(t).toLowerCase();return q!=="insight" && q!=="question";}); if(value === "insight" || value === "question")entry.context=value; else delete entry.context; entry.touched=Date.now(); }
   var stageFilter = "home";
   var workspaceMode = "capture";
-  var recordView="entries",recordFacet=null,recordVolume="all",recordShelfOpen=false,recordExportIds=null;
+  var recordView="entries",recordSourceKind="speaker",recordFacet=null,recordVolume="all",recordShelfOpen=false,recordExportIds=null;
   var writeMode = "journal";
   var writingOrigin="capture";
   var tagEditing = null;
@@ -6197,13 +6214,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var count=pool.filter(function(x){return recordFilterMatches(x,stuffLens||"all");}).length;
       chooser.appendChild(el("span","record-entry-count",count+" "+(count===1?"entry":"entries")));
       host.appendChild(chooser);
+    }else if(recordView==="sources"){
+      var sourceChoice=el("div","record-source-tabs");sourceChoice.setAttribute("role","group");sourceChoice.setAttribute("aria-label","Source type");
+      [["speaker","Speakers"],["book","Scriptures"]].forEach(function(pair){
+        var b=el("button",recordSourceKind===pair[0]?"on":null,pair[1]);b.type="button";b.setAttribute("aria-pressed",String(recordSourceKind===pair[0]));
+        b.onclick=function(){
+          if(recordSourceKind===pair[0]&&!recordFacet)return;
+          if(recordFacet)document.getElementById("searchBox").value="";
+          recordSourceKind=pair[0];stageFilter="pool";recordFacet=null;expandedTruth=null;render();
+        };
+        sourceChoice.appendChild(b);
+      });
+      host.appendChild(sourceChoice);
     }
     if(recordVolume!=="all"){var scope=el("button","record-volume-scope",label+" · Show all entries");scope.type="button";scope.onclick=function(){recordChangeVolume("all");};host.appendChild(scope);}
     if(shelfPanel)host.appendChild(shelfPanel);
     if(recordFacet&&stageFilter==="pool"){
-      var back=el("button","record-facet-back","‹ "+(recordView==="topics"?"Topics":"Sources")+" · "+recordFacet.label);back.type="button";back.onclick=function(){recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};host.appendChild(back);
+      var back=el("button","record-facet-back","‹ "+(recordView==="topics"?"Topics":recordSourceKind==="speaker"?"Speakers":"Scriptures")+" · "+recordFacet.label);back.type="button";back.onclick=function(){recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};host.appendChild(back);
     }
-    document.getElementById("searchBox").placeholder=stageFilter!=="pool"?"Search your record…":recordView==="topics"&&!recordFacet?"Find a topic…":recordView==="sources"&&!recordFacet?"Find a speaker or scripture…":"Search your record…";
+    document.getElementById("searchBox").placeholder=stageFilter!=="pool"?"Search your record…":recordView==="topics"&&!recordFacet?"Find a topic…":recordView==="sources"&&!recordFacet?(recordSourceKind==="speaker"?"Find a speaker…":"Find a scripture book…"):"Search your record…";
   }
   function recordMatchText(x,q){
     if(!q)return true;
@@ -6229,26 +6258,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(recordView==="topics"&&recordFacet){
       var matches=sharedTopicPool(recordVolume).filter(function(x){return recordFacetMatch(x,recordFacet)&&recordMatchText(x,q);});
       var publicMatches=matches.filter(function(x){return !isPersonalRecord(x);}),personalMatches=matches.filter(isPersonalRecord);
-      if(publicMatches.length||!personalMatches.length)renderTruths(false,publicMatches,!!q||!!recordFacet);else list.innerHTML="";
+      if(publicMatches.length||!personalMatches.length)renderTruths(false,publicMatches,!!q);else list.innerHTML="";
       if(personalMatches.length){
         var key=recordFacet.key,open=topicPersonalOpenKey===key;
         var personal=el("button","topic-personal-toggle","Good things · "+personalMatches.length+(open?"  ▾":"  ›"));personal.type="button";personal.setAttribute("aria-expanded",String(open));personal.onclick=function(){topicPersonalOpenKey=open?null:key;expandedTruth=null;render();};list.appendChild(personal);
-        if(open){var section=el("div","topic-personal-results");list.appendChild(section);renderTruths(false,personalMatches,true,section);}
+        if(open){var section=el("div","topic-personal-results");list.appendChild(section);renderTruths(false,personalMatches,!!q,section);}
       }
       return;
     }
     if(recordView==="entries"||recordFacet){
       var found=pool.filter(function(x){return (recordFacet?recordFacetMatch(x,recordFacet):recordFilterMatches(x,stuffLens||"all"))&&recordMatchText(x,q);});
-      renderTruths(false,found,!!q||!!recordFacet);return;
+      renderTruths(false,found,!!q);return;
     }
     list.innerHTML="";
-    var sections=recordView==="topics"?[["","topic"]]:[["Speakers","speaker"],["Scripture books","book"]],total=0;
+    var sections=recordView==="topics"?[["","topic"]]:[["",recordSourceKind]],total=0;
     sections.forEach(function(pair){
       var items=recordIndex(pair[1]==="topic"?sharedTopicPool(recordVolume):pool,pair[1]).filter(function(x){return !q||x.key.includes(q);});if(!items.length)return;
       total+=items.length;if(pair[0])list.appendChild(el("h3","record-index-heading",pair[0]));
       items.forEach(function(item){var b=el("button","record-index-row");b.type="button";b.appendChild(el("span",null,item.label));b.appendChild(el("span","record-index-count",item.count+" ›"));b.onclick=function(){recordFacet=item;topicPersonalOpenKey=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};list.appendChild(b);});
     });
-    if(!total)list.appendChild(el("p","empty",q?"Nothing matches.":recordView==="topics"?"No topics collected yet.":"No sources collected yet."));
+    if(!total)list.appendChild(el("p","empty",q?"Nothing matches.":recordView==="topics"?"No topics collected yet.":recordSourceKind==="speaker"?"No speakers collected yet.":"No scriptures collected yet."));
   }
   function truthDayKey(ts) {
     var d = new Date(ts || 0);
@@ -6262,6 +6291,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (diff === 0) return "Today";
     if (diff === 1) return "Yesterday";
     return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+  var recordArchiveFolds=new Map();
+  function recordArchiveMonthKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");}
+  function recordArchiveWeekStart(date){
+    var start=new Date(date);start.setHours(0,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));return start;
+  }
+  function recordArchiveGroups(entries){
+    var months=new Map();
+    entries.forEach(function(entry){
+      var date=new Date(entryDate(entry)),monthKey=recordArchiveMonthKey(date),weekStart=recordArchiveWeekStart(date),weekKey=localDateKey(weekStart.getTime());
+      if(!months.has(monthKey))months.set(monthKey,{key:monthKey,date:date,count:0,weeks:new Map()});
+      var month=months.get(monthKey);month.count++;
+      if(!month.weeks.has(weekKey)){
+        var first=new Date(date.getFullYear(),date.getMonth(),1),last=new Date(date.getFullYear(),date.getMonth()+1,0),weekEnd=new Date(weekStart);
+        weekEnd.setDate(weekEnd.getDate()+6);
+        var a=new Date(Math.max(first.getTime(),weekStart.getTime())),b=new Date(Math.min(last.getTime(),weekEnd.getTime()));
+        var title=a.toLocaleDateString("en-US",{month:"short",day:"numeric"})+(a.getDate()===b.getDate()?"":"–"+b.getDate());
+        month.weeks.set(weekKey,{key:weekKey,title:title,entries:[]});
+      }
+      month.weeks.get(weekKey).entries.push(entry);
+    });
+    return Array.from(months.values());
+  }
+  function recordArchiveScope(goodThingsOnly,host,revealMatches){
+    if(goodThingsOnly)return "goodthings";
+    var search=revealMatches?document.getElementById("searchBox").value.trim().toLowerCase():"";
+    return JSON.stringify([recordVolume,recordView,stuffLens,recordFacet&&recordFacet.kind,recordFacet&&recordFacet.key,host?"personal":"record",search]);
+  }
+  function recordArchiveFold(label,count,key,open,kind,items){
+    var btn=el("button","record-archive-fold record-archive-"+kind+(open?" on":""));
+    btn.type="button";btn.setAttribute("aria-expanded",String(open));
+    btn.appendChild(el("span","record-archive-label",label));
+    btn.appendChild(el("span","record-archive-count",count+" "+(count===1?"entry":"entries")));
+    var chevron=el("span","record-archive-chevron",open?"⌄":"›");chevron.setAttribute("aria-hidden","true");btn.appendChild(chevron);
+    btn.onclick=function(){recordArchiveFolds.set(key,!open);if(open&&items.some(function(e){return e.id===expandedTruth;}))expandedTruth=null;render();};
+    return btn;
   }
   function renderTruths(goodThingsOnly, explicitPool, revealMatches, host) {
     var list = host || document.getElementById("list");
@@ -6281,14 +6346,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return;
     }
     truths = truths.slice().sort(function (a, b) { return entryDate(b) - entryDate(a); });
-    var monthKey="";
-    truths.forEach(function(t){
-      var date=new Date(entryDate(t)),key=date.getFullYear()+"-"+date.getMonth();
-      if(key!==monthKey){
-        monthKey=key;
-        list.appendChild(el("h3","record-month",date.toLocaleDateString("en-US",{month:"long",year:"numeric"})));
-      }
-      if(isJournalEntry(t))renderJournalCard(t,list);else renderTruthCard(t,list);
+    var scope=recordArchiveScope(goodThingsOnly,host,revealMatches),months=recordArchiveGroups(truths);
+    months.forEach(function(month,mi){
+      var monthId=scope+"|month|"+month.key,monthOpen=recordArchiveFolds.has(monthId)?recordArchiveFolds.get(monthId):!!revealMatches||mi===0;
+      var group=el("section","record-archive-group"),monthEntries=Array.from(month.weeks.values()).flatMap(function(w){return w.entries;});
+      group.appendChild(recordArchiveFold(month.date.toLocaleDateString("en-US",{month:"long",year:"numeric"}),month.count,monthId,monthOpen,"month",monthEntries));list.appendChild(group);
+      if(!monthOpen)return;
+      var weeks=el("div","record-archive-weeks");group.appendChild(weeks);
+      Array.from(month.weeks.values()).forEach(function(week,wi){
+        var weekId=scope+"|week|"+month.key+"|"+week.key,weekOpen=recordArchiveFolds.has(weekId)?recordArchiveFolds.get(weekId):!!revealMatches||(mi===0&&wi===0);
+        var weekGroup=el("section","record-archive-week-group");
+        weekGroup.appendChild(recordArchiveFold(week.title,week.entries.length,weekId,weekOpen,"week",week.entries));weeks.appendChild(weekGroup);
+        if(!weekOpen)return;
+        var body=el("div","record-archive-entries");weekGroup.appendChild(body);
+        week.entries.forEach(function(t){if(isJournalEntry(t))renderJournalCard(t,body);else renderTruthCard(t,body);});
+      });
     });
   }
   function recordShortDate(x){
