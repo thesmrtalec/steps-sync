@@ -1802,6 +1802,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .topic-personal-toggle {width:100%;background:var(--card);border:1px solid var(--rule);color:var(--accent2);font:500 14px var(--ui);text-align:left;min-height:45px;margin:14px 0 3px;padding:8px 12px;border-radius:3px;}
   .topic-personal-results {padding-left:9px;border-left:1px solid var(--rule);}
 
+  /* Clear secondary navigation and compact reading cards. */
+  .good-things-switch {display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin:0 0 6px;gap:12px;}
+  .good-things-switch button,.good-things-switch #goodThingsJournal {min-height:44px;align-self:stretch;padding:7px 6px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:500 14px var(--ui);text-align:center;}
+  .good-things-switch button[aria-pressed="true"] {color:var(--ink);font-weight:700;border-bottom-color:var(--accent);}
+  #list > .good-things-switch {margin-bottom:14px;}
+  body[data-mode="notebook"] .record-view-tabs {margin-right:48px;gap:2px;margin-bottom:5px;}
+  .record-view-tabs button {min-width:0;padding-inline:3px;}
+  .record-browse-line {margin:0 0 5px;padding-right:0;}
+  .record-browse-select {min-height:35px;padding:4px 8px;font-size:13px;}
+  #list .swipe-shell .truth-card {padding-block:9px 4px;}
+  #list .truth-card:not(.open) > p {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-height:none;overflow:hidden;-webkit-mask-image:none;mask-image:none;}
+  .record-card-footer {gap:7px;min-height:33px;margin-top:2px;align-items:center;}
+  .record-card-meta {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;flex:1;min-width:0;}
+  #list .record-card-meta .entry-attribution {font:italic 13px/1.4 var(--serif);margin:0;color:var(--muted);overflow-wrap:anywhere;}
+  .record-card-meta .record-entry-date {white-space:nowrap;font-size:11px;}
+  .record-detail-btn,.record-ponder-indicator {background:transparent;border:0;padding:3px 0 3px 5px;min-height:34px;font:400 12px var(--ui);color:var(--muted);white-space:nowrap;flex:0 0 auto;}
+  .record-ponder-indicator {color:var(--accent2);}
+  #list .truth-card .bit-flags {margin-top:0;}
+  .record-month {margin-top:14px;padding-bottom:5px;}
+  .record-month:first-child {margin-top:8px;}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1869,10 +1890,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
   <section id="goodThingsComposer" aria-label="Record a good thing" hidden>
+    <div class="good-things-switch" role="group" aria-label="Good things writing mode"><button type="button" aria-pressed="true">Quick note</button><button id="goodThingsJournal" type="button" aria-pressed="false">Journal</button></div>
     <textarea id="goodThingDraft" rows="4" aria-label="Good thing" placeholder="Something good that happened today…"></textarea>
     <div id="goodThingTopicPicker" class="personal-topic-picker"></div>
     <div class="good-things-actions"><button id="saveGoodThing" type="button">Save good thing</button>
-    <button id="goodThingsJournal" type="button">Journal <span aria-hidden="true">›</span></button></div>
+    </div>
     <div class="good-things-history"><p id="goodThingsCount" class="good-things-count"></p><button id="goodThingsBrowseTopics" type="button">Browse topics ›</button></div>
   </section>
   <div id="list"></div>
@@ -3752,6 +3774,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     try { if(value) localStorage.setItem("goodplates-journal-draft",value); else localStorage.removeItem("goodplates-journal-draft"); } catch(e){}
   }
   function renderWriteModeTabs(host){
+    if(writingOrigin==="goodthings"&&writeMode==="journal"&&!journalEditing){
+      var modes=el("div","good-things-switch");modes.setAttribute("role","group");modes.setAttribute("aria-label","Good things writing mode");
+      var quick=el("button",null,"Quick note"),journal=el("button",null,"Journal");
+      quick.type=journal.type="button";quick.setAttribute("aria-pressed","false");journal.setAttribute("aria-pressed","true");
+      quick.onclick=function(){workspaceMode="goodthings";stageFilter="home";journalEditing=null;render();};
+      modes.appendChild(quick);modes.appendChild(journal);host.appendChild(modes);return;
+    }
     var back=el("button","writing-back",writingOrigin==="notebook"?"‹ Remember":writingOrigin==="goodthings"?"‹ Good things":"‹ Treasure");back.onclick=function(){workspaceMode=writingOrigin;stageFilter=writingOrigin==="notebook"?"pool":"home";journalEditing=null;render();};host.appendChild(back);
   }
   var journalGuided=false,journalPromptIndex=0,journalGratitude=false;
@@ -6125,21 +6154,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       shelfItem("all","Complete record",recordAllEntries().length+" entries");
       var close=el("button","record-close-volume","Close current volume & start new");close.type="button";close.disabled=!active.length;close.onclick=recordCloseVolume;shelfPanel.appendChild(close);
     }
-    var chooser=el("div","record-browse-line"),select=el("select","record-browse-select");
-    select.setAttribute("aria-label","Browse by");
-    [["all","All entries"],["voice","Quotes"],["ref","Scriptures"],["insight","Insights"],["question","Questions"],["topics","Topics"],["sources","Sources"]].forEach(function(pair){
-      var opt=el("option",null,pair[1]);opt.value=pair[0];select.appendChild(opt);
-    });
-    select.value=recordView==="entries"?(stuffLens||"all"):recordView;
-    if(!select.value)select.value="all";
-    select.onchange=function(){
-      var mode=select.value;stageFilter="pool";recordView=mode==="topics"||mode==="sources"?mode:"entries";
-      stuffLens=recordView==="entries"&&mode!=="all"?mode:null;
-      recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;document.getElementById("searchBox").value="";render();
-    };
-    chooser.appendChild(select);
-    chooser.appendChild(el("span","record-entry-count",pool.length+" "+(pool.length===1?"entry":"entries")));
-    host.appendChild(chooser);
+    var tabs=el("div","record-view-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Browse Remember");
+    [["entries","Entries"],["topics","Topics"],["sources","Sources"]].forEach(function(pair){
+      var b=el("button",recordView===pair[0]?"on":null,pair[1]);b.type="button";b.setAttribute("aria-pressed",String(recordView===pair[0]));
+      b.onclick=function(){stageFilter="pool";recordView=pair[0];stuffLens=null;recordFacet=null;topicPersonalOpenKey=null;expandedTruth=null;document.getElementById("searchBox").value="";render();};
+      tabs.appendChild(b);
+    });host.appendChild(tabs);
+    var chooser=el("div","record-browse-line");
+    if(recordView==="entries"){
+      var select=el("select","record-browse-select");select.setAttribute("aria-label","Filter entries");
+      [["all","All entries"],["voice","Quotes"],["ref","Scriptures"],["insight","Insights"],["question","Questions"]].forEach(function(pair){var opt=el("option",null,pair[1]);opt.value=pair[0];select.appendChild(opt);});
+      select.value=stuffLens||"all";if(!select.value)select.value="all";
+      select.onchange=function(){stageFilter="pool";stuffLens=select.value==="all"?null:select.value;recordFacet=null;expandedTruth=null;render();};
+      chooser.appendChild(select);
+      var count=pool.filter(function(x){return recordFilterMatches(x,stuffLens||"all");}).length;
+      chooser.appendChild(el("span","record-entry-count",count+" "+(count===1?"entry":"entries")));
+      host.appendChild(chooser);
+    }
     if(recordVolume!=="all"){var scope=el("button","record-volume-scope",label+" · Show all entries");scope.type="button";scope.onclick=function(){recordChangeVolume("all");};host.appendChild(scope);}
     if(shelfPanel)host.appendChild(shelfPanel);
     if(recordFacet&&stageFilter==="pool"){
@@ -6294,9 +6325,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       attachLongPressCopy(p, function () { return clipboardEntryText(t); });
       card.appendChild(p);
       var attribution=entryVoices(t).concat(syncRefs(t).map(refLabel));
-      if(attribution.length)card.appendChild(el("div","entry-attribution",attribution.join(" · ")));
-      var foot=el("div","record-card-footer");
-      foot.appendChild(el("span","record-entry-date",recordShortDate(t)));
+      var foot=el("div","record-card-footer"),meta=el("div","record-card-meta");
+      if(attribution.length)meta.appendChild(el("span","entry-attribution",attribution.join(" · ")));
+      meta.appendChild(el("span","record-entry-date",recordShortDate(t)));
+      foot.appendChild(meta);
+      if(t.workshop&&t.workshop.trim()){
+        var ponder=el("button","record-ponder-indicator","✎ Ponder");ponder.type="button";ponder.title="Open saved Ponder notes";
+        ponder.onclick=function(e){e.stopPropagation();openWorkbench(t.id,"truth");};foot.appendChild(ponder);
+      }
       var detailsBtn=el("button","record-detail-btn",isOpen?"Close":"Details");
       detailsBtn.type="button";detailsBtn.setAttribute("aria-expanded",String(isOpen));
       detailsBtn.onclick=function(e){e.stopPropagation();expandedTruth=isOpen?null:t.id;render();};
@@ -6307,7 +6343,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         
         if (t.grateful) flags.push("❦");
         if (isInsight(t)) flags.push("✦"); else if (isQuestion(t)) flags.push("?");
-        if (t.workshop && t.workshop.trim()) flags.push("✎");
+
         if (flags.length) card.appendChild(el("div", "bit-flags", flags.join(" ")));
         shell.appendChild(card);
         attachSwipe(shell, card);
