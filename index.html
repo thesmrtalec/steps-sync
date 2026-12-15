@@ -1822,6 +1822,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #list .truth-card .bit-flags {margin-top:0;}
   .record-month {margin-top:14px;padding-bottom:5px;}
   .record-month:first-child {margin-top:8px;}
+  .good-things-history {flex-wrap:wrap;}
+  .good-things-links {display:flex;align-items:center;gap:14px;margin-left:auto;}
+  #weekRecapBtn {background:transparent;border:0;color:var(--accent2);font:400 13px var(--ui);min-height:38px;padding:3px 0;text-align:left;white-space:nowrap;}
+  .record-export-options {display:grid;gap:0;}
+  .record-export-options button {width:100%;text-align:left;min-height:62px;padding:12px 0;border:0;border-bottom:1px solid var(--rule);color:var(--ink);background:transparent;font:500 16px var(--ui);}
+  .record-export-options button span {display:block;font:400 13px/1.4 var(--ui);color:var(--muted);margin-top:4px;}
+  .settings-legacy summary {list-style:none;min-height:40px;display:flex;align-items:center;cursor:pointer;font:400 14px var(--ui);padding:8px 6px;color:var(--ink);}
+  .settings-legacy summary::after {content:"›";margin-left:auto;}
+  .settings-legacy[open] summary::after {content:"⌄";}
+  .settings-legacy-links {display:grid;padding-left:12px;}
+  .settings-legacy-links button {opacity:1;width:100%;min-height:40px;font:400 13px var(--ui);}
+  .week-private-entry {display:block;width:100%;text-align:left;min-height:44px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--muted);font:500 14px var(--ui);padding:7px 0;}
 
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1851,7 +1863,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <nav class="main-modes" aria-label="Workspace"><button data-mode="capture" aria-label="Treasure" aria-pressed="true"><svg aria-hidden="true" viewBox="-1 0 66 64" fill="currentColor"><path d="M1 48 L18 44 L42 46 L39 51 L10 51 Z" fill="var(--rule)"/><path d="M8 37 L9 32 L12 28 L17 20 Q18 18 21 18 L26 16 L32 11 L41 10 Q43 10 45 14 L48 16 L55 19 Q57 20 58 23 L61 29 L64 33 L64 40 L59 46 L50 48 L42 47.5 L30 49 L15 47 Q13 47 12 45 Z" fill="#A27B39" style="fill:color-mix(in srgb,currentColor 60%,#462000)"/><path d="M9 32 L12 28 L17 20 Q18 18 21 18 L26 16 L32 11 L41 10 L35 15 L31 23 L23 27 L15 31Z" fill="#F1D9A5" style="fill:color-mix(in srgb,currentColor 48%,#fff3d7)"/><path d="M23 27 L31 23 L35 15 L41 10 Q43 10 45 14 L48 16 L55 19 Q57 20 58 23 L55 30 L64 34 L64 40 L50 44 Q48 44 46 42 L41 38 L26 33 Q24 32 23 27Z" fill="currentColor"/></svg><span>Treasure</span></button><button data-mode="goodthings" aria-label="Good things" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="7.6"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.5 6.5l2.8 2.8m13.4 13.4 2.8 2.8M6.5 25.5l2.8-2.8M22.7 9.3l2.8-2.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span>Good things</span></button><button data-mode="notebook" aria-label="Remember" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 40 36" fill="currentColor"><path d="M10 12H37L28 23H1Z M10 25H28L34 18H39L29 29H2Z M10 31H29L35 24H39L29 35H2Z"/><path d="M12 15V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0m-2 6V9a4.5 4.5 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 15v-2m7 2v-2m7 2v-2" stroke="var(--page)" stroke-width="1" stroke-linecap="round"/></svg><span>Remember</span></button></nav>
   <div class="notebook-rail"><div class="record-heading">
-    <div id="notebookTools" class="notebook-tools" aria-label="Notebook tools"><details class="notebook-group tools-menu"><summary aria-label="Notebook tools" title="Notebook tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="recordBookshelf" aria-expanded="false">Bookshelf</button><button class="notes-tab" id="recordTalks">Talks / lessons</button><button class="notes-tab" id="notebookVolume">Export PDF</button><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button hidden class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab" id="weekRecapBtn">Week Recap</button><button class="notes-tab" id="quickExportBtn">Export Day</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab" id="dailyShortcut">Daily 3</button><button hidden class="notes-tab" id="journalShortcut">Journal</button></div></details></div></div>
+    <div id="notebookTools" class="notebook-tools" aria-label="Remember tools"><details class="notebook-group tools-menu"><summary aria-label="Remember tools" title="Remember tools">•••</summary><div class="notebook-links"><button class="notes-tab" id="recordBookshelf" aria-expanded="false">Bookshelf</button><button class="notes-tab" id="recordTalks">Talks &amp; lessons</button><button type="button" class="notes-tab" id="recordExportMenu">Export</button></div></details></div></div>
     <div class="section-row" id="sectionRow"></div>
   </div>
   <div class="search-row" id="searchRow"><input type="search" id="searchBox" placeholder="Search your record…" autocomplete="off" /></div>
@@ -1895,7 +1907,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="goodThingTopicPicker" class="personal-topic-picker"></div>
     <div class="good-things-actions"><button id="saveGoodThing" type="button">Save good thing</button>
     </div>
-    <div class="good-things-history"><p id="goodThingsCount" class="good-things-count"></p><button id="goodThingsBrowseTopics" type="button">Browse topics ›</button></div>
+    <div class="good-things-history"><p id="goodThingsCount" class="good-things-count"></p><div class="good-things-links"><button type="button" id="weekRecapBtn">Week recap ›</button><button id="goodThingsBrowseTopics" type="button">Browse topics ›</button></div></div>
   </section>
   <div id="list"></div>
   <div id="d3Host" style="display:none"></div>
@@ -1922,11 +1934,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <button id="tourReplay">Replay tutorial</button>
       <button id="autoRefsToggle">Auto-detect scriptures: off</button>
-      <button id="quickExportMoreBtn">Quick export a day</button>
-      <button id="volumeBtn">Export PDF</button>
+      <div hidden><button class="notes-tab bone-key" id="voicesBtn" aria-label="speakers" title="Speakers — everyone you’ve quoted">Speakers</button><button class="notes-tab bone-key" id="refsBtn" aria-label="scriptures" title="Scriptures — everything you’ve marked">Scriptures</button><button class="notes-tab" id="contextBtn">Insights &amp; Questions</button><button hidden class="notes-tab bone-key" id="gratBtn" aria-label="gratitude" title="Hand of God — every gratitude moment">Gratitude</button><button hidden class="notes-tab" id="journalShortcut">Journal</button><button id="quickExportMoreBtn">Quick export a day</button><button id="volumeBtn">Export PDF</button></div>
       <button id="exportBtn">Export backup</button>
       <button id="importBtn">Import</button>
       <input type="file" id="importFile" accept=".json" style="display:none" />
+      <details class="settings-legacy" id="legacyTools"><summary>Other tools</summary><div class="settings-legacy-links"><button class="notes-tab bone-key" id="boneOpen" aria-label="open the vault" title="The vault">Vault</button><button class="notes-tab bone-key" id="anchorBtn" aria-label="light and truth" title="Light &amp; Truth — things of ultimate value">Light & Truth</button><button class="notes-tab bone-key" id="schedOpen" aria-label="daily habits" title="Daily">Habits</button><button class="notes-tab bone-key" id="prepBtn" aria-label="take stock" title="Take stock — his hand, who I am, where I’m going">Take stock</button><button class="notes-tab" id="dailyShortcut">Daily 3</button></div></details>
       <button id="signOut" class="util-signout">Sign out</button>
     </div>
   </div>
@@ -1942,6 +1954,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div id="browseSubnav"></div>
       <div class="notes-index" style="margin-top:10px">
         <div id="browseList"></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes-overlay" id="recordExportOverlay" aria-hidden="true">
+    <div class="notes-inner">
+      <div class="notes-head"><h2>Export</h2><button class="notes-close" id="recordExportClose" type="button">done</button></div>
+      <div class="record-export-options">
+        <button id="notebookVolume" type="button">Export PDF<span>Build a searchable volume with indexes</span></button>
+        <button id="quickExportBtn" type="button">Export day<span>Share selected entries as images</span></button>
       </div>
     </div>
   </div>
@@ -2193,13 +2214,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="tourc-card">
           <div class="tourc-shot">
             <div class="mock">
-              <div class="mock-attach"><span class="mock-chip">Speakers</span><span class="mock-chip">Scriptures</span><span class="mock-chip">Gratitude</span><span class="mock-chip">Habits</span></div>
-              <div class="mock-attach"><span class="mock-chip">Light &amp; Truth</span><span class="mock-chip">Take stock</span><span class="mock-chip">Vault</span></div>
+              <div class="mock-attach"><span class="mock-chip">Entries</span><span class="mock-chip">Topics</span><span class="mock-chip">Sources</span></div>
               <div class="mock-card" style="margin-top:10px"><p>Swipe left to bury an entry. Restore it later from the Vault.</p></div>
             </div>
           </div>
           <h2 class="tourc-h">Find it again</h2>
-          <p class="tourc-p">Speaker and scripture collections are built from what you attach. The Notebook also holds Insights &amp; Questions, gratitude, habits, Light &amp; Truth, Take stock, the Vault, and a Week Recap that simply lays the current week out in order. Sign in with the same account on each device to keep your data in sync.</p>
+          <p class="tourc-p">Remember collects your entries, topics, and sources. Good things keeps your personal experiences and week recap. Restore buried entries from the Vault in Settings → Other tools. Sign in with the same account on each device to keep your data in sync.</p>
         </div>
       </div>
     </div>
@@ -4477,7 +4497,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   document.getElementById("journalShortcut").onclick=function(){workspaceMode="goodthings";stageFilter="home";expandedTruth=null;render();};
   document.getElementById("goodThingsJournal").onclick=function(){startJournal("goodthings");};
-  document.getElementById("notebookVolume").onclick=openVolumeExport;
+  function closeRecordExport(){var o=document.getElementById("recordExportOverlay");o.classList.remove("open");o.setAttribute("aria-hidden","true");}
+  document.getElementById("recordExportMenu").onclick=function(){var o=document.getElementById("recordExportOverlay");o.classList.add("open");o.setAttribute("aria-hidden","false");};
+  document.getElementById("recordExportClose").onclick=closeRecordExport;
+  document.getElementById("notebookVolume").onclick=function(){closeRecordExport();openVolumeExport();};
+  document.getElementById("legacyTools").addEventListener("click",function(e){if(e.target.closest("button")){document.getElementById("utilMenu").style.display="none";document.getElementById("utilBtn").setAttribute("aria-expanded","false");}});
   draft.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
     var send = workspaceMode === "capture" ? !e.shiftKey : (e.metaKey || e.ctrlKey) && !e.shiftKey;
@@ -4866,7 +4890,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }catch(err){status.textContent="Could not create images: "+(err&&err.message?err.message:"unknown error");}
     finally{quickShareBusy=false;quickUpdateCount();}
   }
-  document.getElementById("quickExportBtn").onclick = function () { openQuickExport(); };
+  document.getElementById("quickExportBtn").onclick = function () { closeRecordExport();openQuickExport(); };
   document.getElementById("quickExportMoreBtn").onclick = function () { openQuickExport(); };
   document.getElementById("quickExportClose").onclick = closeQuickExport;
   document.getElementById("quickDate").onchange = function () { if (this.value) quickSetDay(this.value); };
@@ -5627,17 +5651,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.getElementById("weekRange").textContent=weekRangeLabel(bounds.start,bounds.end);
     list.innerHTML="";
     var views=document.getElementById("weekViews"); views.innerHTML="";
-    [["scriptures","Scriptures this week"],["quotes","Quotes this week"],["journal","Journal this week"],["all","Everything"]].forEach(function(view){
+    [["scriptures","Scriptures this week"],["quotes","Quotes this week"],["journal","Good things this week"],["all","Everything"]].forEach(function(view){
       var button=el("button",weekView===view[0]?"on":"",view[1]);
       button.type="button"; button.setAttribute("aria-pressed",String(weekView===view[0]));
       button.onclick=function(){clearTimeout(weekNoteTimer);saveWeekNoteNow();weekView=view[0];openWeekRecap();};
       views.appendChild(button);
     });
     document.querySelector("#weekOverlay .week-note-wrap").hidden=weekView!=="journal"&&weekView!=="all";
-    var entries=allEntries().filter(function(e){var at=entryDate(e);return at>=bounds.start&&at<bounds.end;}).sort(function(a,b){return entryDate(a)-entryDate(b);});
+    var entries=allEntries().concat((state.notes||[]).filter(function(n){return n&&typeof n==="object"&&n.id;})).filter(function(e){var at=entryDate(e);return at>=bounds.start&&at<bounds.end;}).sort(function(a,b){return entryDate(a)-entryDate(b);});
     function openEntry(e) {
       saveWeekNoteNow(); weekReturn=true; document.getElementById("weekOverlay").classList.remove("open");
-      openWorkbench(e.id,(state.bits||[]).indexOf(e)!==-1?"bit":"truth");
+      openWorkbench(e.id,isJournalEntry(e)?"journal":(state.bits||[]).indexOf(e)!==-1?"bit":"truth");
     }
     function entryCard(e,source) {
       var card=el("article","week-entry");
@@ -5654,7 +5678,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if(weekView==="scriptures"||weekView==="all"){
     list.appendChild(el("h3","week-section-title","Scriptures this week"));
-    var scriptureEntries=entries.filter(function(e){return syncRefs(e).length>0;});
+    var scriptureEntries=entries.filter(function(e){return !isPersonalRecord(e)&&syncRefs(e).length>0;});
     if(!scriptureEntries.length)list.appendChild(el("p","week-empty","No scriptures attached to this week’s entries."));
     scriptureEntries.forEach(function(e){
       list.appendChild(entryCard(e,syncRefs(e).slice().sort(refSort).map(refLabel).join(" · ")));
@@ -5662,19 +5686,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if(weekView==="quotes"||weekView==="all"){
     list.appendChild(el("h3","week-section-title","Quotes this week"));
-    var quoteEntries=entries.filter(function(e){return entryVoices(e).length>0;});
+    var quoteEntries=entries.filter(function(e){return !isPersonalRecord(e)&&entryVoices(e).length>0;});
     if(!quoteEntries.length)list.appendChild(el("p","week-empty","No speakers attached to this week’s entries."));
     quoteEntries.forEach(function(e){list.appendChild(entryCard(e,entryVoices(e).join(" · ")));});
     }
     if(weekView==="journal"||weekView==="all"){
-    list.appendChild(el("h3","week-section-title","Journal this week"));
-    if(!entries.length)list.appendChild(el("p","week-empty","Nothing captured here yet this week."));
+    list.appendChild(el("h3","week-section-title",weekView==="all"?"All entries this week":"Good things this week"));
+    var recapEntries=weekView==="journal"?entries.filter(isPersonalRecord):entries;
+    if(!recapEntries.length)list.appendChild(el("p","week-empty","Nothing recorded here yet this week."));
     var dayKey="";
-    entries.forEach(function(e){
+    recapEntries.forEach(function(e){
       var at=entryDate(e), dk=new Date(at).toDateString();
       if(dk!==dayKey){dayKey=dk;list.appendChild(el("div","week-day",new Date(at).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})));}
       var sources=syncRefs(e).slice().sort(refSort).map(refLabel).concat(entryVoices(e));
-      list.appendChild(entryCard(e,sources.join(" · ")));
+      if(isJournalEntry(e)){
+        var privateEntry=el("button","week-private-entry","Journal entry ›");privateEntry.type="button";privateEntry.onclick=function(){openEntry(e);};list.appendChild(privateEntry);
+      }else list.appendChild(entryCard(e,sources.join(" · ")));
     });
     }
     note.value=(state.weekNotes&&state.weekNotes[key])||"";
@@ -5693,7 +5720,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     clearTimeout(weekNoteTimer); weekNoteTimer=setTimeout(saveWeekNoteNow,650);
   };
   document.getElementById("weekNote").onblur=function(){clearTimeout(weekNoteTimer);saveWeekNoteNow();};
-  document.getElementById("weekRecapBtn").onclick=openWeekRecap;
+  document.getElementById("weekRecapBtn").onclick=function(){weekView="journal";openWeekRecap();};
   document.getElementById("weekClose").onclick=function(){clearTimeout(weekNoteTimer);saveWeekNoteNow();document.getElementById("weekOverlay").classList.remove("open");};
 
   // ——— browse: speakers, scriptures, gratitude ———
