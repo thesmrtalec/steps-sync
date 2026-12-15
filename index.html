@@ -1860,6 +1860,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .record-canon-books {padding-left:12px;}
   .record-source-name {min-width:0;overflow-wrap:anywhere;}
   .record-source-date {display:block;margin-top:3px;color:var(--muted);font:400 11px/1.4 var(--ui);}
+  .scripture-picker-overlay {position:fixed;top:var(--scripture-top,0px);left:0;right:0;height:var(--scripture-height,100dvh);z-index:600;background:var(--page);display:flex;justify-content:center;overflow:hidden;color:var(--ink);}
+  .scripture-picker-panel {box-sizing:border-box;display:flex;flex-direction:column;max-width:560px;width:100%;height:100%;min-height:0;padding:max(12px,env(safe-area-inset-top)) 18px max(10px,env(safe-area-inset-bottom));}
+  .scripture-picker-head {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 0 10px;flex:none;}
+  .scripture-picker-head h2 {margin:0;font:500 24px/1.2 var(--serif);}
+  .scripture-picker-head button {border:0;background:transparent;color:var(--muted);min-height:44px;font:500 14px var(--ui);padding:4px 0 4px 10px;}
+  .scripture-picker-body {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 1px 8px;}
+  .scripture-picker-label,.scripture-number-grid label,.scripture-picker-section {display:block;color:var(--muted);font:500 12px/1.4 var(--ui);margin-bottom:5px;}
+  #scriptureSearch,.scripture-number-grid input {display:block;width:100%;box-sizing:border-box;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);min-height:44px;padding:9px 10px;font:400 16px var(--ui);}
+  #scriptureBookChoices {margin:13px 0;}
+  .scripture-picker-section {margin:12px 0 6px;}
+  .scripture-recent-row {display:flex;flex-wrap:wrap;gap:7px;}
+  .scripture-recent-row button,.scripture-attached-chip {min-height:38px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--accent2);font:500 13px var(--ui);padding:6px 9px;}
+  .scripture-book-fold,.scripture-book-choice {width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;min-height:43px;padding:7px 0;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);font:500 15px var(--ui);}
+  .scripture-book-fold span:last-child,.scripture-book-choice span:last-child {color:var(--muted);}
+  .scripture-book-list {padding-left:11px;}
+  .scripture-book-choice {font:400 16px var(--serif);}
+  .scripture-book-choice.on {color:var(--accent2);}
+  .scripture-picked {padding:14px 0 7px;}
+  .scripture-picked-book {font:600 18px/1.35 var(--serif);margin:0 0 12px;color:var(--ink);}
+  .scripture-number-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .scripture-number-grid input {margin-top:4px;text-align:center;padding-inline:4px;}
+  .scripture-number-grid input::placeholder {font-size:12px;color:var(--muted);}
+  .scripture-picker-footer {flex:none;background:var(--page);padding-top:7px;}
+  #scripturePickerStatus {color:var(--muted);font:400 12px/1.4 var(--ui);margin:0 0 6px;min-height:0;}
+  #scripturePickerStatus:empty {display:none;}
+  #scripturePickerAttach {width:100%;min-height:47px;background:var(--accent);color:var(--onaccent);border:0;border-radius:4px;font:700 15px var(--ui);padding:8px 6px;overflow-wrap:anywhere;}
+  #scripturePickerAttach:disabled {opacity:.45;cursor:default;}
+  .scripture-attached-row {display:flex;flex-wrap:wrap;gap:6px;}
+  .scripture-attached-chip {display:flex;align-items:center;gap:5px;color:var(--ink);padding-right:3px;}
+  .scripture-attached-chip button {min-width:30px;min-height:32px;border:0;background:transparent;color:var(--muted);font:500 18px var(--ui);}
+  .scripture-empty-choice {font:400 13px var(--ui);color:var(--muted);margin:8px 0;}
+  .wb-pick-scripture {min-height:40px;padding:8px 12px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--accent2);font:500 14px var(--ui);text-align:left;}
 
   /* Quiet, consistent interface polish. */
   .brand-logo {width:min(100%,204px);}
@@ -2007,6 +2039,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="notes-index" style="margin-top:10px">
         <div id="browseList"></div>
       </div>
+    </div>
+  </div>
+  <div id="scripturePickerOverlay" class="scripture-picker-overlay" role="dialog" aria-modal="true" aria-labelledby="scripturePickerTitle" hidden>
+    <div class="scripture-picker-panel">
+      <div class="scripture-picker-head"><h2 id="scripturePickerTitle">Attach scripture</h2><button type="button" id="scripturePickerClose">Cancel</button></div>
+      <div class="scripture-picker-body">
+        <label class="scripture-picker-label" for="scriptureSearch">Book or full reference</label>
+        <input id="scriptureSearch" type="search" autocomplete="off" placeholder="Alma or Alma 32:21" spellcheck="false"/>
+        <div class="scripture-picked" id="scripturePicked" hidden>
+          <div id="scripturePickedBook" class="scripture-picked-book"></div>
+          <div class="scripture-number-grid">
+            <label><span id="scriptureChapterLabel">Chapter</span><input id="scriptureChapter" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="–"/></label>
+            <label>Verse <input id="scriptureVerse" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="Optional"/></label>
+            <label>Through <input id="scriptureThrough" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="Optional"/></label>
+          </div>
+        </div>
+        <div id="scriptureBookChoices"></div>
+        <div id="scriptureAlreadyAttached"></div>
+      </div>
+      <div class="scripture-picker-footer"><p id="scripturePickerStatus" role="status"></p><button type="button" id="scripturePickerAttach" disabled>Attach reference</button></div>
     </div>
   </div>
   <div class="notes-overlay" id="recordExportOverlay" aria-hidden="true">
@@ -2668,6 +2720,153 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     x.refs.sort(refSort);
     return added;
   }
+  function addPickedScriptures(x,refs){
+    if(!x.refs)x.refs=[];
+    var have=new Set(x.refs.map(refKey)),added=0;
+    refs.forEach(function(r){var key=refKey(r);if(have.has(key))return;have.add(key);x.refs.push(r);added++;if(x.refsDropped)x.refsDropped=x.refsDropped.filter(function(k){return k!==key;});});
+    x.refs.sort(refSort);return added;
+  }
+  function makePickerRef(book,ch,v,end){
+    if(!book||bookIndex(book)===999)return null;
+    function number(raw){return /^[0-9]{1,3}$/.test(String(raw))&&Number(raw)>0?Number(raw):null;}
+    var chapter=number(ch),verse=String(v||"").trim()?number(v):null,through=String(end||"").trim()?number(end):null;
+    if(!chapter||(String(v||"").trim()&&!verse)||(String(end||"").trim()&&!through)||(through&&(!verse||through<verse)))return null;
+    return {book:book,bi:bookIndex(book),ch:chapter,v:verse,vEnd:through&&through!==verse?through:null};
+  }
+  function parsePickerManual(raw){
+    var parts=String(raw||"").trim().split(/;\s*/);
+    if(!parts.length||!parts[0])return [];
+    var refs=[];
+    for(var i=0;i<parts.length;i++){
+      var m=parts[i].trim().match(/^(.+?)\s+(\d{1,3})(?:\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?$/);
+      if(!m)return [];
+      var ref=makePickerRef(normalizeBook(m[1]),m[2],m[3]||"",m[4]||"");if(!ref)return [];
+      refs.push(ref);
+    }
+    return refs;
+  }
+  function pickerBookMatches(raw){
+    var q=String(raw||"").trim().toLowerCase().replace(/\./g,"").replace(/\s+/g," ");
+    if(!q)return [];
+    var names=new Set(),exact=normalizeBook(q);if(exact)names.add(exact);
+    BOOKS.forEach(function(b){if(b.name.toLowerCase().includes(q))names.add(b.name);});
+    Object.keys(BOOK_ALIASES).forEach(function(alias){if(alias.indexOf(q)===0)names.add(BOOK_ALIASES[alias]);});
+    return Array.from(names).slice(0,12);
+  }
+  var scripturePickerSession=null,scriptureRecentKey="goodplates-scripture-recent";
+  function scriptureRecentRefs(){
+    var refs=[];try{var saved=JSON.parse(localStorage.getItem(scriptureRecentKey)||"[]");if(Array.isArray(saved))refs=saved;}catch(e){}
+    var entries=(state.truths||[]).concat(state.notes||[],state.bits||[]).filter(function(x){return x&&typeof x==="object";}).sort(function(a,b){return entryDate(b)-entryDate(a);});
+    var seen=new Set(),out=[];
+    function keep(r){if(!r||seen.has(r.book)||bookIndex(r.book)===999||!r.ch)return;seen.add(r.book);out.push({book:r.book,ch:r.ch});}
+    refs.forEach(keep);entries.forEach(function(x){entryRefs(x).forEach(keep);});return out.slice(0,5);
+  }
+  function scriptureRemember(refs){
+    var all=refs.slice().reverse().map(function(r){return {book:r.book,ch:r.ch};}).concat(scriptureRecentRefs()),seen=new Set();
+    try{localStorage.setItem(scriptureRecentKey,JSON.stringify(all.filter(function(r){if(seen.has(r.book))return false;seen.add(r.book);return true;}).slice(0,5)));}catch(e){}
+  }
+  function scripturePickerViewport(){
+    var o=document.getElementById("scripturePickerOverlay"),vv=window.visualViewport;if(!o||o.hidden)return;
+    o.style.setProperty("--scripture-height",(vv?vv.height:window.innerHeight)+"px");o.style.setProperty("--scripture-top",(vv?vv.offsetTop:0)+"px");
+  }
+  function scripturePickerClose(){
+    var o=document.getElementById("scripturePickerOverlay");if(!scripturePickerSession)return;
+    var previous=scripturePickerSession.opener;scripturePickerSession=null;
+    if(o.contains(document.activeElement))document.activeElement.blur();o.hidden=true;
+    if(previous&&previous.isConnected)previous.focus({preventScroll:true});
+  }
+  function openScripturePicker(options){
+    var o=document.getElementById("scripturePickerOverlay"),opener=document.activeElement;
+    if(opener&&typeof opener.blur==="function")opener.blur();
+    var recent=scriptureRecentRefs();
+    scripturePickerSession={options:options,opener:opener,recent:recent,book:recent.length?recent[0].book:"",openVolume:null,manual:[],searching:false};
+    var search=document.getElementById("scriptureSearch");
+    search.value="";document.getElementById("scriptureChapter").value=recent.length?String(recent[0].ch):"";document.getElementById("scriptureVerse").value="";document.getElementById("scriptureThrough").value="";
+    o.hidden=false;scripturePickerViewport();renderScriptureBookChoices();renderScriptureAttachments();updateScripturePicker();
+    document.getElementById("scripturePickerClose").focus({preventScroll:true});
+  }
+  function chooseScriptureBook(book,chapter){
+    var session=scripturePickerSession;if(!session)return;
+    session.book=book;session.manual=[];session.searching=false;
+    document.getElementById("scriptureSearch").value="";
+    var last=session.recent.find(function(r){return r.book===book;});
+    document.getElementById("scriptureChapter").value=String(chapter||last&&last.ch||"");
+    document.getElementById("scriptureVerse").value="";document.getElementById("scriptureThrough").value="";
+    session.openVolume=null;renderScriptureBookChoices();updateScripturePicker();
+    var chapterInput=document.getElementById("scriptureChapter");chapterInput.focus({preventScroll:true});chapterInput.select();
+  }
+  function renderScriptureBookChoices(){
+    var session=scripturePickerSession;if(!session)return;
+    var target=document.getElementById("scriptureBookChoices"),query=document.getElementById("scriptureSearch").value.trim();target.innerHTML="";
+    function bookRow(book,host){var b=el("button","scripture-book-choice"+(session.book===book?" on":""));b.type="button";b.appendChild(el("span",null,book));b.appendChild(el("span",null,"›"));b.onclick=function(){chooseScriptureBook(book);};host.appendChild(b);}
+    if(query){
+      if(session.manual.length)return;
+      var matches=pickerBookMatches(query);
+      if(matches.length){matches.forEach(function(book){bookRow(book,target);});}
+      else target.appendChild(el("p","scripture-empty-choice","Choose a book, or type a complete reference."));
+      return;
+    }
+    if(session.recent.length){
+      target.appendChild(el("div","scripture-picker-section","Recently used"));var recent=el("div","scripture-recent-row");target.appendChild(recent);
+      session.recent.forEach(function(r){var b=el("button",null,r.book+" "+r.ch);b.type="button";b.onclick=function(){chooseScriptureBook(r.book,r.ch);};recent.appendChild(b);});
+    }
+    target.appendChild(el("div","scripture-picker-section","Browse scriptures"));
+    CANON.forEach(function(v){
+      var header=el("button","scripture-book-fold");header.type="button";header.appendChild(el("span",null,RECORD_CANON_LABELS[v.vol]));
+      if(v.books.length===1){header.appendChild(el("span",null,"›"));header.onclick=function(){chooseScriptureBook(v.books[0]);};}
+      else {var open=session.openVolume===v.vol;header.setAttribute("aria-expanded",String(open));header.appendChild(el("span",null,open?"⌄":"›"));header.onclick=function(){session.openVolume=open?null:v.vol;renderScriptureBookChoices();};}
+      target.appendChild(header);
+      if(v.books.length>1&&session.openVolume===v.vol){var books=el("div","scripture-book-list");v.books.forEach(function(book){bookRow(book,books);});target.appendChild(books);}
+    });
+  }
+  function renderScriptureAttachments(){
+    var session=scripturePickerSession;if(!session)return;
+    var host=document.getElementById("scriptureAlreadyAttached"),refs=session.options.getRefs();host.innerHTML="";
+    if(!refs.length)return;host.appendChild(el("div","scripture-picker-section","Attached"));var row=el("div","scripture-attached-row");host.appendChild(row);
+    refs.slice().forEach(function(r){var chip=el("div","scripture-attached-chip"),remove=el("button",null,"×");remove.type="button";remove.setAttribute("aria-label","Remove "+refLabel(r));chip.appendChild(el("span",null,refLabel(r)));chip.appendChild(remove);row.appendChild(chip);remove.onclick=function(){session.options.remove(r);renderScriptureAttachments();updateScripturePicker();};});
+  }
+  function scripturePickerRefs(){
+    var session=scripturePickerSession;if(!session)return [];
+    if(session.searching)return session.manual;
+    var r=makePickerRef(session.book,document.getElementById("scriptureChapter").value,document.getElementById("scriptureVerse").value,document.getElementById("scriptureThrough").value);
+    return r?[r]:[];
+  }
+  function updateScripturePicker(){
+    var session=scripturePickerSession;if(!session)return;
+    var picked=document.getElementById("scripturePicked"),attach=document.getElementById("scripturePickerAttach"),status=document.getElementById("scripturePickerStatus");
+    picked.hidden=!session.book||session.searching;
+    document.getElementById("scripturePickedBook").textContent=session.book||"";
+    document.getElementById("scriptureChapterLabel").textContent=session.book==="Doctrine and Covenants"?"Section":"Chapter";
+    var refs=scripturePickerRefs(),existing=new Set(session.options.getRefs().map(refKey)),fresh=refs.filter(function(r){var k=refKey(r);if(existing.has(k))return false;existing.add(k);return true;});
+    attach.disabled=!fresh.length;attach.textContent=fresh.length===1?"Attach "+refLabel(fresh[0]):fresh.length>1?"Attach "+fresh.length+" references":"Attach reference";
+    status.textContent=refs.length&&!fresh.length?"Already attached.":!picked.hidden&&document.getElementById("scriptureThrough").value&&!refs.length?"Enter a starting verse and an ending verse at or after it.":"";
+  }
+  function handleScriptureSearch(){
+    var session=scripturePickerSession;if(!session)return;
+    var q=document.getElementById("scriptureSearch").value.trim();session.searching=!!q;session.manual=parsePickerManual(q);
+    if(!q){session.manual=[];session.openVolume=null;}
+    renderScriptureBookChoices();updateScripturePicker();
+  }
+  function installScripturePicker(){
+    document.getElementById("scripturePickerClose").onclick=scripturePickerClose;
+    document.getElementById("scriptureSearch").oninput=handleScriptureSearch;
+    document.getElementById("scriptureSearch").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();var refs=scripturePickerRefs();if(refs.length)document.getElementById("scripturePickerAttach").click();else{var books=pickerBookMatches(this.value);if(books.length===1)chooseScriptureBook(books[0]);}}};
+    ["scriptureChapter","scriptureVerse","scriptureThrough"].forEach(function(id){
+      var input=document.getElementById(id);input.oninput=function(){this.value=this.value.replace(/[^0-9]/g,"").slice(0,3);updateScripturePicker();};input.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();if(id==="scriptureChapter")document.getElementById("scriptureVerse").focus();else if(id==="scriptureVerse")document.getElementById("scriptureThrough").focus();else document.getElementById("scripturePickerAttach").click();}};
+    });
+    document.getElementById("scripturePickerAttach").onclick=function(){
+      var session=scripturePickerSession;if(!session)return;
+      var have=new Set(session.options.getRefs().map(refKey)),refs=scripturePickerRefs().filter(function(r){if(have.has(refKey(r)))return false;have.add(refKey(r));return true;});
+      if(!refs.length)return;session.options.add(refs);scriptureRemember(refs);scripturePickerClose();
+    };
+    document.addEventListener("keydown",function(e){
+      if(!scripturePickerSession)return;
+      if(e.key==="Escape"){e.preventDefault();scripturePickerClose();return;}
+      if(e.key==="Tab"){var focusable=Array.from(document.getElementById("scripturePickerOverlay").querySelectorAll("button:not(:disabled),input:not(:disabled)")).filter(function(x){return x.offsetParent!==null;});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+    });
+    if(window.visualViewport){window.visualViewport.addEventListener("resize",scripturePickerViewport);window.visualViewport.addEventListener("scroll",scripturePickerViewport);}
+    window.addEventListener("resize",scripturePickerViewport);
+  }
   function dropRef(x, r) {
     var k = refKey(r);
     x.refs = (x.refs || []).filter(function (q) { return refKey(q) !== k; });
@@ -2699,55 +2898,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // The ref row that sits under the tag line on an open card. Auto-detected
   // refs show the moment you type them into the entry; you can add or drop
   // by hand and the choice sticks.
-  var refEditing = null;
   function buildRefLine(x) {
-    syncRefs(x);
-    var row = el("div", "ref-line");
-    var refs = entryRefs(x);
-
-    refs.forEach(function (r) {
-      var chip = el("button", "ref-chip", refLabel(r));
-      chip.title = "Everything you've written touching " + r.book + " " + r.ch;
-      chip.onclick = function (e) { e.stopPropagation(); openRefView(r); };
-      row.appendChild(chip);
-      if (refEditing === x.id) {
-        var drop = el("button", "ref-drop", "✕");
-        drop.onmousedown = function (ev) { ev.preventDefault(); };
-        drop.title = "Remove this reference";
-        drop.onclick = function (e) {
-          e.stopPropagation();
-          dropRef(x, r);
-          save(); render();
-        };
-        row.appendChild(drop);
-      }
-    });
-
-    if (refEditing === x.id) {
-      var input = el("input", "ref-input");
-      input.placeholder = "Alma 32:21";
-      var commitRef = function () {
-        var v = input.value.trim();
-        if (v && !addRefFromInput(x, v)) {
-          input.classList.add("ref-bad");
-          input.placeholder = "couldn't read that reference";
-          input.value = "";
-          return;
-        }
-        refEditing = null;
-        save(); render();
-      };
-      input.onkeydown = function (e) { if (e.key === "Enter") commitRef(); };
-      input.onblur = commitRef;
-      row.appendChild(input);
-      setTimeout(function () { input.focus(); }, 0);
-    } else {
-      var add = el("button", "ref-add", refs.length ? "+" : "+ scripture");
-      add.title = "Add a scripture reference";
-      add.onclick = function (e) { e.stopPropagation(); refEditing = x.id; render(); };
-      row.appendChild(add);
-    }
-    return row;
+    syncRefs(x);var row=el("div","ref-line"),refs=entryRefs(x);
+    refs.forEach(function(r){var chip=el("button","ref-chip",refLabel(r));chip.type="button";chip.title="Everything you've written touching "+r.book+" "+r.ch;chip.onclick=function(e){e.stopPropagation();openRefView(r);};row.appendChild(chip);});
+    var add=el("button","ref-add",refs.length?"Edit scriptures":"+ scripture");add.type="button";add.onclick=function(e){
+      e.stopPropagation();openScripturePicker({getRefs:function(){return entryRefs(x);},add:function(items){addPickedScriptures(x,items);save();render();},remove:function(r){dropRef(x,r);save();render();}});
+    };row.appendChild(add);return row;
   }
 
   // ——— speakers ———
@@ -4320,38 +4476,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       drop.onclick = function () { pendingRefs.splice(i, 1); renderCapRefs(); };
       row.appendChild(drop);
     });
-    if (capRefEditing) {
-      var input = el("input", "ref-input");
-      input.placeholder = "Alma 32:21";
-      var commitCap = function () {
-        var v = input.value.trim();
-        if (v) {
-          var holder = { refs: pendingRefs.slice() };
-          if (addRefFromInput(holder, v)) {
-            pendingRefs = holder.refs;
-          } else {
-            input.classList.add("ref-bad");
-            input.placeholder = "couldn't read that reference";
-            input.value = "";
-            return;
-          }
-        }
-        capRefEditing = false;
-        renderCapRefs();
-      };
-      input.onkeydown = function (e) {
-        if (e.key === "Enter") { e.preventDefault(); commitCap(); }
-        if (e.key === "Escape") { capRefEditing = false; renderCapRefs(); }
-      };
-      input.onblur = commitCap;
-      row.appendChild(input);
-      setTimeout(function () { input.focus({preventScroll:true}); }, 0);
-    } else {
-      var add = el("button", "ref-add", pendingRefs.length ? "+ scripture" : "+ Scripture");
-      add.title = "Attach a scripture — it won't be added to your text";
-      add.onclick = function () { capRefEditing = true; renderCapRefs(); };
-      row.appendChild(add);
-    }
+    var add=el("button","ref-add",pendingRefs.length?"+ scripture":"+ Scripture");add.type="button";
+    add.title="Attach a scripture — it won't be added to your text";
+    add.onclick=function(){openScripturePicker({getRefs:function(){return pendingRefs;},add:function(items){var holder={refs:pendingRefs};addPickedScriptures(holder,items);pendingRefs=holder.refs;renderCapRefs();},remove:function(r){pendingRefs=pendingRefs.filter(function(x){return refKey(x)!==refKey(r);});renderCapRefs();}});};
+    row.appendChild(add);
   }
 
   var pendingVoices = [];
@@ -4529,6 +4657,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   document.addEventListener("focusout",queueCaptureViewport);
 
+  installScripturePicker();
   renderCapRefs();
   renderCapVoices();
   renderCapGrat();
@@ -5512,8 +5641,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function(t){b.tags=(b.tags||[]).filter(function(v){return v!==t;});},
       function(t){var q=String(t).toLowerCase();if(q==="insight"||q==="question"){setEntryContext(b,q);return true;}if(!b.tags)b.tags=[];if(b.tags.indexOf(t)===-1)b.tags.push(t);return true;},"Add a topic");
     syncRefs(b);
-    editableList("Scriptures",function(){return entryRefs(b);},refLabel,
-      function(r){dropRef(b,r);},function(v){return addRefFromInput(b,v);},"Alma 32:21");
+    var scriptureGroup=section("Scriptures"),scriptureChips=el("div","wb-detail-chips");scriptureGroup.appendChild(scriptureChips);
+    entryRefs(b).forEach(function(r){var chip=el("span","wb-detail-chip");chip.appendChild(el("span",null,refLabel(r)));var drop=el("button",null,"×");drop.type="button";drop.setAttribute("aria-label","Remove "+refLabel(r));drop.onclick=function(){dropRef(b,r);changed();renderWbAttached(b);};chip.appendChild(drop);scriptureChips.appendChild(chip);});
+    var scriptureAdd=el("button","wb-pick-scripture","+ Scripture");scriptureAdd.type="button";scriptureAdd.onclick=function(){openScripturePicker({getRefs:function(){return entryRefs(b);},add:function(items){addPickedScriptures(b,items);changed();renderWbAttached(b);},remove:function(r){dropRef(b,r);changed();renderWbAttached(b);}});};scriptureGroup.appendChild(scriptureAdd);
     editableList("Speakers",function(){return entryVoices(b);},function(v){return v;},
       function(v){b.voices=entryVoices(b).filter(function(name){return name!==v;});},
       function(v){addVoiceFromInput(b,v);return true;},"Speaker name");
