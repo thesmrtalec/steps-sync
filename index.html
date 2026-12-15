@@ -1979,10 +1979,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     
     
     <div class="util-menu" id="utilMenu" style="display:none"><div class="settings-account"><span class="sync-chip" id="syncStatus"></span><span class="backup-note" id="authWho"></span></div>
-      <div class="theme-block">
-        <span class="theme-label">Notebook</span>
-        <div class="theme-picker" id="themePicker" aria-label="Notebook theme"></div>
-      </div>
+      <div hidden><div class="theme-picker" id="themePicker" aria-label="Notebook theme"></div></div>
       <div class="appearance-block">
         <span class="theme-label">Appearance</span>
         <div class="appearance-picker" id="appearancePicker" aria-label="Day or night appearance"></div>
@@ -2462,7 +2459,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function themePalette(key, night){ var t=THEMES[normalizedTheme(key)] || THEMES.midnight; return night ? t.night : t.day; }
   function resolvedPalette(){ return themePalette(state.theme, nightAppearance()); }
   function applyTheme() {
-    state.theme = normalizedTheme(state.theme); state.appearance = normalizedAppearance(state.appearance);
+    state.theme = "folio"; state.appearance = normalizedAppearance(state.appearance);
     var t = resolvedPalette(), r = document.documentElement.style;
     var vars = {"--page":t.page,"--card":t.card,"--ink":t.ink,"--muted":t.muted,"--faint":t.faint,"--rule":t.rule,"--accent":t.accent,"--accent2":t.accent2,"--onaccent":t.onaccent,"--tagbg":t.tagbg,"--tagink":t.tagink,"--edge":t.edge,"--wash":t.wash,"--wrapshadow":t.shadow,"--st-concept":t.stConcept,"--st-bit":t.stBit,"--st-ready":t.stReady,"--st-proven":t.stProven};
     Object.keys(vars).forEach(function(k){r.setProperty(k,vars[k]);});
@@ -2490,7 +2487,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       entry.tags=(entry.tags||[]).filter(function(t){ if(String(t).toLowerCase()==="insight"){if(!entry.context)entry.context="insight";return false;} return String(t).toLowerCase()!=="question"; });
       if(!entry.context && fallbackContext)entry.context=fallbackContext;
       if(entry.context!=="insight" && entry.context!=="question")delete entry.context;
-      delete entry.status; merged.push(entry); seen[entry.id]=1;
+      entry.recordKind=recordKind(entry);delete entry.status; merged.push(entry); seen[entry.id]=1;
     }
     (data.truths||[]).forEach(function(x){keep(x,"");});
     (data.bits||[]).forEach(function(x){keep(x,"question");});
@@ -2500,8 +2497,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.weekNotes=data.weekNotes||{};
     state.habits=data.habits||{pray:[],good:[],bad:[]}; if(!state.habits.pray)state.habits.pray=[];if(!state.habits.good)state.habits.good=[];if(!state.habits.bad)state.habits.bad=[];
     state.habitLabels=data.habitLabels||{good:"good habit",bad:"bad habit"};
-    state.buried=data.buried||[]; state.buried.forEach(function(x){x.tags=(x.tags||[]).filter(function(t){if(String(t).toLowerCase()==="insight"){if(!x.context)x.context="insight";return false;}return String(t).toLowerCase()!=="question";});if(!x.context&&x.from&&x.from!=="stuff")x.context="question";});
-    state.poolMigrated=true; state.sets=data.sets||[]; state.autoRefs=data.autoRefs===true; state.brandEdition=2; state.theme=data.brandEdition>=2?normalizedTheme(data.theme||"folio"):"folio"; state.appearance=normalizedAppearance(data.appearance||"auto"); applyTheme();
+    state.buried=data.buried||[]; state.buried.forEach(function(x){x.recordKind=recordKind(x);x.tags=(x.tags||[]).filter(function(t){if(String(t).toLowerCase()==="insight"){if(!x.context)x.context="insight";return false;}return String(t).toLowerCase()!=="question";});if(!x.context&&x.from&&x.from!=="stuff")x.context="question";});
+    state.poolMigrated=true; state.sets=data.sets||[]; state.autoRefs=data.autoRefs===true; state.brandEdition=2; state.theme="folio"; state.appearance=normalizedAppearance(data.appearance||"auto"); applyTheme();
     state.anchors=data.anchors||[]; state.creed=data.creed||null;
     state.d3Legacy=data.d3Legacy||((data.daily3 && data.daily3.v!==2)?JSON.parse(JSON.stringify(data.daily3)):null); state.daily3=d3Normalize(data.daily3||null); state.d3Days=data.d3Days?JSON.parse(JSON.stringify(data.d3Days)):{}; state.d3History=data.d3History||{}; state.d3Seeds=data.d3Seeds?JSON.parse(JSON.stringify(data.d3Seeds)):{}; state.updatedAt=data.updatedAt||0;
   }
@@ -2879,9 +2876,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function buildGratLine(x) {
     var row = el("div", "ref-line grat-line");
     var btn = el("button", "ref-add grat-btn" + (x.grateful ? " on" : ""), x.grateful ? "❦ gratitude" : "+ gratitude");
-    btn.title = isJournalEntry(x) ? (x.grateful ? "Unmark gratitude" : "Mark as gratitude") : (x.grateful ? "Unmark gratitude and return to Remember" : "Mark as gratitude and move to Good things");
+    btn.title = x.grateful ? "Unmark gratitude" : "Mark as gratitude";btn.setAttribute("aria-pressed",String(!!x.grateful));
     btn.onclick = function (e) {
       e.stopPropagation();
+      if(!isJournalEntry(x))x.recordKind=recordKind(x);
       if (x.grateful) delete x.grateful; else x.grateful = true;
       x.touched = Date.now();
       save(); render();
@@ -3951,7 +3949,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var text=area.value.trim();if(!text)return;
       var now=Date.now();
       if(source){source.workshop=(source.workshop ? source.workshop+"\n\n" : "")+text;source.touched=now;}
-      else{state.truths.unshift({id:"reflection-"+now.toString(36)+"-"+Math.random().toString(36).slice(2,7),text:text,created:now,touched:now,tags:[],refs:[],voices:[]});}
+      else{state.truths.unshift({id:"reflection-"+now.toString(36)+"-"+Math.random().toString(36).slice(2,7),text:text,created:now,touched:now,recordKind:"treasure",tags:[],refs:[],voices:[]});}
       save();draft.text="";area.value="";keep.disabled=true;storeStudyDrafts();status.textContent=source ? "Kept with entry" : "Kept in Notebook";area.focus({preventScroll:true});
     };
     footer.appendChild(status);footer.appendChild(keep);panel.appendChild(footer);
@@ -4032,7 +4030,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   var entryDetailsOpen={};
   function buildExpandedMeta(x, kind) {
-    var block=el("div","entry-expanded-meta"); var details=el("details","entry-inline-details"); details.open=tagEditing===x.id || !!entryDetailsOpen[x.id]; details.ontoggle=function(){entryDetailsOpen[x.id]=details.open;}; details.appendChild(el("summary",null,"Entry details")); details.appendChild(entryDetailRow("Context",buildContextControl(x))); details.appendChild(entryDetailRow("Topics",buildEntryTagControl(x))); details.appendChild(entryDetailRow("Scripture",buildRefLine(x))); details.appendChild(entryDetailRow("Speaker",buildVoiceLine(x))); details.appendChild(entryDetailRow("Gratitude",buildGratLine(x))); block.appendChild(buildEntryActions(x,kind)); block.appendChild(details); return block;
+    var block=el("div","entry-expanded-meta"); var details=el("details","entry-inline-details"); details.open=tagEditing===x.id || !!entryDetailsOpen[x.id]; details.ontoggle=function(){entryDetailsOpen[x.id]=details.open;}; details.appendChild(el("summary",null,"Entry details")); details.appendChild(entryDetailRow("Context",buildContextControl(x))); details.appendChild(entryDetailRow("Topics",buildEntryTagControl(x))); details.appendChild(entryDetailRow("Scripture",buildRefLine(x))); details.appendChild(entryDetailRow("Speaker",buildVoiceLine(x))); details.appendChild(entryDetailRow("Gratitude",buildGratLine(x)));if(kind==="truth"&&!isJournalEntry(x)){var isGood=recordKind(x)==="goodthing",move=el("button","ref-add",isGood?"Move to Remember":"Move to Good things");move.type="button";move.onclick=function(e){e.stopPropagation();x.recordKind=isGood?"treasure":"goodthing";expandedTruth=null;save();render();};details.appendChild(entryDetailRow("Collection",move));} block.appendChild(buildEntryActions(x,kind)); block.appendChild(details); return block;
   }
 
   function buildBitMeta(b) { return buildExpandedMeta(b, "bit"); }
@@ -4188,7 +4186,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           touched: Date.now()
         };
         if (b.occurred) moved.occurred = b.occurred;
-        if (b.grateful) moved.grateful = true;
+        moved.recordKind=recordKind(b);if (b.grateful) moved.grateful = true;
         if (b.refsDropped) moved.refsDropped = b.refsDropped.slice();
         state.truths.unshift(moved);
         closeSwipe(); save(); render();
@@ -4440,7 +4438,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function addBit() {
-    var text=draft.value.trim(); if(!text)return;var topicInput=document.getElementById("captureTopicInput");if(topicInput)addCaptureTopic(topicInput.value); var entry={id:Date.now().toString(36),text:text,created:Date.now(),refs:pendingRefs.slice(),voices:pendingVoices.slice(),tags:pendingTopics.slice()}; if(pendingGrateful)entry.grateful=true;if(pendingContext)entry.context=pendingContext;if(!state.truths)state.truths=[];state.truths.unshift(entry);draft.value="";pendingRefs=[];capRefEditing=false;renderCapRefs();pendingVoices=[];capVoiceEditing=false;renderCapVoices();pendingGrateful=false;pendingContext="";pendingTopics=[];captureTopicsOpen=false;renderCapGrat();draft.placeholder=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];save();render();
+    var text=draft.value.trim(); if(!text)return;var topicInput=document.getElementById("captureTopicInput");if(topicInput)addCaptureTopic(topicInput.value); var entry={id:Date.now().toString(36),text:text,created:Date.now(),recordKind:"treasure",refs:pendingRefs.slice(),voices:pendingVoices.slice(),tags:pendingTopics.slice()}; if(pendingGrateful)entry.grateful=true;if(pendingContext)entry.context=pendingContext;if(!state.truths)state.truths=[];state.truths.unshift(entry);draft.value="";pendingRefs=[];capRefEditing=false;renderCapRefs();pendingVoices=[];capVoiceEditing=false;renderCapVoices();pendingGrateful=false;pendingContext="";pendingTopics=[];captureTopicsOpen=false;renderCapGrat();draft.placeholder=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];save();render();
   }
   document.getElementById("addBtn").onmousedown = function(e){e.preventDefault();};
   document.getElementById("addBtn").onclick = function(){
@@ -4455,7 +4453,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   };
   function createGoodThing(text,topics){
     var value=String(text||"").trim();if(!value)return null;
-    var entry={id:uid(),text:value,created:Date.now(),refs:[],voices:[],tags:normalizeTopicDraft(topics),grateful:true,featured:false};
+    var entry={id:uid(),text:value,created:Date.now(),refs:[],voices:[],tags:normalizeTopicDraft(topics),recordKind:"goodthing",grateful:true,featured:false};
     if(!state.truths)state.truths=[];state.truths.unshift(entry);return entry;
   }
   var goodThingDraft=document.getElementById("goodThingDraft"),saveGoodThing=document.getElementById("saveGoodThing");
@@ -4546,7 +4544,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   };
   syncAutoRefsLabel();
   function renderThemePicker() {
-    var host=document.getElementById("themePicker");if(!host)return;host.innerHTML="";Object.keys(THEMES).forEach(function(key){var scheme=THEMES[key],t=themePalette(key,nightAppearance()),choice=el("button","theme-choice"+(state.theme===key?" on":""));choice.type="button";choice.title=scheme.label;choice.setAttribute("aria-label","Notebook theme: "+scheme.label);choice.setAttribute("aria-pressed",String(state.theme===key));var swatch=el("span","theme-swatch");swatch.style.background=t.page;swatch.style.borderColor=t.rule;var card=el("span","theme-swatch-card");card.style.background=t.card;card.style.borderColor=t.rule;var accent=el("span","theme-swatch-accent");accent.style.background=t.accent;swatch.appendChild(card);swatch.appendChild(accent);choice.appendChild(swatch);choice.appendChild(el("span","theme-choice-label",scheme.label));choice.onclick=function(){state.theme=key;applyTheme();save();renderThemePicker();};host.appendChild(choice);});
+    var host=document.getElementById("themePicker");if(!host||host.closest("[hidden]"))return;host.innerHTML="";Object.keys(THEMES).forEach(function(key){var scheme=THEMES[key],t=themePalette(key,nightAppearance()),choice=el("button","theme-choice"+(state.theme===key?" on":""));choice.type="button";choice.title=scheme.label;choice.setAttribute("aria-label","Notebook theme: "+scheme.label);choice.setAttribute("aria-pressed",String(state.theme===key));var swatch=el("span","theme-swatch");swatch.style.background=t.page;swatch.style.borderColor=t.rule;var card=el("span","theme-swatch-card");card.style.background=t.card;card.style.borderColor=t.rule;var accent=el("span","theme-swatch-accent");accent.style.background=t.accent;swatch.appendChild(card);swatch.appendChild(accent);choice.appendChild(swatch);choice.appendChild(el("span","theme-choice-label",scheme.label));choice.onclick=function(){state.theme=key;applyTheme();save();renderThemePicker();};host.appendChild(choice);});
   }
   function renderAppearancePicker(){var host=document.getElementById("appearancePicker");if(!host)return;host.innerHTML="";[["auto","Auto"],["day","Day"],["night","Night"]].forEach(function(pair){var b=el("button","appearance-choice"+(state.appearance===pair[0]?" on":""),pair[1]);b.type="button";b.setAttribute("aria-pressed",String(state.appearance===pair[0]));b.onclick=function(){state.appearance=pair[0];applyTheme();save();renderAppearancePicker();renderThemePicker();if(postEntry)renderPostMaker();};host.appendChild(b);});}
   renderThemePicker();renderAppearancePicker();
@@ -5521,7 +5519,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function(v){addVoiceFromInput(b,v);return true;},"Speaker name");
     var gratitude=el("button","wb-gratitude");
     function paintGratitude(){gratitude.textContent=b.grateful ? "✓ Gratitude" : "Gratitude";gratitude.setAttribute("aria-pressed",String(!!b.grateful));}
-    gratitude.onclick=function(){if(b.grateful)delete b.grateful;else b.grateful=true;changed();paintGratitude();};
+    gratitude.onclick=function(){if(!isJournalEntry(b))b.recordKind=recordKind(b);if(b.grateful)delete b.grateful;else b.grateful=true;changed();paintGratitude();};
     paintGratitude();host.appendChild(gratitude);
     var cg=section("Context"),cc=el("div","context-control"),cur=entryContext(b);[["insight","Insight"],["question","Question"]].forEach(function(pair){var bt=el("button","context-choice"+(cur===pair[0]?" on":""),pair[1]);bt.type="button";bt.onclick=function(){setEntryContext(b,cur===pair[0]?"":pair[0]);changed();renderWbAttached(b);};cc.appendChild(bt);});cg.appendChild(cc);
   }
@@ -6050,7 +6048,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     var ph = PREP_PHASES[prep.i];
     if (!state.truths) state.truths = [];
     var e = { id: uid(), text: v, created: Date.now(), refs: [], voices: [] };
-    if (ph.k === "see") { e.grateful = true; prep.kept.push(v); }
+    e.recordKind=ph.k==="see"?"goodthing":"treasure";if (ph.k === "see") { e.grateful = true; prep.kept.push(v); }
     state.truths.unshift(e);
     line.value = "";
     save();
@@ -6190,9 +6188,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       vols.push({id:String(v.id),number:vols.length+1,started:Number(v.started)||0,closed:Number(v.closed)||0,entryIds:members});
     });return vols;
   }
-  // Personal records and collected truths share storage, not the browsing surface.
-  // The existing gratitude marker also lets older entries be reclassified.
-  function isPersonalRecord(x){return !!(x&&(isJournalEntry(x)||x.grateful));}
+  // Collection identity is independent of gratitude. For ambiguous older
+  // records preserve un-attributed gratitude notes; attributed quotes and
+  // scriptures are restored to Remember. New entries carry an explicit kind.
+  function recordKind(x){
+    if(x.recordKind==="goodthing"||x.recordKind==="treasure")return x.recordKind;
+    var sourced=(Array.isArray(x.voices)&&x.voices.some(function(v){return !!String(v||"").trim();}))||(Array.isArray(x.refs)&&x.refs.length>0);
+    return x.grateful&&!sourced&&x.featured!==true&&!x.context?"goodthing":"treasure";
+  }
+  function isPersonalRecord(x){return !!(x&&(isJournalEntry(x)||recordKind(x)==="goodthing"));}
   function recordAllEntries(){
     return (state.truths||[]).filter(function(x){return x&&!isPersonalRecord(x);});
   }
@@ -6235,6 +6239,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(key==="ref")return !isJournalEntry(x)&&syncRefs(x).length>0;
     if(key==="insight")return isInsight(x);
     if(key==="question")return isQuestion(x);
+    if(key==="grateful")return !!x.grateful;
     return true;
   }
   function renderRecordHeader(host){
@@ -6264,7 +6269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     var chooser=el("div","record-browse-line");
     if(recordView==="entries"){
       var select=el("select","record-browse-select");select.setAttribute("aria-label","Filter entries");
-      [["all","All entries"],["voice","Quotes"],["ref","Scriptures"],["insight","Insights"],["question","Questions"]].forEach(function(pair){var opt=el("option",null,pair[1]);opt.value=pair[0];select.appendChild(opt);});
+      [["all","All entries"],["voice","Quotes"],["ref","Scriptures"],["insight","Insights"],["question","Questions"],["grateful","Gratitude"]].forEach(function(pair){var opt=el("option",null,pair[1]);opt.value=pair[0];select.appendChild(opt);});
       select.value=stuffLens||"all";if(!select.value)select.value="all";
       select.onchange=function(){stageFilter="pool";stuffLens=select.value==="all"?null:select.value;recordFacet=null;expandedTruth=null;render();};
       chooser.appendChild(select);
