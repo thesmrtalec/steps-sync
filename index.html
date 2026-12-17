@@ -1665,6 +1665,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #composer #captureTopicsToggle[aria-expanded="true"] {color:var(--accent2);font-weight:700;}
   #composer .capture-topics {margin:0 0 9px;}
   #composer .capture-topics:has(#capGrat[hidden]) {display:none;}
+  .smart-topic-row {display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0 3px;min-width:0;}
+  .smart-topic-row[hidden] {display:none!important;}
+  .smart-topic-label {font:12px/1.3 var(--ui);color:var(--muted);margin-right:3px;}
+  .smart-topic-row button {border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--accent2);font:13px/1.2 var(--ui);padding:7px 9px;min-height:34px;max-width:100%;overflow-wrap:anywhere;}
+  .smart-topic-row button:focus-visible {outline:2px solid var(--accent2);outline-offset:2px;}
+  body.capture-keyboard #composer .smart-topic-row {flex:0 1 auto;max-height:76px;overflow:auto;}
+
   #composer #capGrat.capture-topic-panel {padding:7px 0;}
   #composer .capture-end {margin:10px 0 0;min-height:0;}
   #composer #addBtn,.journal-save,.study-keep {border-radius:3px;font:700 16px var(--ui);min-height:47px;letter-spacing:.025em;}
@@ -1966,6 +1973,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="ref-line cap-refs voice-line" id="capVoices"></div>
     <button type="button" id="captureTopicsToggle" aria-expanded="false">+ Topics</button>
   </div>
+  <div id="captureSmartTopics" class="smart-topic-row" hidden></div>
   <div class="capture-topics"><div id="capGrat" class="capture-topic-panel" hidden></div></div>
   <div class="capture-end"><span id="captureStatus" role="status"></span><button type="button" id="captureDone">Hide keyboard</button><button class="add-btn" id="addBtn">Save entry</button></div></section>
   <div class="wisdom" id="wisdom" style="display:none" role="button" tabindex="0" aria-label="Quote from your collection, tap for another"></div>
@@ -3973,17 +3981,90 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   var goodThingTopics=[],goodThingTopicsOpen=false,journalTopics=[],journalTopicsOpen=false,journalDraftTopics=[];
   try {journalDraftTopics=normalizeTopicDraft(JSON.parse(localStorage.getItem("goodplates-journal-topics")||"[]"));}catch(e){}
   function storeJournalTopics(values){journalDraftTopics=normalizeTopicDraft(values);try{if(journalDraftTopics.length)localStorage.setItem("goodplates-journal-topics",JSON.stringify(journalDraftTopics));else localStorage.removeItem("goodplates-journal-topics");}catch(e){}}
+  // Local topic matching: suggest only labels already in the shared topic library.
+  // Exact phrase matches outrank synonyms; broad/ambiguous cues rank last.
+  var topicCueGroups=[
+    {topics:["holy ghost","holy spirit"],strong:["holy ghost","holy spirit","comforter","spirit of god","spirit of the lord","still small voice"],weak:["spirit","prompting","promptings"]},
+    {topics:["jesus christ","jesus","christ","savior","saviour"],strong:["jesus christ","jesus","christ","savior","saviour","redeemer","son of god","messiah","atonement"]},
+    {topics:["atonement","atonement of jesus christ"],strong:["atonement","atoning","redeemed","redeemer","redemption","sacrifice of christ"]},
+    {topics:["gratitude","thankfulness","thanksgiving"],strong:["gratitude","grateful","thankful","thankfulness","thanksgiving","give thanks","tender mercy","tender mercies","count your blessings"],weak:["blessing","blessings","appreciate","appreciation"]},
+    {topics:["word studies","word study","semantics","etymology","philology","translation","scriptural language"],strong:["hebrew","greek","aramaic","etymology","translation","translated","original language","word means","word meant","vocabulary","linguistic","semantics"]},
+    {topics:["prayer","praying"],strong:["prayer","prayers","pray","prayed","praying","amen","supplication"]},
+    {topics:["faith","faith in jesus christ"],strong:["faith","faithful","faithfulness","trust in god","believe in christ","walk by faith"],weak:["belief","believe","certainty"]},
+    {topics:["repentance"],strong:["repentance","repent","repented","repenting","contrite","turn to god","change of heart"]},
+    {topics:["forgiveness","forgiving"],strong:["forgiveness","forgive","forgave","forgiven","forgiving","pardon","remission of sins"]},
+    {topics:["charity","love","christlike love"],strong:["charity","christlike love","love one another","loving kindness","love thy neighbour","love thy neighbor"]},
+    {topics:["revelation","personal revelation"],strong:["revelation","revealed","personal revelation","divine guidance","prompting","promptings","still small voice"]},
+    {topics:["service","ministering"],strong:["service","serve others","ministering","ministered","minister to","serve one another","helping others"]},
+    {topics:["covenants","covenant"],strong:["covenant","covenants","covenant path","covenant keeping"]},
+    {topics:["humility","humble"],strong:["humility","humble","humbled","meekness","meek"]},
+    {topics:["perseverance","endurance","patience"],strong:["endure","endurance","endure to the end","persevere","perseverance","patience","patiently"]},
+    {topics:["family","parenting"],strong:["family","families","parenting","parenthood","motherhood","fatherhood","children"],weak:["daughter","son","kids"]},
+    {topics:["temple","temples","temple worship"],strong:["temple","temples","house of the lord","endowment","sealing"]},
+    {topics:["scripture study","scriptures"],strong:["scripture study","scriptures","scripture","study the scriptures"]},
+    {topics:["obedience"],strong:["obedience","obey","obeyed","obeying","commandments"]},
+    {topics:["agency","free agency"],strong:["agency","free agency","moral agency","freedom to choose"]},
+    {topics:["hope"],strong:["hope","hopeful","hope in christ"]},
+    {topics:["peace"],strong:["peace","peaceful","peacemaker","peace of god"]},
+    {topics:["grace"],strong:["grace","divine grace","enabling power"]},
+    {topics:["testimony"],strong:["testimony","testimonies","bear witness","borne witness"]},
+    {topics:["discipleship","disciples"],strong:["discipleship","disciple","disciples","follow christ","follow jesus"]}
+  ];
+  function topicMatchText(value){
+    return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  }
+  function topicSuggestions(body, selected, library){
+    var normalized=topicMatchText(body);
+    if(!normalized)return [];
+    var hay=" "+normalized+" ",attached=new Set((selected||[]).map(topicMatchText)),seen=new Set();
+    function has(phrase){var key=topicMatchText(phrase);return !!key&&hay.includes(" "+key+" ");}
+    return (library||[]).map(function(item){
+      var label=String(item.tag||item.label||"").trim(),key=topicMatchText(label),score=0;
+      if(!key||attached.has(key)||seen.has(key)||["insight","question"].includes(key))return null;
+      seen.add(key);
+      if(has(key))score=100+key.split(" ").length;
+      else if(has(key+"s")||has(key+"es")||(key.endsWith("s")&&key.length>4&&has(key.slice(0,-1))))score=85;
+      topicCueGroups.forEach(function(group){
+        if(!group.topics.includes(key))return;
+        if(group.strong.some(has))score=Math.max(score,70);
+        if((group.weak||[]).some(function(cue){
+          if(cue==="spirit"&&/\b(?:evil|unclean|team|school|fighting|human|broken|competitive) spirit\b|\bspirit of (?:competition|the law|the game)\b/.test(normalized))return false;
+          return has(cue);
+        }))score=Math.max(score,30);
+      });
+      return score?{label:label,score:score,count:item.count||0}:null;
+    }).filter(Boolean).sort(function(a,b){return b.score-a.score||b.count-a.count||a.label.localeCompare(b.label);}).slice(0,4).map(function(x){return x.label;});
+  }
+  function paintSmartTopics(host,body,selected,accept){
+    var choices=topicSuggestions(body,selected,allTagCounts());
+    var key=JSON.stringify(choices);
+    if(host.dataset.choices===key)return;
+    host.dataset.choices=key;host.innerHTML="";host.hidden=!choices.length;
+    if(!choices.length)return;
+    host.appendChild(el("span","smart-topic-label","Suggested topics"));
+    choices.forEach(function(label){
+      var btn=el("button",null,"+ "+label);btn.type="button";btn.setAttribute("aria-label","Add suggested topic "+label);
+      btn.addEventListener("mousedown",function(e){e.preventDefault();});
+      btn.onclick=function(){accept(label);};host.appendChild(btn);
+    });
+  }
   // Optional, shared topic picker for personal entries. Local UI only until Save.
-  function mountPersonalTopics(host,getTopics,setTopics,getOpen,setOpen){
+  function mountPersonalTopics(host,getTopics,setTopics,getOpen,setOpen,textArea){
     host.innerHTML="";
     var toggle=el("button","personal-topics-toggle"),content=el("div","personal-topics-content");
     toggle.type="button";host.appendChild(toggle);host.appendChild(content);
+    var smart=el("div","smart-topic-row");smart.hidden=true;host.appendChild(smart);
+    function refreshSmart(){paintSmartTopics(smart,textArea?textArea.value:"",getTopics(),function(label){commit();add(label);paint();});}
+    if(textArea){
+      textArea._refreshSmartTopics=refreshSmart;
+      if(!textArea._smartTopicsWired){textArea.addEventListener("input",function(){textArea._refreshSmartTopics();});textArea._smartTopicsWired=true;}
+    }
     var input=null;
     function add(raw){var v=String(raw||"").trim().toLowerCase();if(!v)return;setTopics(normalizeTopicDraft(getTopics().concat(v)));}
     function commit(){if(input&&input.value.trim()){add(input.value);input.value="";}}
     function paint(){
       var values=getTopics();toggle.textContent=values.length?"+ Topics · "+values.length:"+ Topics";toggle.setAttribute("aria-expanded",String(getOpen()));content.hidden=!getOpen();content.innerHTML="";input=null;
-      if(!getOpen())return;
+      refreshSmart();if(!getOpen())return;
       var chips=el("div","capture-topic-chips");
       values.forEach(function(v){var chip=el("button","capture-topic-chip",v+" ×");chip.type="button";chip.onclick=function(){commit();setTopics(getTopics().filter(function(x){return x!==v;}));paint();};chips.appendChild(chip);});content.appendChild(chips);
       var form=el("form","capture-topic-form"),field=el("input","capture-topic-input"),submit=el("button",null,"Add");
@@ -4035,7 +4116,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     guided.onclick=function(){journalGuided=true;promptBox.hidden=false;free.setAttribute("aria-pressed","false");guided.setAttribute("aria-pressed","true");};
     var area=el("textarea","notes-canvas journal-writing");area.id="journalWriting";area.setAttribute("aria-label","Journal entry");area.placeholder="Write freely…";area.value=current ? current.text : journalDraft;panel.appendChild(area);
     var topicHost=el("div","personal-topic-picker");panel.appendChild(topicHost);
-    var commitTopics=mountPersonalTopics(topicHost,function(){return journalTopics;},function(v){journalTopics=v;if(!journalEditing)storeJournalTopics(v);},function(){return journalTopicsOpen;},function(v){journalTopicsOpen=v;});
+    var commitTopics=mountPersonalTopics(topicHost,function(){return journalTopics;},function(v){journalTopics=v;if(!journalEditing)storeJournalTopics(v);},function(){return journalTopicsOpen;},function(v){journalTopicsOpen=v;},area);
     var mark=el("button","journal-gratitude",journalGratitude?"✓ Gratitude":"Mark as gratitude");
     mark.setAttribute("aria-pressed",String(journalGratitude));mark.onclick=function(){journalGratitude=!journalGratitude;mark.textContent=journalGratitude?"✓ Gratitude":"Mark as gratitude";mark.setAttribute("aria-pressed",String(journalGratitude));};panel.appendChild(mark);
     var actions=el("div","journal-actions"),saveBtn=el("button","journal-save",current ? "Update entry" : "Save entry"),status=el("span","journal-status");
@@ -4259,6 +4340,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if(_d3) _d3.style.display="none";
     if (stageFilter === "home") {
+      refreshCaptureSmartTopics();
       document.getElementById("empty").style.display = "none";
       document.getElementById("list").innerHTML = "";
       capWrap.style.display = ""; capRefsRow.style.display = "flex"; capVoicesRow.style.display = "flex"; capGratRow.style.display = "flex";
@@ -4497,12 +4579,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(value==="insight"||value==="question"){pendingContext=value;return;}
     if(!pendingTopics.includes(value))pendingTopics.push(value);
   }
+  function refreshCaptureSmartTopics(){
+    paintSmartTopics(document.getElementById("captureSmartTopics"),draft.value,pendingTopics.concat(pendingGrateful?["gratitude"]:[],pendingContext?[pendingContext]:[]),function(label){
+      var field=document.getElementById("captureTopicInput");if(field&&field.value.trim())addCaptureTopic(field.value);
+      addCaptureTopic(label);renderCapGrat();
+    });
+  }
+  draft.addEventListener("input",refreshCaptureSmartTopics);
   function renderCapGrat(){
     var row=document.getElementById("capGrat"),toggle=document.getElementById("captureTopicsToggle");
     var selections=pendingTopics.concat(pendingGrateful?["gratitude"]:[],pendingContext?[pendingContext]:[]);
     toggle.textContent=selections.length?"+ Topics · "+selections.length:"+ Topics";
     toggle.setAttribute("aria-expanded",String(captureTopicsOpen));row.hidden=!captureTopicsOpen;row.innerHTML="";
-    if(!captureTopicsOpen)return;
+    refreshCaptureSmartTopics();if(!captureTopicsOpen)return;
     var chips=el("div","capture-topic-chips");
     selections.forEach(function(t){var chip=el("button","capture-topic-chip",t+" ×");chip.type="button";chip.onclick=function(){if(t==="gratitude")pendingGrateful=false;else if(t===pendingContext)pendingContext="";else pendingTopics=pendingTopics.filter(function(x){return x!==t;});renderCapGrat();};chips.appendChild(chip);});row.appendChild(chips);
     var form=el("form","capture-topic-form"),input=el("input","capture-topic-input"),add=el("button",null,"Add");
@@ -4586,7 +4675,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   var goodThingDraft=document.getElementById("goodThingDraft"),saveGoodThing=document.getElementById("saveGoodThing");
   var commitGoodThingTopics=null;
-  function renderGoodThingTopics(){commitGoodThingTopics=mountPersonalTopics(document.getElementById("goodThingTopicPicker"),function(){return goodThingTopics;},function(v){goodThingTopics=v;},function(){return goodThingTopicsOpen;},function(v){goodThingTopicsOpen=v;});}
+  function renderGoodThingTopics(){commitGoodThingTopics=mountPersonalTopics(document.getElementById("goodThingTopicPicker"),function(){return goodThingTopics;},function(v){goodThingTopics=v;},function(){return goodThingTopicsOpen;},function(v){goodThingTopicsOpen=v;},goodThingDraft);}
   saveGoodThing.onclick=function(){
     if(!goodThingDraft.value.trim())return;
     if(commitGoodThingTopics)commitGoodThingTopics();
